@@ -1,0 +1,190 @@
+/**
+ * Component contracts — the *numeric* source of truth for visual dimensions.
+ *
+ * Every entry is either:
+ *   - a `SpacingPx` literal (px value reachable from the spacing scale), or
+ *   - a `RadiusKey` / `FontSizeKey` / `MaxWidthKey` (a position in a Tailwind
+ *     scale that the build will translate into a class).
+ *
+ * The point of typing each field this strictly is to make *invalid contracts
+ * unrepresentable*. If a designer wants `button.height.lg = 50`, the
+ * compiler refuses, because `50` is not in `SpacingPx`. They must either:
+ *
+ *   1. pick a value that is (e.g. `48`), or
+ *   2. extend `raw/spacing.ts` with a new step (which propagates everywhere).
+ *
+ * That guarantees every contract value can be expressed by a literal Tailwind
+ * class — the precondition for the no-arbitrary-values rule.
+ *
+ * **Do not put class strings in here.** The class strings live in
+ * `component-classes.ts`, and the verifier proves the two stay in sync.
+ */
+
+import type {
+  FontSizeKey,
+  FontWeightKey,
+  MaxWidthKey,
+  RadiusKey,
+  SpacingPx,
+  TrackingKey,
+} from './scale-bridge';
+
+interface AvatarContract {
+  /** Square edge length per size. Used for `size-N` (height = width). */
+  readonly size: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+    xl: SpacingPx;
+  }>;
+  /** Fallback-letter font size per avatar size. */
+  readonly textSize: Readonly<{
+    sm: FontSizeKey;
+    md: FontSizeKey;
+    lg: FontSizeKey;
+    xl: FontSizeKey;
+  }>;
+  /** Border radius. Avatars are circular by convention. */
+  readonly radius: RadiusKey;
+}
+
+interface ButtonContract {
+  /** Outer height per size. Width grows with content. */
+  readonly height: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Horizontal inner padding per size. */
+  readonly paddingX: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Label font size per button size. */
+  readonly textSize: Readonly<{
+    sm: FontSizeKey;
+    md: FontSizeKey;
+    lg: FontSizeKey;
+  }>;
+  /** Inline-icon edge length (applies inside `[&_svg]:size-{N}` on web). */
+  readonly iconSize: SpacingPx;
+  /** Square size for the dedicated icon-only button variant. */
+  readonly iconButtonSize: SpacingPx;
+  /** Gap between adjacent label + icon. */
+  readonly gap: SpacingPx;
+  readonly radius: RadiusKey;
+  /**
+   * Minimum touch target (WCAG 2.5.5 — 44 CSS px). This is a *threshold*, not
+   * a value that produces a class, so it isn't constrained to `SpacingPx`.
+   * The verifier asserts `height.lg >= minTouchTarget`, so shrinking the
+   * largest button below the rule is a build-time failure.
+   */
+  readonly minTouchTarget: number;
+}
+
+interface DialogContract {
+  /** Tailwind max-w key — the floating card never exceeds this width. */
+  readonly contentMaxWidth: MaxWidthKey;
+  /** Inner padding of the content surface. */
+  readonly contentPadding: SpacingPx;
+  /** Vertical gap between header / body / footer. */
+  readonly contentGap: SpacingPx;
+  /** Gap between title and description inside the header. */
+  readonly headerGap: SpacingPx;
+  /** Gap between footer buttons. */
+  readonly footerGap: SpacingPx;
+  /** Square size of the close button hit area. */
+  readonly closeButtonSize: SpacingPx;
+  /** Edge length of the close icon glyph. */
+  readonly closeIconSize: SpacingPx;
+  /** Padding on the overlay so content has breathing room on small screens. */
+  readonly overlayPadding: SpacingPx;
+  readonly radius: RadiusKey;
+  /**
+   * Backdrop opacity for the overlay. Stays alongside the rest of the
+   * dialog contract because every component picks its own — same surface
+   * tokens, different alphas.
+   */
+  readonly overlayAlpha: number;
+}
+
+/**
+ * Typography contract — the *governable* subset of the heading/paragraph
+ * defaults shadcn ships. We deliberately track only the three knobs developers
+ * reach for daily (size / weight / tracking). Auxiliary classes — `scroll-m-N`,
+ * `text-balance`, `border-b`, complex descendant selectors — live in
+ * `component-classes.ts` as honest literal strings; they are visible in the
+ * source but not policed by this contract.
+ *
+ * Why limit it: every field below is a value the verifier *cross-checks*
+ * against the class string. Adding `lineHeight` here would require either a
+ * `leading-N` step the spacing scale doesn't currently express (`leading-7` =
+ * 28px ↔ no `7` in `SPACING_PX`) or a parallel scale we'd have to govern. The
+ * carrying-cost isn't worth the return for a default text element.
+ */
+interface TypographyHeadingContract {
+  readonly fontSize: FontSizeKey;
+  readonly fontWeight: FontWeightKey;
+  readonly tracking: TrackingKey;
+}
+
+interface TypographyContract {
+  readonly h1: TypographyHeadingContract;
+  readonly h2: TypographyHeadingContract;
+  readonly h3: TypographyHeadingContract;
+  readonly h4: TypographyHeadingContract;
+}
+
+export interface ComponentContracts {
+  readonly avatar: AvatarContract;
+  readonly button: ButtonContract;
+  readonly dialog: DialogContract;
+  readonly typography: TypographyContract;
+}
+
+/**
+ * Concrete contract values. Kept tight on purpose — every number here turns
+ * into a literal Tailwind class on the next layer, so growth is deliberate.
+ */
+export const componentContracts: ComponentContracts = Object.freeze({
+  avatar: Object.freeze({
+    size: Object.freeze({ sm: 32, md: 40, lg: 48, xl: 64 }),
+    textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base', xl: 'lg' }),
+    radius: 'full',
+  }),
+  button: Object.freeze({
+    height: Object.freeze({ sm: 32, md: 40, lg: 48 }),
+    paddingX: Object.freeze({ sm: 12, md: 16, lg: 24 }),
+    textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
+    iconSize: 16,
+    iconButtonSize: 40,
+    gap: 8,
+    radius: 'md',
+    minTouchTarget: 44,
+  }),
+  dialog: Object.freeze({
+    contentMaxWidth: 'lg',
+    contentPadding: 24,
+    contentGap: 16,
+    headerGap: 6,
+    footerGap: 8,
+    closeButtonSize: 32,
+    closeIconSize: 16,
+    overlayPadding: 16,
+    radius: 'lg',
+    overlayAlpha: 0.5,
+  }),
+  /**
+   * Typography defaults — values mirror shadcn/ui's typography preset so a
+   * bare `<H1>` lands at the same visual weight readers expect from a Radix
+   * site. The verifier asserts each class string in `componentClasses.typography`
+   * resolves to these tokens.
+   */
+  typography: Object.freeze({
+    h1: Object.freeze({ fontSize: '4xl', fontWeight: 'extrabold', tracking: 'tight' }),
+    h2: Object.freeze({ fontSize: '3xl', fontWeight: 'semibold', tracking: 'tight' }),
+    h3: Object.freeze({ fontSize: '2xl', fontWeight: 'semibold', tracking: 'tight' }),
+    h4: Object.freeze({ fontSize: 'xl', fontWeight: 'semibold', tracking: 'tight' }),
+  }),
+});

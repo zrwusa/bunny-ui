@@ -1,0 +1,474 @@
+/**
+ * Runtime contract test for @bunny-ui/design-tokens.
+ *
+ * Static codegen gates (coverage + contrast) live in `codegen.ts`. This script
+ * exercises the public API surface at runtime — catches things like:
+ *   - missing brand/mode in `themes` index
+ *   - `nativeThemes` shape divergence from `themes`
+ *   - component contracts losing required keys
+ *   - typography brand map missing a brand
+ *   - **class strings drifting away from contract px values** (the new check)
+ *
+ * Run via: `pnpm --filter @bunny-ui/design-tokens verify`
+ * Exits non-zero on failure.
+ */
+
+import { nativeThemes, nativeThemesByMode } from '../src/native-theme';
+import { brandNames } from '../src/raw/palettes';
+import { fontFamilies } from '../src/raw/typography';
+import {
+  classToFontSizeKey,
+  classToFontWeightKey,
+  classToMaxWidthKey,
+  classToPx,
+  classToRadiusKey,
+  classToTrackingKey,
+  colorRoles,
+  componentClasses,
+  componentContracts,
+} from '../src/semantic';
+import { modeNames, themes } from '../src/themes';
+
+type Failure = { check: string; detail: string };
+const failures: Failure[] = [];
+
+function fail(check: string, detail: string) {
+  failures.push({ check, detail });
+}
+
+function expectEq<T>(check: string, actual: T, expected: T) {
+  if (actual !== expected) {
+    fail(check, `expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+  }
+}
+
+function expectNonEmptyString(check: string, value: unknown) {
+  if (typeof value !== 'string' || value.length === 0) {
+    fail(check, `expected non-empty string, got ${JSON.stringify(value)}`);
+  }
+}
+
+/**
+ * Assert that `classString` (one or more space-separated Tailwind classes)
+ * carries a spacing class whose px value equals `expectedPx`.
+ *
+ * "Carries" because some entries are compound — the avatar size class is
+ * just `size-N`, but a button size class is `h-N px-N text-K`. We split on
+ * whitespace and look for the first prefix in `prefixes` that resolves to a
+ * spacing class. If multiple prefixes are found (e.g. `h-` AND `w-`), we
+ * verify both agree.
+ */
+function expectClassPx(
+  check: string,
+  classString: string,
+  expectedPx: number,
+  prefixes: readonly string[]
+) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  const matches: { token: string; px: number }[] = [];
+
+  for (const token of tokens) {
+    const stripped = token.includes(':') ? (token.split(':').pop() ?? token) : token;
+    for (const prefix of prefixes) {
+      if (stripped.startsWith(`${prefix}-`)) {
+        const px = classToPx(token);
+        if (px !== null) matches.push({ token, px });
+        break;
+      }
+    }
+  }
+
+  if (matches.length === 0) {
+    fail(
+      check,
+      `class string "${classString}" has no token starting with any of ${JSON.stringify(prefixes)}`
+    );
+    return;
+  }
+
+  for (const { token, px } of matches) {
+    if (px !== expectedPx) {
+      fail(check, `class "${token}" → ${px}px, but contract expects ${expectedPx}px`);
+    }
+  }
+}
+
+function expectClassRadius(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToRadiusKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → radius "${key}", contract expects "${expectedKey}"`);
+      }
+      return;
+    }
+  }
+  fail(check, `no rounded-* class found in "${classString}"`);
+}
+
+function expectClassFontSize(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToFontSizeKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → text-${key}, contract expects text-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no text-* size class found in "${classString}"`);
+}
+
+function expectClassMaxWidth(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToMaxWidthKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → max-w-${key}, contract expects max-w-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no max-w-* class found in "${classString}"`);
+}
+
+function expectClassFontWeight(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToFontWeightKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → font-${key}, contract expects font-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no font-{weight} class found in "${classString}"`);
+}
+
+function expectClassTracking(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToTrackingKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → tracking-${key}, contract expects tracking-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no tracking-* class found in "${classString}"`);
+}
+
+// 1. brandNames is the canonical brand list.
+expectEq('brandNames cardinality', brandNames.length, 3);
+for (const expected of ['default', 'calm', 'vibrant'] as const) {
+  if (!brandNames.includes(expected)) {
+    fail('brandNames includes', `missing "${expected}"`);
+  }
+}
+
+// 2. modeNames is exactly light + dark.
+expectEq('modeNames cardinality', modeNames.length, 2);
+for (const expected of ['light', 'dark'] as const) {
+  if (!modeNames.includes(expected)) {
+    fail('modeNames includes', `missing "${expected}"`);
+  }
+}
+
+// 3. themes[brand][mode] exists for every cell, and every cell has every role.
+for (const brand of brandNames) {
+  if (!themes[brand]) {
+    fail('themes index', `missing brand "${brand}"`);
+    continue;
+  }
+  for (const mode of modeNames) {
+    const cell = themes[brand][mode];
+    if (!cell) {
+      fail('themes index', `missing themes.${brand}.${mode}`);
+      continue;
+    }
+    for (const role of colorRoles) {
+      expectNonEmptyString(`themes.${brand}.${mode}.colors.${role}`, cell.colors[role]);
+    }
+  }
+}
+
+// 4. nativeThemes shape mirrors themes (brand × mode) + has the expected pre-resolved fields.
+for (const brand of brandNames) {
+  for (const mode of modeNames) {
+    const cell = nativeThemes[brand]?.[mode];
+    if (!cell) {
+      fail('nativeThemes index', `missing nativeThemes.${brand}.${mode}`);
+      continue;
+    }
+    expectEq(`nativeThemes.${brand}.${mode}.brand`, cell.brand, brand);
+    expectEq(`nativeThemes.${brand}.${mode}.mode`, cell.mode, mode);
+    for (const role of colorRoles) {
+      expectNonEmptyString(`nativeThemes.${brand}.${mode}.colors.${role}`, cell.colors[role]);
+    }
+    expectNonEmptyString(`nativeThemes.${brand}.${mode}.fontFamilies.body`, cell.fontFamilies.body);
+    expectNonEmptyString(
+      `nativeThemes.${brand}.${mode}.fontFamilies.heading`,
+      cell.fontFamilies.heading
+    );
+    expectNonEmptyString(`nativeThemes.${brand}.${mode}.fontFamilies.mono`, cell.fontFamilies.mono);
+  }
+}
+
+// 5. nativeThemesByMode (back-compat) resolves to default brand.
+for (const mode of modeNames) {
+  const cell = nativeThemesByMode[mode];
+  if (!cell) {
+    fail('nativeThemesByMode index', `missing nativeThemesByMode.${mode}`);
+    continue;
+  }
+  expectEq(`nativeThemesByMode.${mode}.brand`, cell.brand, 'default');
+  expectEq(`nativeThemesByMode.${mode}.mode`, cell.mode, mode);
+}
+
+// 6. fontFamilies has an entry per brand.
+for (const brand of brandNames) {
+  const ff = fontFamilies[brand];
+  if (!ff) {
+    fail('fontFamilies index', `missing brand "${brand}"`);
+    continue;
+  }
+  expectNonEmptyString(`fontFamilies.${brand}.body`, ff.body);
+  expectNonEmptyString(`fontFamilies.${brand}.heading`, ff.heading);
+  expectNonEmptyString(`fontFamilies.${brand}.mono`, ff.mono);
+}
+
+// 7. componentContracts shape — the *numeric* source of truth.
+const buttonSizes = ['sm', 'md', 'lg'] as const;
+for (const size of buttonSizes) {
+  const h = componentContracts.button.height[size];
+  if (typeof h !== 'number' || h <= 0) {
+    fail('componentContracts.button.height', `invalid for size "${size}": ${h}`);
+  }
+  const px = componentContracts.button.paddingX[size];
+  if (typeof px !== 'number' || px <= 0) {
+    fail('componentContracts.button.paddingX', `invalid for size "${size}": ${px}`);
+  }
+}
+
+const avatarSizes = ['sm', 'md', 'lg', 'xl'] as const;
+for (const size of avatarSizes) {
+  const v = componentContracts.avatar.size[size];
+  if (typeof v !== 'number' || v <= 0) {
+    fail('componentContracts.avatar.size', `invalid for size "${size}": ${v}`);
+  }
+}
+
+if (
+  typeof componentContracts.dialog.contentPadding !== 'number' ||
+  componentContracts.dialog.contentPadding <= 0
+) {
+  fail(
+    'componentContracts.dialog.contentPadding',
+    `invalid: ${componentContracts.dialog.contentPadding}`
+  );
+}
+
+// 7a. WCAG 2.5.5 — large button must clear the touch-target floor.
+if (componentContracts.button.height.lg < componentContracts.button.minTouchTarget) {
+  fail(
+    'componentContracts.button.minTouchTarget',
+    `height.lg=${componentContracts.button.height.lg}px is below ` +
+      `minTouchTarget=${componentContracts.button.minTouchTarget}px (WCAG 2.5.5)`
+  );
+}
+
+// 8. **Bidirectional class ↔ contract check.** The whole point of the
+// scale-bridge layer: prove that every class string in `componentClasses`
+// resolves to the px / key value declared in `componentContracts`. Without
+// this, a developer could edit a class to say `'size-9'` and silently break
+// the design system without any compiler or test catching it.
+
+// 8a. Avatar.
+for (const size of avatarSizes) {
+  expectClassPx(
+    `componentClasses.avatar.size.${size}`,
+    componentClasses.avatar.size[size],
+    componentContracts.avatar.size[size],
+    ['size']
+  );
+  expectClassFontSize(
+    `componentClasses.avatar.text.${size}`,
+    componentClasses.avatar.text[size],
+    componentContracts.avatar.textSize[size]
+  );
+}
+expectClassRadius(
+  'componentClasses.avatar.radius',
+  componentClasses.avatar.radius,
+  componentContracts.avatar.radius
+);
+
+// 8b. Button.
+for (const size of buttonSizes) {
+  expectClassPx(
+    `componentClasses.button.height.${size}`,
+    componentClasses.button.height[size],
+    componentContracts.button.height[size],
+    ['h']
+  );
+  expectClassPx(
+    `componentClasses.button.paddingX.${size}`,
+    componentClasses.button.paddingX[size],
+    componentContracts.button.paddingX[size],
+    ['px']
+  );
+  expectClassFontSize(
+    `componentClasses.button.text.${size}`,
+    componentClasses.button.text[size],
+    componentContracts.button.textSize[size]
+  );
+}
+expectClassPx(
+  'componentClasses.button.icon',
+  componentClasses.button.icon,
+  componentContracts.button.iconSize,
+  ['size']
+);
+expectClassPx(
+  'componentClasses.button.iconChild',
+  componentClasses.button.iconChild,
+  componentContracts.button.iconSize,
+  ['size']
+);
+expectClassPx(
+  'componentClasses.button.iconButton',
+  componentClasses.button.iconButton,
+  componentContracts.button.iconButtonSize,
+  ['size']
+);
+expectClassPx(
+  'componentClasses.button.gap',
+  componentClasses.button.gap,
+  componentContracts.button.gap,
+  ['gap']
+);
+expectClassRadius(
+  'componentClasses.button.radius',
+  componentClasses.button.radius,
+  componentContracts.button.radius
+);
+
+// 8c. Dialog.
+expectClassMaxWidth(
+  'componentClasses.dialog.contentMaxWidth',
+  componentClasses.dialog.contentMaxWidth,
+  componentContracts.dialog.contentMaxWidth
+);
+expectClassPx(
+  'componentClasses.dialog.contentPadding',
+  componentClasses.dialog.contentPadding,
+  componentContracts.dialog.contentPadding,
+  ['p']
+);
+expectClassPx(
+  'componentClasses.dialog.contentGap',
+  componentClasses.dialog.contentGap,
+  componentContracts.dialog.contentGap,
+  ['gap']
+);
+expectClassPx(
+  'componentClasses.dialog.headerGap',
+  componentClasses.dialog.headerGap,
+  componentContracts.dialog.headerGap,
+  ['gap']
+);
+expectClassPx(
+  'componentClasses.dialog.footerGap',
+  componentClasses.dialog.footerGap,
+  componentContracts.dialog.footerGap,
+  ['gap']
+);
+expectClassPx(
+  'componentClasses.dialog.closeButtonSize',
+  componentClasses.dialog.closeButtonSize,
+  componentContracts.dialog.closeButtonSize,
+  ['size']
+);
+expectClassPx(
+  'componentClasses.dialog.closeIconSize',
+  componentClasses.dialog.closeIconSize,
+  componentContracts.dialog.closeIconSize,
+  ['size']
+);
+expectClassPx(
+  'componentClasses.dialog.overlayPadding',
+  componentClasses.dialog.overlayPadding,
+  componentContracts.dialog.overlayPadding,
+  ['p']
+);
+expectClassRadius(
+  'componentClasses.dialog.radius',
+  componentClasses.dialog.radius,
+  componentContracts.dialog.radius
+);
+
+// 8d. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// font-extrabold tracking-tight text-balance`); we only police the
+// governable subset (font-size, font-weight, tracking). Extras like
+// `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`
+// are visible in the source but intentionally not contract-bound — they're
+// presentation niceties, not values that drift away from a design promise.
+const headingTags = ['h1', 'h2', 'h3', 'h4'] as const;
+for (const tag of headingTags) {
+  const webClass = componentClasses.typography.web[tag];
+  const nativeClass = componentClasses.typography.native[tag];
+  const contract = componentContracts.typography[tag];
+
+  expectClassFontSize(
+    `componentClasses.typography.web.${tag} fontSize`,
+    webClass,
+    contract.fontSize
+  );
+  expectClassFontWeight(
+    `componentClasses.typography.web.${tag} fontWeight`,
+    webClass,
+    contract.fontWeight
+  );
+  expectClassTracking(
+    `componentClasses.typography.web.${tag} tracking`,
+    webClass,
+    contract.tracking
+  );
+
+  expectClassFontSize(
+    `componentClasses.typography.native.${tag} fontSize`,
+    nativeClass,
+    contract.fontSize
+  );
+  expectClassFontWeight(
+    `componentClasses.typography.native.${tag} fontWeight`,
+    nativeClass,
+    contract.fontWeight
+  );
+  expectClassTracking(
+    `componentClasses.typography.native.${tag} tracking`,
+    nativeClass,
+    contract.tracking
+  );
+}
+
+// Report.
+if (failures.length === 0) {
+  const cells = brandNames.length * modeNames.length;
+  console.log(
+    `[verify] OK — ${brandNames.length} brands × ${modeNames.length} modes = ${cells} cells, ` +
+      `${colorRoles.length} roles each, all contracts sane, all class strings ↔ contract values aligned.`
+  );
+  process.exit(0);
+}
+
+console.error(`[verify] ${failures.length} failure(s):`);
+for (const f of failures) {
+  console.error(`  - [${f.check}] ${f.detail}`);
+}
+process.exit(1);

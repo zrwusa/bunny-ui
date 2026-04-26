@@ -1,0 +1,29 @@
+{
+  "name": "@bunny-ui/design-tokens",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./raw": "./src/raw/index.ts",
+    "./semantic": "./src/semantic/index.ts",
+    "./themes": "./src/themes/index.ts",
+    "./native-theme": "./src/native-theme.ts",
+    "./native-theme.css": "./src/native-theme.css",
+    "./tailwind-preset": "./src/tailwind-preset.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "codegen": "tsx scripts/codegen.ts",
+    "codegen:check": "tsx scripts/codegen.ts --check",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@vfh/config": "workspace:*",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.2"
+  }
+}
