@@ -116,6 +116,8 @@ export const largeContrastPairs = [['muted', 'muted-foreground']] as const satis
 
 /** Union — kept for any code that wants to iterate all gated pairs. */
 export const contrastPairs = [...strictContrastPairs, ...largeContrastPairs];
+export { semanticColorPairs, softInkForegroundRoles } from './color-pairs';
+export type { SemanticColorPair } from './color-pairs';
 
 /**
  * Component contracts and classes live in dedicated modules — see those

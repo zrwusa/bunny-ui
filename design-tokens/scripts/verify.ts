@@ -27,6 +27,8 @@ import {
   componentClasses,
   componentContracts,
   largeContrastPairs,
+  semanticColorPairs,
+  softInkForegroundRoles,
   strictContrastPairs,
 } from '../src/semantic';
 import { componentSemantics } from '../src/semantic/component-semantics';
@@ -769,7 +771,24 @@ function walkSemantics(path: string, node: unknown) {
 }
 walkSemantics('componentSemantics', componentSemantics);
 
-// 11. **Cross-brand WCAG contrast.** `codegen.ts` runs this gate before
+// 11. **Semantic foreground/background pair governance.** `semanticColorPairs`
+// is the design-facing policy; the legacy strict/large pair arrays are the
+// executable contrast groups consumed by codegen. Keep them aligned so new
+// semantic pairs are never documented without a gate.
+const strictPairSet = new Set(strictContrastPairs.map(([bg, fg]) => `${bg}/${fg}`));
+const largePairSet = new Set(largeContrastPairs.map(([bg, fg]) => `${bg}/${fg}`));
+for (const pair of semanticColorPairs) {
+  const key = `${pair.bg}/${pair.fg}`;
+  const expectedSet = pair.contrast === 'normal' ? strictPairSet : largePairSet;
+  if (!expectedSet.has(key)) {
+    fail(
+      'semanticColorPairs coverage',
+      `${pair.name}: ${key} missing from ${pair.contrast} contrast gate`
+    );
+  }
+}
+
+// 12. **Cross-brand WCAG contrast.** `codegen.ts` runs this gate before
 // emitting CSS, but `verify` is the lighter pre-PR check developers run
 // most often. Replicate the loop here so a brand-table edit fails verify
 // without needing a full codegen pass.
@@ -792,6 +811,20 @@ for (const brand of brandNames) {
           `contrast.${brand}.${mode}.${bg}/${fg}`,
           `${ratio.toFixed(2)}:1 < ${WCAG_AA_LARGE}:1 (WCAG AA large)`
         );
+      }
+    }
+
+    // Light-mode broad-surface ink should be branded/tinted ink, not pure black.
+    // Pure black remains available as an emergency contrast escape hatch, but
+    // not for default page/card/popover/secondary/accent text roles.
+    if (mode === 'light') {
+      for (const role of softInkForegroundRoles) {
+        if (cell[role] === 'oklch(0 0 0)') {
+          fail(
+            `softInk.${brand}.${mode}.${role}`,
+            'broad-surface foreground resolves to pure black'
+          );
+        }
       }
     }
   }

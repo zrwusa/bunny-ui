@@ -40,11 +40,11 @@ type PaletteRef =
 const lightTable: Record<ColorRole, PaletteRef> = {
   // Surfaces
   background: { scale: 'neutral', step: 0 },
-  foreground: { scale: 'neutral', step: 950 },
+  foreground: { scale: 'neutral', step: 800 },
   card: { scale: 'neutral', step: 0 },
-  'card-foreground': { scale: 'neutral', step: 950 },
+  'card-foreground': { scale: 'neutral', step: 800 },
   popover: { scale: 'neutral', step: 0 },
-  'popover-foreground': { scale: 'neutral', step: 950 },
+  'popover-foreground': { scale: 'neutral', step: 800 },
 
   // Primary (brand-hued)
   primary: { scale: 'brand', step: 600 },
@@ -55,7 +55,7 @@ const lightTable: Record<ColorRole, PaletteRef> = {
 
   // Secondary (neutral)
   secondary: { scale: 'neutral', step: 100 },
-  'secondary-foreground': { scale: 'neutral', step: 900 },
+  'secondary-foreground': { scale: 'neutral', step: 800 },
   'secondary-hover': { scale: 'neutral', step: 200 },
   'secondary-active': { scale: 'neutral', step: 300 },
   'secondary-disabled': { scale: 'neutral', step: 50 },
@@ -66,7 +66,7 @@ const lightTable: Record<ColorRole, PaletteRef> = {
 
   // Accent (neutral hover surface — NOT the brand hue)
   accent: { scale: 'neutral', step: 100 },
-  'accent-foreground': { scale: 'neutral', step: 900 },
+  'accent-foreground': { scale: 'neutral', step: 800 },
   'accent-hover': { scale: 'neutral', step: 200 },
   'accent-active': { scale: 'neutral', step: 300 },
   'accent-disabled': { scale: 'neutral', step: 50 },
@@ -149,11 +149,14 @@ type BrandOverride = Partial<Record<ModeName, Partial<Record<ColorRole, PaletteR
 
 const brandOverrides: Partial<Record<BrandName, BrandOverride>> = {
   calm: {
-    // Teal primary at L=0.55 has the narrowest margin of all cells. neutral[950]
-    // (0.15 L w/ tint) hit 4.45:1 — just under AA. Pure black (neutral[1000])
-    // clears it (~5:1).
+    // Calm uses a darker primary surface in light mode so it can keep a soft
+    // light foreground. That avoids pure-black CTA labels while still clearing
+    // WCAG AA for normal text.
     light: {
-      'primary-foreground': { scale: 'neutral', step: 1000 },
+      primary: { scale: 'brand', step: 700 },
+      'primary-foreground': { scale: 'neutral', step: 50 },
+      'primary-hover': { scale: 'brand', step: 800 },
+      'primary-active': { scale: 'brand', step: 900 },
     },
   },
   vibrant: {
