@@ -61,7 +61,9 @@ function DialogContent({
         <DialogPrimitive.Content
           ref={ref}
           className={cn(
-            'z-modal w-full border border-border bg-popover shadow-lg',
+            'z-modal w-full border-border bg-popover',
+            c.border,
+            c.shadow,
             c.contentMaxWidth,
             c.contentGap,
             c.contentPadding,

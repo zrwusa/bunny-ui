@@ -1,3 +1,4 @@
+import type { ElevationKey } from './elevation';
 import type { BrandName } from './palettes';
 import type { radii } from './radii';
 import type { spacing } from './spacing';
@@ -19,6 +20,7 @@ export interface BrandStyleProfile {
   readonly spacing?: TokenOverride<typeof spacing>;
   readonly fontSizes?: TokenOverride<typeof fontSizes>;
   readonly lineHeights?: TokenOverride<typeof lineHeights>;
+  readonly shadow?: Partial<Record<ElevationKey, string>>;
 }
 
 export const brandStyleProfiles: Readonly<Record<BrandName, BrandStyleProfile>> = {
@@ -60,6 +62,11 @@ export const brandStyleProfiles: Readonly<Record<BrandName, BrandStyleProfile>> 
       normal: '1.6',
       relaxed: '1.75',
     },
+    shadow: {
+      1: '0 6px 18px -10px rgb(20 60 80 / 0.18)',
+      2: '0 14px 32px -16px rgb(20 60 80 / 0.22)',
+      3: '0 24px 48px -22px rgb(20 60 80 / 0.26)',
+    },
   },
   vibrant: {
     radius: {
@@ -97,6 +104,11 @@ export const brandStyleProfiles: Readonly<Record<BrandName, BrandStyleProfile>> 
       snug: '1.25',
       normal: '1.4',
       relaxed: '1.52',
+    },
+    shadow: {
+      1: '0 2px 0 0 rgb(80 30 20 / 0.18)',
+      2: '0 5px 0 -1px rgb(80 30 20 / 0.22)',
+      3: '0 9px 0 -2px rgb(80 30 20 / 0.26)',
     },
   },
 } as const;

@@ -219,6 +219,9 @@
     --line-height-snug: 1.42;
     --line-height-normal: 1.6;
     --line-height-relaxed: 1.75;
+    --shadow-1: 0 6px 18px -10px rgb(20 60 80 / 0.18);
+    --shadow-2: 0 14px 32px -16px rgb(20 60 80 / 0.22);
+    --shadow-3: 0 24px 48px -22px rgb(20 60 80 / 0.26);
   }
 
   [data-brand="calm"].dark {
@@ -323,6 +326,9 @@
     --line-height-snug: 1.25;
     --line-height-normal: 1.4;
     --line-height-relaxed: 1.52;
+    --shadow-1: 0 2px 0 0 rgb(80 30 20 / 0.18);
+    --shadow-2: 0 5px 0 -1px rgb(80 30 20 / 0.22);
+    --shadow-3: 0 9px 0 -2px rgb(80 30 20 / 0.26);
   }
 
   [data-brand="vibrant"].dark {

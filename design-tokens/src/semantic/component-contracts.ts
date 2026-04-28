@@ -21,6 +21,9 @@
  */
 
 import type {
+  DurationKey,
+  EasingKey,
+  ElevationKey,
   FontSizeKey,
   FontWeightKey,
   MaxWidthKey,
@@ -104,6 +107,10 @@ interface CardContract {
   }>;
   /** Default vertical gap for simple card stacks. */
   readonly gap: SpacingPx;
+  /** Surface border width in CSS px. */
+  readonly borderWidth: 1;
+  /** Default inline-surface elevation. */
+  readonly elevation: ElevationKey;
   /** Gap between title and description inside the header. */
   readonly headerGap: SpacingPx;
   /** Gap between footer actions. */
@@ -129,6 +136,13 @@ interface DialogContract {
   /** Padding on the overlay so content has breathing room on small screens. */
   readonly overlayPadding: SpacingPx;
   readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+  /** Floating-surface elevation. */
+  readonly elevation: ElevationKey;
+  /** Overlay/content animation duration. */
+  readonly motionDuration: DurationKey;
+  /** Overlay/content animation easing. */
+  readonly motionEasing: EasingKey;
   /**
    * Backdrop opacity for the overlay. Stays alongside the rest of the
    * dialog contract because every component picks its own — same surface
@@ -290,6 +304,8 @@ export const componentContracts: ComponentContracts = Object.freeze({
   card: Object.freeze({
     padding: Object.freeze({ sm: 16, md: 24, lg: 32 }),
     gap: 16,
+    borderWidth: 1,
+    elevation: 1,
     headerGap: 6,
     footerGap: 8,
     radius: 'lg',
@@ -304,6 +320,10 @@ export const componentContracts: ComponentContracts = Object.freeze({
     closeIconSize: 16,
     overlayPadding: 16,
     radius: 'lg',
+    borderWidth: 1,
+    elevation: 3,
+    motionDuration: 'base',
+    motionEasing: 'standard',
     overlayAlpha: 0.5,
   }),
   field: Object.freeze({

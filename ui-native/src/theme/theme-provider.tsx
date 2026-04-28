@@ -112,6 +112,9 @@ function buildVarMap(brand: BrandName, mode: ModeName): Record<`--${string}`, st
   for (const [key, value] of Object.entries(profile.lineHeights ?? {})) {
     entries.push([`--line-height-${key}` as const, value]);
   }
+  for (const [key, value] of Object.entries(profile.shadow ?? {})) {
+    entries.push([`--shadow-${key}` as const, value]);
+  }
   return Object.fromEntries(entries);
 }
 

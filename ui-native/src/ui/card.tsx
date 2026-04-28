@@ -13,16 +13,19 @@ const c = componentClasses.card;
  * primitives. Surface, foreground, border, radius, padding, and gaps stay in
  * the shared token/recipe stack.
  */
-const cardVariants = cva(['flex-col border border-border bg-card', c.radius, c.gap].join(' '), {
-  variants: {
-    size: {
-      sm: c.padding.sm,
-      md: c.padding.md,
-      lg: c.padding.lg,
+const cardVariants = cva(
+  ['flex-col border-border bg-card', c.border, c.shadow, c.radius, c.gap].join(' '),
+  {
+    variants: {
+      size: {
+        sm: c.padding.sm,
+        md: c.padding.md,
+        lg: c.padding.lg,
+      },
     },
-  },
-  defaultVariants: { size: 'md' },
-});
+    defaultVariants: { size: 'md' },
+  }
+);
 
 export interface CardRootProps extends ViewProps, VariantProps<typeof cardVariants> {
   children?: ReactNode;

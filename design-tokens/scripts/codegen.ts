@@ -137,6 +137,12 @@ function emitLineHeightVars(
   }
 }
 
+function emitShadowVars(lines: string[], values: Record<string, string>, indent: string): void {
+  for (const [k, v] of Object.entries(values)) {
+    lines.push(`${indent}--shadow-${k}: ${v};`);
+  }
+}
+
 /** Emit brand-owned non-color foundation overrides. */
 function emitBrandStyleVars(brand: BrandName, indent: string): string {
   const profile = brandStyleProfiles[brand];
@@ -145,6 +151,7 @@ function emitBrandStyleVars(brand: BrandName, indent: string): string {
   emitSpacingVars(lines, profile.spacing ?? {}, indent);
   emitFontSizeVars(lines, profile.fontSizes ?? {}, indent);
   emitLineHeightVars(lines, profile.lineHeights ?? {}, indent);
+  emitShadowVars(lines, profile.shadow ?? {}, indent);
   return lines.join('\n');
 }
 
@@ -238,7 +245,7 @@ ${emitColorVars('default', 'light', '  ')}
 
 ${emitFontFamilyVars('default', '  ')}
 
-${emitInvariantVars('  ', false)}
+${emitInvariantVars('  ', true)}
 }
 
 .dark {

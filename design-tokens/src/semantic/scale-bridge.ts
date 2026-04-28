@@ -42,6 +42,8 @@
  *    classes can drift away from contract values.
  */
 
+import { type ElevationKey, elevation } from '../raw/elevation';
+import { type DurationKey, type EasingKey, duration, easing } from '../raw/motion';
 import { type RadiusKey, radii } from '../raw/radii';
 import { type SpacingKey, spacing } from '../raw/spacing';
 import { fontSizes } from '../raw/typography';
@@ -167,7 +169,7 @@ void _assertSpacingPxCovered;
 /* Radius                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { RadiusKey };
+export type { DurationKey, EasingKey, ElevationKey, RadiusKey };
 
 /** Validate that a string is one of the radii keys. Used by the verifier. */
 export function isRadiusKey(value: string): value is RadiusKey {
@@ -370,4 +372,23 @@ export function classToTrackingKey(token: string): TrackingKey | null {
   if (!token.startsWith('tracking-')) return null;
   const key = token.slice('tracking-'.length);
   return isTrackingKey(key) ? key : null;
+}
+
+export function classToDurationKey(token: string): DurationKey | null {
+  if (!token.startsWith('duration-')) return null;
+  const key = token.slice('duration-'.length);
+  return key in duration ? (key as DurationKey) : null;
+}
+
+export function classToEasingKey(token: string): EasingKey | null {
+  if (!token.startsWith('ease-')) return null;
+  const key = token.slice('ease-'.length);
+  return key in easing ? (key as EasingKey) : null;
+}
+
+export function classToElevationKey(token: string): ElevationKey | null {
+  if (!token.startsWith('shadow-')) return null;
+  const raw = token.slice('shadow-'.length);
+  const key = Number(raw);
+  return key in elevation ? (key as ElevationKey) : null;
 }

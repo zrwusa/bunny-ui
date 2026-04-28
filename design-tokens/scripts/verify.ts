@@ -18,6 +18,9 @@ import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
 import { brandNames, brandPalettes } from '../src/raw/palettes';
 import { fontFamilies } from '../src/raw/typography';
 import {
+  classToDurationKey,
+  classToEasingKey,
+  classToElevationKey,
   classToFontSizeKey,
   classToFontWeightKey,
   classToMaxWidthKey,
@@ -168,6 +171,58 @@ function expectClassTracking(check: string, classString: string, expectedKey: st
     }
   }
   fail(check, `no tracking-* class found in "${classString}"`);
+}
+
+function expectClassElevation(check: string, classString: string, expectedKey: number) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToElevationKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → shadow-${key}, contract expects shadow-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no shadow-* class found in "${classString}"`);
+}
+
+function expectClassDuration(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToDurationKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → duration-${key}, contract expects duration-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no duration-* class found in "${classString}"`);
+}
+
+function expectClassEasing(check: string, classString: string, expectedKey: string) {
+  const tokens = classString.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const key = classToEasingKey(token);
+    if (key !== null) {
+      if (key !== expectedKey) {
+        fail(check, `class "${token}" → ease-${key}, contract expects ease-${expectedKey}`);
+      }
+      return;
+    }
+  }
+  fail(check, `no ease-* class found in "${classString}"`);
+}
+
+function expectClassBorder(check: string, classString: string, expectedWidth: number) {
+  if (expectedWidth !== 1) {
+    fail(check, `only 1px border class is currently supported, got ${expectedWidth}px`);
+    return;
+  }
+  if (!classString.split(/\s+/).includes('border')) {
+    fail(check, `no governed border class found in "${classString}"`);
+  }
 }
 
 // 1. brandNames is the canonical brand list.
@@ -419,6 +474,16 @@ expectClassPx(
   componentContracts.card.footerGap,
   ['gap']
 );
+expectClassBorder(
+  'componentClasses.card.border',
+  componentClasses.card.border,
+  componentContracts.card.borderWidth
+);
+expectClassElevation(
+  'componentClasses.card.shadow',
+  componentClasses.card.shadow,
+  componentContracts.card.elevation
+);
 expectClassRadius(
   'componentClasses.card.radius',
   componentClasses.card.radius,
@@ -472,6 +537,26 @@ expectClassPx(
   componentClasses.dialog.overlayPadding,
   componentContracts.dialog.overlayPadding,
   ['p']
+);
+expectClassBorder(
+  'componentClasses.dialog.border',
+  componentClasses.dialog.border,
+  componentContracts.dialog.borderWidth
+);
+expectClassElevation(
+  'componentClasses.dialog.shadow',
+  componentClasses.dialog.shadow,
+  componentContracts.dialog.elevation
+);
+expectClassDuration(
+  'componentClasses.dialog.motionDuration',
+  componentClasses.dialog.motionDuration,
+  componentContracts.dialog.motionDuration
+);
+expectClassEasing(
+  'componentClasses.dialog.motionEasing',
+  componentClasses.dialog.motionEasing,
+  componentContracts.dialog.motionEasing
 );
 expectClassRadius(
   'componentClasses.dialog.radius',

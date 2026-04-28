@@ -17,6 +17,10 @@ export const dialogRecipe = {
   closeIconSize: 'size-4',
   overlayPadding: 'p-4',
   radius: 'rounded-lg',
+  border: 'border',
+  shadow: 'shadow-3',
+  motionDuration: 'duration-base',
+  motionEasing: 'ease-standard',
 } as const;
 
 export type DialogRecipe = typeof dialogRecipe;

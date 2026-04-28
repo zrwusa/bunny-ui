@@ -14,7 +14,9 @@ const c = componentClasses.card;
  */
 const cardVariants = cva(
   [
-    'flex flex-col border border-border bg-card text-card-foreground shadow-xs',
+    'flex flex-col border-border bg-card text-card-foreground',
+    c.border,
+    c.shadow,
     c.radius,
     c.gap,
   ].join(' '),
