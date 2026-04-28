@@ -312,7 +312,37 @@ expectClassRadius(
   componentContracts.avatar.radius
 );
 
-// 8b. Button.
+// 8b. Badge.
+expectClassPx(
+  'componentClasses.badge.height',
+  componentClasses.badge.height,
+  componentContracts.badge.height,
+  ['h']
+);
+expectClassPx(
+  'componentClasses.badge.paddingX',
+  componentClasses.badge.paddingX,
+  componentContracts.badge.paddingX,
+  ['px']
+);
+expectClassPx(
+  'componentClasses.badge.gap',
+  componentClasses.badge.gap,
+  componentContracts.badge.gap,
+  ['gap']
+);
+expectClassFontSize(
+  'componentClasses.badge.text',
+  componentClasses.badge.text,
+  componentContracts.badge.textSize
+);
+expectClassRadius(
+  'componentClasses.badge.radius',
+  componentClasses.badge.radius,
+  componentContracts.badge.radius
+);
+
+// 8c. Button.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.button.height.${size}`,
@@ -362,7 +392,7 @@ expectClassRadius(
   componentContracts.button.radius
 );
 
-// 8c. Card.
+// 8d. Card.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.card.padding.${size}`,
@@ -392,7 +422,7 @@ expectClassRadius(
   componentContracts.card.radius
 );
 
-// 8d. Dialog.
+// 8e. Dialog.
 expectClassMaxWidth(
   'componentClasses.dialog.contentMaxWidth',
   componentClasses.dialog.contentMaxWidth,
@@ -446,7 +476,7 @@ expectClassRadius(
   componentContracts.dialog.radius
 );
 
-// 8e. Field.
+// 8f. Field.
 expectClassPx(
   'componentClasses.field.gap',
   componentClasses.field.gap,
@@ -470,7 +500,7 @@ expectClassFontSize(
   componentContracts.field.helperTextSize
 );
 
-// 8f. Input.
+// 8g. Input.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.input.height.${size}`,
@@ -496,7 +526,63 @@ expectClassRadius(
   componentContracts.input.radius
 );
 
-// 8g. Textarea.
+// 8h. Separator.
+expectClassPx(
+  'componentClasses.separator.thickness',
+  componentClasses.separator.thickness,
+  componentContracts.separator.thickness,
+  ['h']
+);
+expectClassPx(
+  'componentClasses.separator.verticalThickness',
+  componentClasses.separator.verticalThickness,
+  componentContracts.separator.thickness,
+  ['w']
+);
+
+// 8i. Tabs.
+expectClassPx(
+  'componentClasses.tabs.listPadding',
+  componentClasses.tabs.listPadding,
+  componentContracts.tabs.listPadding,
+  ['p']
+);
+expectClassPx(
+  'componentClasses.tabs.listGap',
+  componentClasses.tabs.listGap,
+  componentContracts.tabs.listGap,
+  ['gap']
+);
+expectClassPx(
+  'componentClasses.tabs.triggerHeight',
+  componentClasses.tabs.triggerHeight,
+  componentContracts.tabs.triggerHeight,
+  ['h']
+);
+expectClassPx(
+  'componentClasses.tabs.triggerPaddingX',
+  componentClasses.tabs.triggerPaddingX,
+  componentContracts.tabs.triggerPaddingX,
+  ['px']
+);
+expectClassFontSize(
+  'componentClasses.tabs.triggerText',
+  componentClasses.tabs.triggerText,
+  componentContracts.tabs.triggerTextSize
+);
+expectClassRadius(
+  'componentClasses.tabs.triggerRadius',
+  componentClasses.tabs.triggerRadius,
+  componentContracts.tabs.triggerRadius
+);
+expectClassPx(
+  'componentClasses.tabs.contentGap',
+  componentClasses.tabs.contentGap,
+  componentContracts.tabs.contentGap,
+  ['gap']
+);
+
+// 8j. Textarea.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.textarea.minHeight.${size}`,
@@ -528,7 +614,7 @@ expectClassRadius(
   componentContracts.textarea.radius
 );
 
-// 8h. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// 8k. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
 // `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`
@@ -580,11 +666,14 @@ for (const tag of headingTags) {
 // at runtime so a brand can't silently ship a half-built definition.
 const REQUIRED_RECIPE_KEYS = [
   'avatar',
+  'badge',
   'button',
   'card',
   'dialog',
   'field',
   'input',
+  'separator',
+  'tabs',
   'textarea',
   'typography',
 ] as const;

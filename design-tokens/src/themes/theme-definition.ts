@@ -41,11 +41,14 @@ import {
   lineHeights,
 } from '../raw/typography';
 import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
+import { type BadgeRecipe, badgeRecipe } from '../recipes/badge';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
 import { type CardRecipe, cardRecipe } from '../recipes/card';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
 import { type FieldRecipe, fieldRecipe } from '../recipes/field';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
+import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
+import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
 import type { ColorRole } from '../semantic';
@@ -118,17 +121,18 @@ export interface Semantics {
  */
 export interface Recipes {
   readonly avatar: AvatarRecipe;
+  readonly badge: BadgeRecipe;
   readonly button: ButtonRecipe;
   readonly card: CardRecipe;
   readonly dialog: DialogRecipe;
   readonly field: FieldRecipe;
   readonly input: InputRecipe;
+  readonly separator: SeparatorRecipe;
+  readonly tabs: TabsRecipe;
   readonly textarea: TextareaRecipe;
   readonly typography: TypographyRecipe;
   readonly sheet?: unknown;
-  readonly tabs?: unknown;
   readonly nav?: unknown;
-  readonly badge?: unknown;
   readonly toast?: unknown;
   readonly listItem?: unknown;
 }
@@ -147,7 +151,7 @@ export interface ThemeMeta {
  *   - foundations.color.modes covers every supportedMode
  *   - semantics.global.roles ⊇ colorRoles (no missing role)
  *   - semantics.components.button has every required variant
- *   - recipes.{avatar,button,card,dialog,field,input,textarea,typography} present (not optional today)
+ *   - recipes.{avatar,badge,button,card,dialog,field,input,separator,tabs,textarea,typography} present (not optional today)
  */
 export interface ThemeDefinition {
   readonly meta: ThemeMeta;
@@ -198,11 +202,14 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
     }),
     recipes: Object.freeze({
       avatar: avatarRecipe,
+      badge: badgeRecipe,
       button: buttonRecipe,
       card: cardRecipe,
       dialog: dialogRecipe,
       field: fieldRecipe,
       input: inputRecipe,
+      separator: separatorRecipe,
+      tabs: tabsRecipe,
       textarea: textareaRecipe,
       typography: typographyRecipe,
     }),

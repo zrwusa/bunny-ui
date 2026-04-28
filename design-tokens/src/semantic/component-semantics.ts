@@ -27,6 +27,19 @@
 
 import type { ColorRole } from './index';
 
+interface BadgeVariantSemantic {
+  readonly bg: ColorRole;
+  readonly fg: ColorRole;
+  readonly border?: ColorRole;
+}
+
+interface BadgeSemantic {
+  readonly default: BadgeVariantSemantic;
+  readonly secondary: BadgeVariantSemantic;
+  readonly destructive: BadgeVariantSemantic;
+  readonly outline: BadgeVariantSemantic;
+}
+
 interface ButtonVariantSemantic {
   /** Resting background. */
   readonly bg: ColorRole;
@@ -98,6 +111,24 @@ interface FieldSemantic {
   readonly requiredFg: ColorRole;
 }
 
+interface SeparatorSemantic {
+  /** Divider colour. */
+  readonly bg: ColorRole;
+}
+
+interface TabsSemantic {
+  /** Trigger-list surface. */
+  readonly listBg: ColorRole;
+  /** Active trigger surface. */
+  readonly triggerActiveBg: ColorRole;
+  /** Active trigger foreground. */
+  readonly triggerActiveFg: ColorRole;
+  /** Inactive trigger foreground. */
+  readonly triggerInactiveFg: ColorRole;
+  /** Focus ring colour. */
+  readonly focusRing: ColorRole;
+}
+
 interface InputSemantic {
   /** Control surface. */
   readonly bg: ColorRole;
@@ -122,9 +153,12 @@ export interface ComponentSemantics {
   readonly card: CardSemantic;
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
+  readonly badge: BadgeSemantic;
   readonly heading: HeadingSemantic;
   readonly field: FieldSemantic;
   readonly input: InputSemantic;
+  readonly separator: SeparatorSemantic;
+  readonly tabs: TabsSemantic;
   readonly textarea: InputSemantic;
 }
 
@@ -199,6 +233,12 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     fallbackBg: 'muted',
     fallbackFg: 'muted-foreground',
   }),
+  badge: Object.freeze({
+    default: Object.freeze({ bg: 'primary', fg: 'primary-foreground' }),
+    secondary: Object.freeze({ bg: 'secondary', fg: 'secondary-foreground' }),
+    destructive: Object.freeze({ bg: 'destructive', fg: 'destructive-foreground' }),
+    outline: Object.freeze({ bg: 'background', fg: 'foreground', border: 'border' }),
+  }),
   heading: Object.freeze({
     fg: 'foreground',
   }),
@@ -217,6 +257,16 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     error: 'destructive',
     disabledBg: 'muted',
     disabledFg: 'muted-foreground',
+  }),
+  separator: Object.freeze({
+    bg: 'border',
+  }),
+  tabs: Object.freeze({
+    listBg: 'muted',
+    triggerActiveBg: 'background',
+    triggerActiveFg: 'foreground',
+    triggerInactiveFg: 'muted-foreground',
+    focusRing: 'ring',
   }),
   textarea: Object.freeze({
     bg: 'background',

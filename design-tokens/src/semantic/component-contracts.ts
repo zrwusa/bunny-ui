@@ -48,6 +48,18 @@ interface AvatarContract {
   readonly radius: RadiusKey;
 }
 
+interface BadgeContract {
+  /** Compact badge height. */
+  readonly height: SpacingPx;
+  /** Horizontal inner padding. */
+  readonly paddingX: SpacingPx;
+  /** Gap between inline icon and label. */
+  readonly gap: SpacingPx;
+  /** Label font size. */
+  readonly textSize: FontSizeKey;
+  readonly radius: RadiusKey;
+}
+
 interface ButtonContract {
   /** Outer height per size. Width grows with content. */
   readonly height: Readonly<{
@@ -172,6 +184,27 @@ interface InputContract {
  * 28px ↔ no `7` in `SPACING_PX`) or a parallel scale we'd have to govern. The
  * carrying-cost isn't worth the return for a default text element.
  */
+interface SeparatorContract {
+  /** One-pixel divider thickness. */
+  readonly thickness: SpacingPx;
+}
+
+interface TabsContract {
+  /** Padding around the tab trigger list. */
+  readonly listPadding: SpacingPx;
+  /** Gap between triggers. */
+  readonly listGap: SpacingPx;
+  /** Trigger height. */
+  readonly triggerHeight: SpacingPx;
+  /** Trigger horizontal padding. */
+  readonly triggerPaddingX: SpacingPx;
+  /** Trigger label font size. */
+  readonly triggerTextSize: FontSizeKey;
+  readonly triggerRadius: RadiusKey;
+  /** Gap inside tab content stacks. */
+  readonly contentGap: SpacingPx;
+}
+
 interface TextareaContract {
   /** Minimum height per size. */
   readonly minHeight: Readonly<{
@@ -215,11 +248,14 @@ interface TypographyContract {
 
 export interface ComponentContracts {
   readonly avatar: AvatarContract;
+  readonly badge: BadgeContract;
   readonly button: ButtonContract;
   readonly card: CardContract;
   readonly dialog: DialogContract;
   readonly field: FieldContract;
   readonly input: InputContract;
+  readonly separator: SeparatorContract;
+  readonly tabs: TabsContract;
   readonly textarea: TextareaContract;
   readonly typography: TypographyContract;
 }
@@ -232,6 +268,13 @@ export const componentContracts: ComponentContracts = Object.freeze({
   avatar: Object.freeze({
     size: Object.freeze({ sm: 32, md: 40, lg: 48, xl: 64 }),
     textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base', xl: 'lg' }),
+    radius: 'full',
+  }),
+  badge: Object.freeze({
+    height: 24,
+    paddingX: 8,
+    gap: 4,
+    textSize: 'xs',
     radius: 'full',
   }),
   button: Object.freeze({
@@ -274,6 +317,18 @@ export const componentContracts: ComponentContracts = Object.freeze({
     paddingX: Object.freeze({ sm: 12, md: 12, lg: 16 }),
     textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
     radius: 'md',
+  }),
+  separator: Object.freeze({
+    thickness: 1,
+  }),
+  tabs: Object.freeze({
+    listPadding: 4,
+    listGap: 4,
+    triggerHeight: 32,
+    triggerPaddingX: 12,
+    triggerTextSize: 'sm',
+    triggerRadius: 'md',
+    contentGap: 16,
   }),
   textarea: Object.freeze({
     minHeight: Object.freeze({ sm: 80, md: 80, lg: 80 }),

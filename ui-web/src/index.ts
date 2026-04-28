@@ -15,6 +15,7 @@ export {
   type ModeName,
 } from './theme';
 export { Button, buttonVariants, type ButtonProps } from './ui/button';
+export { Badge, badgeVariants, type BadgeProps } from './ui/badge';
 export {
   Avatar,
   avatarVariants,
@@ -25,6 +26,8 @@ export { Card, cardVariants, type CardRootProps } from './ui/card';
 export { Dialog } from './ui/dialog';
 export { Field, type FieldLabelProps, type FieldRootProps } from './ui/field';
 export { Input, inputVariants, type InputProps } from './ui/input';
+export { Separator, type SeparatorProps } from './ui/separator';
+export { Tabs, type TabsRootProps, type TabsTriggerProps, type TabsContentProps } from './ui/tabs';
 export { Textarea, textareaVariants, type TextareaProps } from './ui/textarea';
 export {
   Div,

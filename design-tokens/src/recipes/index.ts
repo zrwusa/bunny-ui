@@ -12,21 +12,27 @@
  */
 
 import { type AvatarRecipe, avatarRecipe } from './avatar';
+import { type BadgeRecipe, badgeRecipe } from './badge';
 import { type ButtonRecipe, buttonRecipe } from './button';
 import { type CardRecipe, cardRecipe } from './card';
 import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
+import { type SeparatorRecipe, separatorRecipe } from './separator';
+import { type TabsRecipe, tabsRecipe } from './tabs';
 import { type TextareaRecipe, textareaRecipe } from './textarea';
 import { type TypographyRecipe, typographyRecipe } from './typography';
 
 export const componentRecipes = {
   avatar: avatarRecipe,
+  badge: badgeRecipe,
   button: buttonRecipe,
   card: cardRecipe,
   dialog: dialogRecipe,
   field: fieldRecipe,
   input: inputRecipe,
+  separator: separatorRecipe,
+  tabs: tabsRecipe,
   textarea: textareaRecipe,
   typography: typographyRecipe,
 } as const;
@@ -35,22 +41,28 @@ export type ComponentRecipes = typeof componentRecipes;
 
 export type {
   AvatarRecipe,
+  BadgeRecipe,
   ButtonRecipe,
   CardRecipe,
   DialogRecipe,
   FieldRecipe,
   InputRecipe,
+  SeparatorRecipe,
+  TabsRecipe,
   TextareaRecipe,
   TypographyRecipe,
 };
 
 export {
   avatarRecipe,
+  badgeRecipe,
   buttonRecipe,
   cardRecipe,
   dialogRecipe,
   fieldRecipe,
   inputRecipe,
+  separatorRecipe,
+  tabsRecipe,
   textareaRecipe,
   typographyRecipe,
 };
