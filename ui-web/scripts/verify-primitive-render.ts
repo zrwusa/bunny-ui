@@ -13,7 +13,7 @@
  * Run via `pnpm --filter @bunny-ui/ui-web verify` (chained after
  * verify-primitives.ts).
  */
-import { Div, H1, P, Span } from '../src/primitives';
+import { Div, Heading, P, Span } from '../src/primitives';
 import { __resetGovernedPropsMemory } from '../src/primitives';
 
 interface RenderCase {
@@ -30,8 +30,8 @@ const cases: RenderCase[] = [
     expectedSubstrings: ['<div>', 'arbitrary-value', 'w-[33px]'],
   },
   {
-    name: '<H1 className="text-red-500"> triggers raw-palette warning',
-    invoke: () => H1({ className: 'text-red-500', children: 'x' }),
+    name: '<Heading level={1} className="text-red-500"> triggers raw-palette warning',
+    invoke: () => Heading({ level: 1, className: 'text-red-500', children: 'x' }),
     expectedSubstrings: ['<h1>', 'raw-palette', 'text-red-500'],
   },
   {

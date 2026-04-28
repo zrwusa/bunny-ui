@@ -134,3 +134,5 @@ export { componentContracts } from './component-contracts';
 export type { ComponentContracts } from './component-contracts';
 export { componentClasses } from './component-classes';
 export type { ComponentClasses } from './component-classes';
+export { componentSemantics } from './component-semantics';
+export type { ComponentSemantics } from './component-semantics';

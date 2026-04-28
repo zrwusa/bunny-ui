@@ -1,4 +1,4 @@
-export { cn } from './lib/cn';
+export { cn } from './internal/cn';
 export {
   ThemeProvider,
   ThemeScope,
@@ -23,4 +23,12 @@ export {
   type AvatarFallbackProps,
 } from './ui/avatar';
 export { Dialog } from './ui/dialog';
-export { View, Text, Pressable, ScrollView, H1, H2, H3, H4 } from './primitives';
+export {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  Heading,
+  type HeadingProps,
+  Screen,
+} from './primitives';

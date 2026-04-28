@@ -2,7 +2,7 @@ import { componentClasses } from '@bunny-ui/design-tokens';
 import { Slot } from '@radix-ui/react-slot';
 import { type VariantProps, cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.button;
 

@@ -1,6 +1,9 @@
 /**
  * Barrel for the primitive gateway. The package barrel re-exports from here,
- * so `import { Div, H1 } from '@bunny-ui/ui-web'` is the public path.
+ * so `import { Div, Heading, Page } from '@bunny-ui/ui-web'` is the public path.
+ *
+ * Heading note: there is a single `Heading` primitive with a `level` prop
+ * (per the architecture spec §5.4) — no individual `H1`…`H6` exports.
  *
  * `assertGovernedProps` and `__resetGovernedPropsMemory` are exported for
  * the verifier in `scripts/verify-primitives.ts`. They are not part of the
@@ -10,12 +13,9 @@ export {
   Div,
   Span,
   P,
-  H1,
-  H2,
-  H3,
-  H4,
-  H5,
-  H6,
+  Heading,
+  type HeadingProps,
+  Page,
   Header,
   Footer,
   Main,

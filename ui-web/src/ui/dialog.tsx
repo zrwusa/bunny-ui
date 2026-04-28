@@ -1,7 +1,7 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { ComponentProps } from 'react';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.dialog;
 

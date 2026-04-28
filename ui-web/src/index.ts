@@ -1,4 +1,4 @@
-export { cn } from './lib/cn';
+export { cn } from './internal/cn';
 export {
   ThemeProvider,
   ThemeScope,
@@ -26,12 +26,9 @@ export {
   Div,
   Span,
   P,
-  H1,
-  H2,
-  H3,
-  H4,
-  H5,
-  H6,
+  Heading,
+  type HeadingProps,
+  Page,
   Header,
   Footer,
   Main,

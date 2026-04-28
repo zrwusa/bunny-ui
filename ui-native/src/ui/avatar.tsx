@@ -2,7 +2,7 @@ import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { type ReactNode, createContext, useContext, useState } from 'react';
 import { Image, type ImageProps, Text, type TextProps, View, type ViewProps } from 'react-native';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.avatar;
 

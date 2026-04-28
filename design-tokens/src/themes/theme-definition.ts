@@ -1,0 +1,213 @@
+/**
+ * Theme input contract — the formal `ThemeDefinition` shape every official
+ * brand must conform to.
+ *
+ * Why this layer exists
+ * ---------------------
+ * `docs/architecture/ui-system-architecture/design-tokens-and-theme-architecture.md` §5
+ * specifies that "every official theme must be formalized as a governed input
+ * definition" with explicit `meta`, `foundations`, `semantics`, and `recipes`
+ * fields. The verifier asserts every brand provides each.
+ *
+ * Phase 1 honest reality
+ * ----------------------
+ * Brands currently *share* most foundations and recipes — only the brand
+ * palette (`foundations.color`) and the resolved global semantic colors
+ * (`semantics.global`) actually fork per brand. Typography / spacing / radius /
+ * shadow / motion are centralised primitives, and component recipes are a
+ * single shared map across brands.
+ *
+ * Rather than pretend each brand has its own copy (which would invite drift),
+ * we model the contract as: each brand provides a *reference* to the shared
+ * foundation/recipe, plus its own resolved color slice. When Phase 2 adds
+ * brand-specific recipe forks (e.g. calm uses softer radii), the field
+ * already exists and turns from "shared reference" into "branch override".
+ *
+ * The interface is intentionally a superset: optional fields hold space for
+ * components we haven't built yet (input/card/sheet/tabs/nav/badge/toast/
+ * listItem) so brands stay declaration-complete as components fill in.
+ */
+
+import { type BrandName, type BrandPalette, brandNames, brandPalettes } from '../raw';
+import { elevation } from '../raw/elevation';
+import { duration, easing } from '../raw/motion';
+import { radii } from '../raw/radii';
+import { spacing } from '../raw/spacing';
+import {
+  fontFamilies,
+  fontSizes,
+  fontWeights,
+  letterSpacing,
+  lineHeights,
+} from '../raw/typography';
+import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
+import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
+import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
+import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
+import type { ColorRole } from '../semantic';
+import { type ComponentSemantics, componentSemantics } from '../semantic/component-semantics';
+import { type Density, type Mode, modeNames } from './dimensions';
+// NOTE: import the resolved-themes module via a relative *file* path rather
+// than the barrel. The barrel re-exports `themeDefinitions` from this file,
+// so going through it would create a circular module-init order and fail at
+// runtime with "Cannot access 'themes' before initialization".
+import { type ThemeColors, themes } from './resolved';
+
+/**
+ * Brand-owned palette foundation. Today every brand ships exactly one palette
+ * shape (neutral + brand accent + shared danger). Forks happen here when
+ * Phase 2 adds e.g. brand-specific danger or success scales.
+ */
+export interface ColorFoundation {
+  readonly palette: BrandPalette;
+  /** Resolved per-mode color cells — output of the (palette × table) resolver. */
+  readonly modes: Readonly<Record<Mode, { readonly colors: ThemeColors }>>;
+}
+
+/**
+ * Centralised foundations. These are *not* per-brand today — every brand
+ * references the same constants. The interface still requires the field so
+ * that a Phase 2 brand fork has a typed seam to override into.
+ */
+export interface NonColorFoundations {
+  readonly typography: {
+    readonly families: typeof fontFamilies;
+    readonly sizes: typeof fontSizes;
+    readonly weights: typeof fontWeights;
+    readonly lineHeights: typeof lineHeights;
+    readonly letterSpacing: typeof letterSpacing;
+  };
+  readonly spacing: typeof spacing;
+  readonly radius: typeof radii;
+  readonly shadow: typeof elevation;
+  readonly motion: { readonly duration: typeof duration; readonly easing: typeof easing };
+  /** No `borderWidth` scale yet — mirrors spec §5 with `borderWidth?` optional. */
+  readonly borderWidth?: unknown;
+}
+
+export interface Foundations {
+  readonly color: ColorFoundation;
+  readonly typography: NonColorFoundations['typography'];
+  readonly spacing: NonColorFoundations['spacing'];
+  readonly radius: NonColorFoundations['radius'];
+  readonly shadow: NonColorFoundations['shadow'];
+  readonly motion: NonColorFoundations['motion'];
+  readonly borderWidth?: NonColorFoundations['borderWidth'];
+}
+
+/**
+ * Semantics layer — global role names + component-semantic surfaces.
+ * Today both layers are brand-invariant, but the contract holds them as
+ * brand-owned so a brand can override component semantics later (e.g. calm's
+ * Button.primary resolves to `accent` instead of `primary`).
+ */
+export interface Semantics {
+  /** All resolved `ColorRole` keys for the chosen mode — provided per-cell. */
+  readonly global: { readonly roles: ReadonlyArray<ColorRole> };
+  readonly components: ComponentSemantics;
+}
+
+/**
+ * Recipes layer — class strings per component. Optional for components not
+ * yet shipped; spec lists 10 components, we currently have 4 (avatar, button,
+ * dialog, typography). The optional fields hold space without lying.
+ */
+export interface Recipes {
+  readonly avatar: AvatarRecipe;
+  readonly button: ButtonRecipe;
+  readonly dialog: DialogRecipe;
+  readonly typography: TypographyRecipe;
+  readonly input?: unknown;
+  readonly card?: unknown;
+  readonly sheet?: unknown;
+  readonly tabs?: unknown;
+  readonly nav?: unknown;
+  readonly badge?: unknown;
+  readonly toast?: unknown;
+  readonly listItem?: unknown;
+}
+
+export interface ThemeMeta {
+  readonly brand: BrandName;
+  /** SemVer of this brand's theme definition — bump on a breaking color shift. */
+  readonly version: string;
+  readonly supportedModes: ReadonlyArray<Mode>;
+  readonly supportedDensities?: ReadonlyArray<Density>;
+}
+
+/**
+ * The contract every brand fulfils. The verifier asserts:
+ *   - meta.brand ∈ brandNames
+ *   - foundations.color.modes covers every supportedMode
+ *   - semantics.global.roles ⊇ colorRoles (no missing role)
+ *   - semantics.components.button has every required variant
+ *   - recipes.{avatar,button,dialog,typography} present (not optional today)
+ */
+export interface ThemeDefinition {
+  readonly meta: ThemeMeta;
+  readonly foundations: Foundations;
+  readonly semantics: Semantics;
+  readonly recipes: Recipes;
+}
+
+/**
+ * Build the per-brand definition by composing shared foundations with the
+ * brand's resolved color cells. Centralising this construction means the
+ * three brands stay structurally identical — the only diff is `meta.brand`,
+ * `foundations.color.palette`, and `foundations.color.modes`.
+ *
+ * If a brand ever needs a real fork (e.g. its own button recipe), it
+ * graduates from this helper to a hand-written object.
+ */
+function buildThemeDefinition(brand: BrandName): ThemeDefinition {
+  return Object.freeze({
+    meta: Object.freeze({
+      brand,
+      version: '0.1.0',
+      supportedModes: modeNames,
+      supportedDensities: ['comfortable'] as const,
+    }),
+    foundations: Object.freeze({
+      color: Object.freeze({
+        palette: brandPalettes[brand],
+        modes: themes[brand],
+      }),
+      typography: Object.freeze({
+        families: fontFamilies,
+        sizes: fontSizes,
+        weights: fontWeights,
+        lineHeights,
+        letterSpacing,
+      }),
+      spacing,
+      radius: radii,
+      shadow: elevation,
+      motion: Object.freeze({ duration, easing }),
+    }),
+    semantics: Object.freeze({
+      global: Object.freeze({
+        roles: Object.keys(themes[brand].light.colors) as ColorRole[],
+      }),
+      components: componentSemantics,
+    }),
+    recipes: Object.freeze({
+      avatar: avatarRecipe,
+      button: buttonRecipe,
+      dialog: dialogRecipe,
+      typography: typographyRecipe,
+    }),
+  });
+}
+
+/**
+ * Per-brand theme definitions. Verifier asserts completeness against the
+ * `ThemeDefinition` interface and against `colorRoles`. Apps should not
+ * read these directly — go through `themes[brand][mode].colors` for
+ * resolved values, or through ThemeProvider for runtime.
+ */
+export const themeDefinitions: Readonly<Record<BrandName, ThemeDefinition>> = Object.freeze(
+  Object.fromEntries(brandNames.map((brand) => [brand, buildThemeDefinition(brand)])) as Record<
+    BrandName,
+    ThemeDefinition
+  >
+);

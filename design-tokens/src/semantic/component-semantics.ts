@@ -1,0 +1,157 @@
+/**
+ * Component semantic tokens — Layer 4 of the contract stack.
+ *
+ * Per `docs/architecture/ui-system-architecture/design-tokens-and-theme-architecture.md` §3.4,
+ * global semantics alone are not enough for full re-skinning. Theme-critical
+ * components need dedicated semantic surfaces such as `button.primary.bg` /
+ * `button.primary.fg` / `dialog.overlay.bg`, so a brand can change a button's
+ * surface treatment without forcing every app screen to override it locally.
+ *
+ * Each token in this file resolves to a **global semantic role** (a member of
+ * `colorRoles`), not to a hex literal. That keeps the brand-resolution layer
+ * (themes/index.ts) the only place where role → hex happens.
+ *
+ * Status note (2026-04-28)
+ * ------------------------
+ * The current bunny-ui consumes global semantic tokens directly in
+ * `ui-web/src/ui/button.tsx` etc. (e.g. `bg-primary`). That's fine when every
+ * brand wants the same role mapping. The component-semantic layer is the
+ * **escape valve** for brands that want a different mapping — e.g. a brand
+ * whose Button primary should use `accent` instead of `primary`. Component
+ * code should migrate to consume this map (instead of the global role
+ * directly) when the first brand needs that flexibility, not before.
+ *
+ * The verifier already enforces that every value below is a valid `ColorRole`,
+ * so adding a typo (`'primaryy'`) fails the build before it can ship.
+ */
+
+import type { ColorRole } from './index';
+
+interface ButtonVariantSemantic {
+  /** Resting background. */
+  readonly bg: ColorRole;
+  /** Resting foreground (label + icon). */
+  readonly fg: ColorRole;
+  /** Border colour, if the variant uses a visible border. */
+  readonly border?: ColorRole;
+  /** Hover background. */
+  readonly hoverBg?: ColorRole;
+  /** Active background. */
+  readonly activeBg?: ColorRole;
+  /** Disabled background. */
+  readonly disabledBg?: ColorRole;
+  /** Disabled foreground. */
+  readonly disabledFg?: ColorRole;
+}
+
+interface ButtonSemantic {
+  readonly default: ButtonVariantSemantic;
+  readonly destructive: ButtonVariantSemantic;
+  readonly outline: ButtonVariantSemantic;
+  readonly secondary: ButtonVariantSemantic;
+  readonly ghost: ButtonVariantSemantic;
+  readonly link: ButtonVariantSemantic;
+  /** Focus ring is shared across all variants. */
+  readonly focusRing: ColorRole;
+}
+
+interface DialogSemantic {
+  /** Overlay behind the modal. Alpha lives on the `componentContracts.dialog.overlayAlpha` numeric. */
+  readonly overlayBg: ColorRole;
+  /** Card surface. */
+  readonly contentBg: ColorRole;
+  /** Card foreground (title, body). */
+  readonly contentFg: ColorRole;
+  /** Border around the card, if any. */
+  readonly border: ColorRole;
+}
+
+interface AvatarSemantic {
+  /** Fallback surface (when no image loads). */
+  readonly fallbackBg: ColorRole;
+  /** Fallback letter colour. */
+  readonly fallbackFg: ColorRole;
+}
+
+interface HeadingSemantic {
+  /** Default heading colour. */
+  readonly fg: ColorRole;
+}
+
+export interface ComponentSemantics {
+  readonly button: ButtonSemantic;
+  readonly dialog: DialogSemantic;
+  readonly avatar: AvatarSemantic;
+  readonly heading: HeadingSemantic;
+}
+
+/**
+ * Concrete component-semantic mappings. Every value is a `ColorRole` — the
+ * verifier asserts membership at build time so a typo can't ship.
+ */
+export const componentSemantics: ComponentSemantics = Object.freeze({
+  button: Object.freeze({
+    default: Object.freeze({
+      bg: 'primary',
+      fg: 'primary-foreground',
+      hoverBg: 'primary-hover',
+      activeBg: 'primary-active',
+      disabledBg: 'primary-disabled',
+      disabledFg: 'primary-foreground',
+    }),
+    destructive: Object.freeze({
+      bg: 'destructive',
+      fg: 'destructive-foreground',
+      hoverBg: 'destructive-hover',
+      activeBg: 'destructive-active',
+      disabledBg: 'destructive-disabled',
+      disabledFg: 'destructive-foreground',
+    }),
+    outline: Object.freeze({
+      bg: 'background',
+      fg: 'foreground',
+      border: 'input',
+      hoverBg: 'accent-hover',
+      activeBg: 'accent-active',
+      disabledBg: 'background',
+      disabledFg: 'muted-foreground',
+    }),
+    secondary: Object.freeze({
+      bg: 'secondary',
+      fg: 'secondary-foreground',
+      hoverBg: 'secondary-hover',
+      activeBg: 'secondary-active',
+      disabledBg: 'secondary-disabled',
+      disabledFg: 'muted-foreground',
+    }),
+    ghost: Object.freeze({
+      bg: 'background',
+      fg: 'foreground',
+      hoverBg: 'accent-hover',
+      activeBg: 'accent-active',
+      disabledBg: 'background',
+      disabledFg: 'muted-foreground',
+    }),
+    link: Object.freeze({
+      bg: 'background',
+      fg: 'primary',
+      hoverBg: 'background',
+      activeBg: 'background',
+      disabledFg: 'muted-foreground',
+    }),
+    focusRing: 'ring',
+  }),
+  dialog: Object.freeze({
+    overlayBg: 'foreground',
+    contentBg: 'background',
+    contentFg: 'foreground',
+    border: 'border',
+  }),
+  avatar: Object.freeze({
+    fallbackBg: 'muted',
+    fallbackFg: 'muted-foreground',
+  }),
+  heading: Object.freeze({
+    fg: 'foreground',
+  }),
+});

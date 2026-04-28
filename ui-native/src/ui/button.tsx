@@ -3,7 +3,7 @@ import * as Slot from '@rn-primitives/slot';
 import { type VariantProps, cva } from 'class-variance-authority';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.button;
 

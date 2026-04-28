@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "codegen": "tsx scripts/codegen.ts",
     "codegen:check": "tsx scripts/codegen.ts --check",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "lint:no-raw-color": "tsx scripts/lint-no-raw-color.ts"
   },
   "devDependencies": {
     "@vfh/config": "workspace:*",

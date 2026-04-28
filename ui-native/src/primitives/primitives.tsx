@@ -19,25 +19,34 @@
  *
  * Typography defaults
  * -------------------
- * `<H1>`–`<H4>` are Text-based primitives that ship the NativeWind-compatible
- * subset of shadcn/ui's typography defaults (`text-4xl font-extrabold
- * tracking-tight` etc.) — sourced from
- * `componentClasses.typography.native` and verified against
+ * `<Heading level={1..4}>` is a Text-based primitive that ships the
+ * NativeWind-compatible subset of shadcn/ui's typography defaults
+ * (`text-4xl font-extrabold tracking-tight` etc.) — sourced from
+ * `componentRecipes.typography.native` and verified against
  * `componentContracts.typography`. Web-only niceties (`text-balance`,
  * `border-b`, `[&:not(:first-child)]:mt-6`) drop out — NativeWind doesn't
  * support them, and emitting them would break the dev scanner.
  *
- * Why this list (View, Text, Pressable, ScrollView, H1–H4)
- * --------------------------------------------------------
+ * RN has no native heading semantic, so `<Heading level={…}>` is purely a
+ * *visual default*. Levels 5 and 6 render as bare Text (no default class) —
+ * the design system intentionally does not ship defaults beyond H4 (parity
+ * with shadcn/ui and ui-web).
+ *
+ * Layout primitive
+ * ----------------
+ * `<Screen>` is the canonical screen surface — `<View>` with a baseline
+ * `flex-1 bg-background` so an app just wraps its content and gets a
+ * full-height themed root. It's the native counterpart of `<Page>` on web.
+ *
+ * Why this list (View, Text, Pressable, ScrollView, Heading, Screen)
+ * ------------------------------------------------------------------
  * The first four are the most-used RN primitives where developers reach for
  * raw className and inline style. Image/TextInput/FlatList/etc. have richer
  * prop surfaces with platform quirks worth wrapping deliberately as named
- * components, not as bare gateways. The headings are typed as RN `Text` so
- * they slot anywhere a Text would — no semantic role distinction in RN
- * (unlike HTML's `<h1>` landmark) means H1–H4 are *purely visual defaults*
- * here. Adding more is mechanical — call `createPrimitive` again.
+ * components, not as bare gateways. `Heading` and `Screen` mirror web's
+ * `Heading` / `Page` so cross-platform code reads the same on both sides.
  */
-import { componentClasses } from '@bunny-ui/design-tokens';
+import { componentRecipes } from '@bunny-ui/design-tokens';
 import { type ComponentType, createElement } from 'react';
 import {
   type PressableProps,
@@ -49,7 +58,7 @@ import {
   type TextProps,
   type ViewProps,
 } from 'react-native';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 import { assertGovernedProps } from './assert-governed-props';
 
 /**
@@ -107,18 +116,68 @@ function createPrimitive<P extends GovernedProps>(
   return Primitive;
 }
 
-const typo = componentClasses.typography.native;
+const typo = componentRecipes.typography.native;
 
 export const View = createPrimitive<ViewProps>('View', RNView);
 export const Text = createPrimitive<TextProps>('Text', RNText);
 export const Pressable = createPrimitive<PressableProps>('Pressable', RNPressable);
 export const ScrollView = createPrimitive<ScrollViewProps>('ScrollView', RNScrollView);
 
-// ── Headings (Text-based, visual defaults only) ─────────────────────────
-// RN has no native heading semantic — these are Text components with the
-// same default classes their `<H1>` … `<H4>` web counterparts ship. Use
-// them when you want the visual rhythm without rewriting the className.
-export const H1 = createPrimitive<TextProps>('H1', RNText, typo.h1);
-export const H2 = createPrimitive<TextProps>('H2', RNText, typo.h2);
-export const H3 = createPrimitive<TextProps>('H3', RNText, typo.h3);
-export const H4 = createPrimitive<TextProps>('H4', RNText, typo.h4);
+// ── Heading (Text-based, visual defaults only) ──────────────────────────
+/**
+ * `<Heading level={1..6}>` — the canonical heading primitive. Renders a
+ * governed `<Text>` with the typography recipe class for levels 1–4. Levels
+ * 5 and 6 render bare Text — the design system intentionally does not ship
+ * defaults beyond H4 (parity with shadcn/ui and ui-web).
+ *
+ * Why a single primitive instead of separate `<H1>` … `<H4>` exports:
+ * `docs/architecture/ui-system-architecture/ui-system-architecture.md` §5.4
+ * specifies `Heading` as the single primitive name across web and native.
+ * RN has no native heading semantic, so `level` here is *purely visual*, but
+ * keeping the name in lockstep with web means cross-platform code reads the
+ * same on both sides.
+ */
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface HeadingProps extends TextProps {
+  /** Visual rhythm level. Maps to typography recipe h1–h4; 5 & 6 are bare. */
+  level: HeadingLevel;
+}
+
+const headingDefaultClass: Record<HeadingLevel, string | undefined> = {
+  1: typo.h1,
+  2: typo.h2,
+  3: typo.h3,
+  4: typo.h4,
+  5: undefined,
+  6: undefined,
+};
+
+export function Heading({ level, className, ...rest }: HeadingProps) {
+  const defaultClassName = headingDefaultClass[level];
+  if (isDev) {
+    const restWithStyle = rest as { style?: unknown };
+    assertGovernedProps('Heading', {
+      className: typeof className === 'string' ? className : undefined,
+      style: restWithStyle.style,
+    });
+  }
+  const userClass = typeof className === 'string' ? className : undefined;
+  const merged = defaultClassName || userClass ? cn(defaultClassName, userClass) : undefined;
+  return createElement(RNText, {
+    ...rest,
+    className: merged && merged.length > 0 ? merged : undefined,
+  });
+}
+Heading.displayName = 'bunny.Heading';
+
+// ── Screen landmark ─────────────────────────────────────────────────────
+/**
+ * `<Screen>` — full-height themed screen surface. Renders a governed `<View>`
+ * with `flex-1 bg-background` baseline. Native counterpart of `<Page>` on web.
+ *
+ * The default classes are the screen baseline every screen wants (full-height
+ * fill + theme background). Apps override via twMerge (e.g.
+ * `<Screen className="bg-card">` swaps the surface).
+ */
+export const Screen = createPrimitive<ViewProps>('Screen', RNView, 'flex-1 bg-background');

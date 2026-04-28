@@ -26,8 +26,12 @@ import {
   colorRoles,
   componentClasses,
   componentContracts,
+  largeContrastPairs,
+  strictContrastPairs,
 } from '../src/semantic';
-import { modeNames, themes } from '../src/themes';
+import { componentSemantics } from '../src/semantic/component-semantics';
+import { modeNames, themeDefinitions, themes } from '../src/themes';
+import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
 type Failure = { check: string; detail: string };
 const failures: Failure[] = [];
@@ -457,12 +461,140 @@ for (const tag of headingTags) {
   );
 }
 
+// 9. **ThemeDefinition completeness.** Every brand must produce a typed
+// ThemeDefinition with meta + foundations + semantics + recipes. The
+// architecture spec (`design-tokens-and-theme-architecture.md` §5) requires
+// each brand to formalize these explicitly — the verifier asserts the shape
+// at runtime so a brand can't silently ship a half-built definition.
+const REQUIRED_RECIPE_KEYS = ['avatar', 'button', 'dialog', 'typography'] as const;
+const REQUIRED_BUTTON_VARIANTS = [
+  'default',
+  'destructive',
+  'outline',
+  'secondary',
+  'ghost',
+  'link',
+] as const;
+
+for (const brand of brandNames) {
+  const def = themeDefinitions[brand];
+  if (!def) {
+    fail('themeDefinitions index', `missing brand "${brand}"`);
+    continue;
+  }
+
+  // 9a. meta
+  expectEq(`themeDefinitions.${brand}.meta.brand`, def.meta.brand, brand);
+  expectNonEmptyString(`themeDefinitions.${brand}.meta.version`, def.meta.version);
+  for (const mode of modeNames) {
+    if (!def.meta.supportedModes.includes(mode)) {
+      fail(
+        `themeDefinitions.${brand}.meta.supportedModes`,
+        `missing mode "${mode}" in [${def.meta.supportedModes.join(', ')}]`
+      );
+    }
+  }
+
+  // 9b. foundations.color — modes must cover every supportedMode
+  for (const mode of def.meta.supportedModes) {
+    if (!def.foundations.color.modes[mode]) {
+      fail(
+        `themeDefinitions.${brand}.foundations.color.modes`,
+        `missing resolved cell for mode "${mode}"`
+      );
+    }
+  }
+
+  // 9c. semantics.global.roles must be a superset of colorRoles
+  const declaredRoles = new Set(def.semantics.global.roles);
+  for (const role of colorRoles) {
+    if (!declaredRoles.has(role)) {
+      fail(`themeDefinitions.${brand}.semantics.global.roles`, `missing role "${role}"`);
+    }
+  }
+
+  // 9d. semantics.components.button must define every required variant
+  for (const variant of REQUIRED_BUTTON_VARIANTS) {
+    const v = def.semantics.components.button[variant];
+    if (!v) {
+      fail(`themeDefinitions.${brand}.semantics.components.button`, `missing variant "${variant}"`);
+      continue;
+    }
+    expectNonEmptyString(
+      `themeDefinitions.${brand}.semantics.components.button.${variant}.bg`,
+      v.bg
+    );
+    expectNonEmptyString(
+      `themeDefinitions.${brand}.semantics.components.button.${variant}.fg`,
+      v.fg
+    );
+  }
+
+  // 9e. recipes — required keys must all be present (optional keys may be undefined)
+  for (const key of REQUIRED_RECIPE_KEYS) {
+    if (def.recipes[key] === undefined || def.recipes[key] === null) {
+      fail(`themeDefinitions.${brand}.recipes.${key}`, 'missing required recipe');
+    }
+  }
+}
+
+// 10. **Component-semantic role validation.** Every value in
+// `componentSemantics` must be a real `ColorRole`. TypeScript already
+// enforces this at compile time, but the verifier re-checks at runtime so a
+// dynamically-built or hot-patched semantic map can't slip through.
+const colorRoleSet = new Set<string>(colorRoles);
+
+function walkSemantics(path: string, node: unknown) {
+  if (typeof node === 'string') {
+    if (!colorRoleSet.has(node)) {
+      fail('componentSemantics role validity', `${path} = "${node}" is not a valid ColorRole`);
+    }
+    return;
+  }
+  if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+      walkSemantics(`${path}.${k}`, v);
+    }
+  }
+}
+walkSemantics('componentSemantics', componentSemantics);
+
+// 11. **Cross-brand WCAG contrast.** `codegen.ts` runs this gate before
+// emitting CSS, but `verify` is the lighter pre-PR check developers run
+// most often. Replicate the loop here so a brand-table edit fails verify
+// without needing a full codegen pass.
+for (const brand of brandNames) {
+  for (const mode of modeNames) {
+    const cell = themes[brand][mode].colors;
+    for (const [bg, fg] of strictContrastPairs) {
+      const ratio = contrastRatio(cell[bg], cell[fg]);
+      if (ratio < WCAG_AA_NORMAL) {
+        fail(
+          `contrast.${brand}.${mode}.${bg}/${fg}`,
+          `${ratio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 (WCAG AA normal)`
+        );
+      }
+    }
+    for (const [bg, fg] of largeContrastPairs) {
+      const ratio = contrastRatio(cell[bg], cell[fg]);
+      if (ratio < WCAG_AA_LARGE) {
+        fail(
+          `contrast.${brand}.${mode}.${bg}/${fg}`,
+          `${ratio.toFixed(2)}:1 < ${WCAG_AA_LARGE}:1 (WCAG AA large)`
+        );
+      }
+    }
+  }
+}
+
 // Report.
 if (failures.length === 0) {
   const cells = brandNames.length * modeNames.length;
   console.log(
     `[verify] OK — ${brandNames.length} brands × ${modeNames.length} modes = ${cells} cells, ` +
-      `${colorRoles.length} roles each, all contracts sane, all class strings ↔ contract values aligned.`
+      `${colorRoles.length} roles each, all contracts sane, all class strings ↔ contract values ` +
+      `aligned, ${brandNames.length} ThemeDefinitions complete, all componentSemantics roles ` +
+      `valid, WCAG AA contrast clean across all cells.`
   );
   process.exit(0);
 }

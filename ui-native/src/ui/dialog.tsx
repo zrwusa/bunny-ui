@@ -3,7 +3,7 @@ import * as DialogPrimitive from '@rn-primitives/dialog';
 import { PortalHost } from '@rn-primitives/portal';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, Text, View, type ViewProps } from 'react-native';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.dialog;
 

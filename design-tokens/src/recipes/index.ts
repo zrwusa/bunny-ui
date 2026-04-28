@@ -1,0 +1,30 @@
+/**
+ * Recipes — Layer 5 of the contract stack.
+ *
+ * A recipe is the governed visual expression of a component beyond global
+ * token lookup: heights, paddings, radii, gap, icon sizes, state treatment,
+ * variant treatment. Recipes consume scale-bridge keys (so every value is
+ * provably reachable as a literal Tailwind class) and are cross-checked
+ * against `componentContracts` by the verifier.
+ *
+ * One file per component family. The aggregate `componentRecipes` map is the
+ * runtime entry point a component imports to read its own visual contract.
+ */
+
+import { type AvatarRecipe, avatarRecipe } from './avatar';
+import { type ButtonRecipe, buttonRecipe } from './button';
+import { type DialogRecipe, dialogRecipe } from './dialog';
+import { type TypographyRecipe, typographyRecipe } from './typography';
+
+export const componentRecipes = {
+  avatar: avatarRecipe,
+  button: buttonRecipe,
+  dialog: dialogRecipe,
+  typography: typographyRecipe,
+} as const;
+
+export type ComponentRecipes = typeof componentRecipes;
+
+export type { AvatarRecipe, ButtonRecipe, DialogRecipe, TypographyRecipe };
+
+export { avatarRecipe, buttonRecipe, dialogRecipe, typographyRecipe };

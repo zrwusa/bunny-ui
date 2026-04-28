@@ -2,7 +2,7 @@ import { componentClasses } from '@bunny-ui/design-tokens';
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { type ComponentProps, createContext, useContext } from 'react';
-import { cn } from '../lib/cn';
+import { cn } from '../internal/cn';
 
 const c = componentClasses.avatar;
 
