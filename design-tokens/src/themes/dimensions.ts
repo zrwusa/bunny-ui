@@ -10,12 +10,10 @@
  *   - `contrast`  optional
  *   - `platform`  only when unavoidable (intentionally not exposed yet)
  *
- * `density` and `contrast` are **declared** here so the type surface is stable
- * and the runtime can plumb them through without a breaking change later, but
- * they are **not currently consumed** by any component recipe. When the first
- * recipe needs them, it will be a one-side change in that recipe's class map
- * (e.g. `button.height.md.compact = 'h-9'`) — the dimension type already
- * permits the value, so there's no architecture rev required.
+ * `density` is consumed through governed token-variable profiles: recipes keep
+ * using approved keys (`p-4`, `gap-2`, `text-sm`), and the active density
+ * changes what those keys resolve to. `contrast` is still declared but not yet
+ * consumed.
  *
  * `platform` is intentionally absent. The architecture leaves it as a
  * last-resort dimension and we have no current case for it. Adding it later
@@ -35,7 +33,7 @@ export type ModeName = Mode;
 
 export type Brand = (typeof brandNames)[number];
 
-export const densityValues = ['comfortable', 'compact'] as const;
+export const densityValues = ['comfortable', 'compact', 'spacious'] as const;
 export type Density = (typeof densityValues)[number];
 
 export const contrastValues = ['standard', 'high'] as const;

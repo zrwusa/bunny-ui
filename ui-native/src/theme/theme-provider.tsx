@@ -1,10 +1,13 @@
 import {
   type BrandName,
+  type Density,
   type ModeName,
   type NativeTheme,
   type ThemeName,
   brandNames,
   brandStyleProfiles,
+  densityStyleProfiles,
+  densityValues,
   nativeThemes,
   themes,
 } from '@bunny-ui/design-tokens';
@@ -47,8 +50,12 @@ export interface ThemeContextValue {
   mode: ModeName;
   /** Change brand (persists across mode flips). */
   setBrand: (brand: BrandName) => void;
+  /** Active density. */
+  density: Density;
   /** Change mode (persists across brand flips). */
   setMode: (mode: ModeName) => void;
+  /** Change density (persists across brand/mode flips). */
+  setDensity: (density: Density) => void;
   /** Resolved theme for (brand, mode) — escape hatch for non-className styling. */
   theme: NativeTheme;
   /** @deprecated Use `mode`. Kept for back-compat with existing demo code. */
@@ -65,6 +72,8 @@ export interface ThemeProviderProps {
   defaultBrand?: BrandName;
   /** Initial mode. Defaults to 'light'. */
   defaultMode?: ModeName;
+  /** Initial density. Defaults to 'comfortable'. */
+  defaultDensity?: Density;
   /** @deprecated Use `defaultMode`. */
   defaultTheme?: ThemeName;
 }
@@ -87,7 +96,11 @@ function getWebRoot(): WebRoot | null {
  * VariableContextProvider on native to override the default-brand values
  * compiled into native-theme.css.
  */
-function buildVarMap(brand: BrandName, mode: ModeName): Record<`--${string}`, string> {
+function buildVarMap(
+  brand: BrandName,
+  mode: ModeName,
+  density: Density
+): Record<`--${string}`, string> {
   const colors = themes[brand][mode].colors;
   const entries: Array<[`--${string}`, string]> = [];
   for (const [role, value] of Object.entries(colors)) {
@@ -115,6 +128,17 @@ function buildVarMap(brand: BrandName, mode: ModeName): Record<`--${string}`, st
   for (const [key, value] of Object.entries(profile.shadow ?? {})) {
     entries.push([`--shadow-${key}` as const, value]);
   }
+
+  const densityProfile = densityStyleProfiles[density];
+  for (const [key, value] of Object.entries(densityProfile.spacing ?? {})) {
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, value]);
+  }
+  for (const [key, value] of Object.entries(densityProfile.fontSizes ?? {})) {
+    entries.push([`--font-size-${key}` as const, value]);
+  }
+  for (const [key, value] of Object.entries(densityProfile.lineHeights ?? {})) {
+    entries.push([`--line-height-${key}` as const, value]);
+  }
   return Object.fromEntries(entries);
 }
 
@@ -122,10 +146,12 @@ export function ThemeProvider({
   children,
   defaultBrand = 'default',
   defaultMode,
+  defaultDensity = 'comfortable',
   defaultTheme,
 }: ThemeProviderProps) {
   const [brand, setBrandState] = useState<BrandName>(defaultBrand);
   const [mode, setModeState] = useState<ModeName>(defaultMode ?? defaultTheme ?? 'light');
+  const [density, setDensityState] = useState<Density>(defaultDensity);
 
   // Sync DOM (web / RNW) — class + attribute on <html>.
   useEffect(() => {
@@ -139,7 +165,12 @@ export function ThemeProvider({
     } else {
       root.setAttribute('data-brand', brand);
     }
-  }, [brand, mode]);
+    if (density === 'comfortable') {
+      root.removeAttribute('data-density');
+    } else {
+      root.setAttribute('data-density', density);
+    }
+  }, [brand, density, mode]);
 
   // Sync Appearance (native) — drives NativeWind's `.dark` media query.
   useEffect(() => {
@@ -151,6 +182,7 @@ export function ThemeProvider({
 
   const setBrand = useCallback((next: BrandName) => setBrandState(next), []);
   const setMode = useCallback((next: ModeName) => setModeState(next), []);
+  const setDensity = useCallback((next: Density) => setDensityState(next), []);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
@@ -158,14 +190,16 @@ export function ThemeProvider({
       mode,
       setBrand,
       setMode,
+      density,
+      setDensity,
       theme: nativeThemes[brand][mode],
       themeName: mode,
       setTheme: setMode,
     }),
-    [brand, mode, setBrand, setMode]
+    [brand, density, mode, setBrand, setDensity, setMode]
   );
 
-  const varMap = useMemo(() => buildVarMap(brand, mode), [brand, mode]);
+  const varMap = useMemo(() => buildVarMap(brand, mode, density), [brand, density, mode]);
 
   return (
     <ThemeContext.Provider value={value}>
@@ -184,24 +218,30 @@ export interface ThemeScopeProps {
   children: ReactNode;
   brand?: BrandName;
   mode?: ModeName;
+  density?: Density;
 }
 
-export function ThemeScope({ children, brand, mode }: ThemeScopeProps) {
+export function ThemeScope({ children, brand, mode, density }: ThemeScopeProps) {
   const parent = useTheme();
   const scopedBrand = brand ?? parent.brand;
   const scopedMode = mode ?? parent.mode;
+  const scopedDensity = density ?? parent.density;
 
-  const varMap = useMemo(() => buildVarMap(scopedBrand, scopedMode), [scopedBrand, scopedMode]);
+  const varMap = useMemo(
+    () => buildVarMap(scopedBrand, scopedMode, scopedDensity),
+    [scopedBrand, scopedDensity, scopedMode]
+  );
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       ...parent,
       brand: scopedBrand,
       mode: scopedMode,
+      density: scopedDensity,
       theme: nativeThemes[scopedBrand][scopedMode],
       themeName: scopedMode,
     }),
-    [parent, scopedBrand, scopedMode]
+    [parent, scopedBrand, scopedDensity, scopedMode]
   );
 
   // On web/RNW, we also apply a data-brand attribute + dark class to a wrapping
@@ -243,5 +283,5 @@ export function useThemeReady(): boolean {
   return true;
 }
 
-export { brandNames };
-export type { BrandName, ModeName };
+export { brandNames, densityValues };
+export type { BrandName, Density, ModeName };

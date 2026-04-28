@@ -26,6 +26,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { brandStyleProfiles } from '../src/raw/brand-style-profiles';
+import { densityStyleProfiles } from '../src/raw/density-style-profiles';
 import { elevation } from '../src/raw/elevation';
 import { duration, easing } from '../src/raw/motion';
 import { type BrandName, brandNames } from '../src/raw/palettes';
@@ -41,7 +42,7 @@ import {
 import { zIndex } from '../src/raw/z-index';
 import type { BaseRole } from '../src/semantic';
 import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/semantic';
-import { type ModeName, modeNames, themes } from '../src/themes';
+import { type Density, type ModeName, densityValues, modeNames, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -144,8 +145,16 @@ function emitShadowVars(lines: string[], values: Record<string, string>, indent:
 }
 
 /** Emit brand-owned non-color foundation overrides. */
-function emitBrandStyleVars(brand: BrandName, indent: string): string {
-  const profile = brandStyleProfiles[brand];
+function emitStyleProfileVars(
+  profile: {
+    readonly spacing?: Partial<typeof spacing>;
+    readonly fontSizes?: Partial<typeof fontSizes>;
+    readonly lineHeights?: Partial<typeof lineHeights>;
+    readonly shadow?: Record<string, string>;
+    readonly radius?: Partial<typeof radii>;
+  },
+  indent: string
+): string {
   const lines: string[] = [];
   emitRadiusVars(lines, profile.radius ?? {}, indent);
   emitSpacingVars(lines, profile.spacing ?? {}, indent);
@@ -153,6 +162,14 @@ function emitBrandStyleVars(brand: BrandName, indent: string): string {
   emitLineHeightVars(lines, profile.lineHeights ?? {}, indent);
   emitShadowVars(lines, profile.shadow ?? {}, indent);
   return lines.join('\n');
+}
+
+function emitBrandStyleVars(brand: BrandName, indent: string): string {
+  return emitStyleProfileVars(brandStyleProfiles[brand], indent);
+}
+
+function emitDensityStyleVars(density: Density, indent: string): string {
+  return emitStyleProfileVars(densityStyleProfiles[density], indent);
 }
 
 /** Tailwind v4 `@theme inline` pass-through — maps each var to itself so
@@ -225,6 +242,14 @@ ${emitColorVars(brand, 'dark', '    ')}
   }`);
   }
 
+  for (const density of densityValues) {
+    if (density === 'comfortable') continue;
+    chunks.push(`
+  [data-density="${density}"] {
+${emitDensityStyleVars(density, '    ')}
+  }`);
+  }
+
   chunks.push(`}
 `);
 
@@ -265,6 +290,14 @@ ${emitBrandStyleVars(brand, '  ')}
 
 [data-brand="${brand}"].dark {
 ${emitColorVars(brand, 'dark', '  ')}
+}`);
+  }
+
+  for (const density of densityValues) {
+    if (density === 'comfortable') continue;
+    chunks.push(`
+[data-density="${density}"] {
+${emitDensityStyleVars(density, '  ')}
 }`);
   }
 

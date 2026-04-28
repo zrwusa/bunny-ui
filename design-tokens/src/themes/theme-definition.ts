@@ -60,7 +60,7 @@ import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
 import type { ColorRole } from '../semantic';
 import { type ComponentSemantics, componentSemantics } from '../semantic/component-semantics';
-import { type Density, type Mode, modeNames } from './dimensions';
+import { type Density, type Mode, densityValues, modeNames } from './dimensions';
 // NOTE: import the resolved-themes module via a relative *file* path rather
 // than the barrel. The barrel re-exports `themeDefinitions` from this file,
 // so going through it would create a circular module-init order and fail at
@@ -186,7 +186,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       brand,
       version: '0.1.0',
       supportedModes: modeNames,
-      supportedDensities: ['comfortable'] as const,
+      supportedDensities: densityValues,
     }),
     foundations: Object.freeze({
       color: Object.freeze({

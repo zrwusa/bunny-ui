@@ -15,6 +15,7 @@
 
 import { nativeThemes, nativeThemesByMode } from '../src/native-theme';
 import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
+import { densityStyleProfiles } from '../src/raw/density-style-profiles';
 import { brandNames, brandPalettes } from '../src/raw/palettes';
 import { fontFamilies } from '../src/raw/typography';
 import {
@@ -36,7 +37,7 @@ import {
   strictContrastPairs,
 } from '../src/semantic';
 import { componentSemantics } from '../src/semantic/component-semantics';
-import { modeNames, themeDefinitions, themes } from '../src/themes';
+import { densityValues, modeNames, themeDefinitions, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
 type Failure = { check: string; detail: string };
@@ -233,11 +234,20 @@ for (const expected of ['default', 'calm', 'vibrant'] as const) {
   }
 }
 
-// 2. modeNames is exactly light + dark.
+// 2. modeNames is exactly light + dark; densityValues is the governed rhythm dimension.
 expectEq('modeNames cardinality', modeNames.length, 2);
 for (const expected of ['light', 'dark'] as const) {
   if (!modeNames.includes(expected)) {
     fail('modeNames includes', `missing "${expected}"`);
+  }
+}
+expectEq('densityValues cardinality', densityValues.length, 3);
+for (const expected of ['comfortable', 'compact', 'spacious'] as const) {
+  if (!densityValues.includes(expected)) {
+    fail('densityValues includes', `missing "${expected}"`);
+  }
+  if (!densityStyleProfiles[expected]) {
+    fail('densityStyleProfiles coverage', `missing profile for "${expected}"`);
   }
 }
 
@@ -798,7 +808,12 @@ for (const brand of brandNames) {
     }
   }
 
-  // 9b. foundations.color — modes must cover every supportedMode
+  // 9b. foundations.color — modes must cover every supportedMode; density support is explicit.
+  for (const density of densityValues) {
+    if (!def.meta.supportedDensities?.includes(density)) {
+      fail(`themeDefinitions.${brand}.meta.supportedDensities`, `missing density "${density}"`);
+    }
+  }
   for (const mode of def.meta.supportedModes) {
     if (!def.foundations.color.modes[mode]) {
       fail(

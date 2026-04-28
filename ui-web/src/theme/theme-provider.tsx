@@ -1,5 +1,12 @@
 'use client';
-import { type BrandName, type ModeName, brandNames, themes } from '@bunny-ui/design-tokens';
+import {
+  type BrandName,
+  type Density,
+  type ModeName,
+  brandNames,
+  densityValues,
+  themes,
+} from '@bunny-ui/design-tokens';
 import {
   type CSSProperties,
   type ReactNode,
@@ -28,8 +35,10 @@ import {
 export interface ThemeContextValue {
   brand: BrandName;
   mode: ModeName;
+  density: Density;
   setBrand: (brand: BrandName) => void;
   setMode: (mode: ModeName) => void;
+  setDensity: (density: Density) => void;
   /** @deprecated Use `mode`. */
   themeName: ModeName;
   /** @deprecated Use `setMode`. */
@@ -42,6 +51,7 @@ export interface ThemeProviderProps {
   children: ReactNode;
   defaultBrand?: BrandName;
   defaultMode?: ModeName;
+  defaultDensity?: Density;
   /** @deprecated Use `defaultMode`. */
   defaultTheme?: ModeName;
 }
@@ -50,10 +60,12 @@ export function ThemeProvider({
   children,
   defaultBrand = 'default',
   defaultMode,
+  defaultDensity = 'comfortable',
   defaultTheme,
 }: ThemeProviderProps) {
   const [brand, setBrandState] = useState<BrandName>(defaultBrand);
   const [mode, setModeState] = useState<ModeName>(defaultMode ?? defaultTheme ?? 'light');
+  const [density, setDensityState] = useState<Density>(defaultDensity);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -65,21 +77,29 @@ export function ThemeProvider({
     } else {
       root.setAttribute('data-brand', brand);
     }
-  }, [brand, mode]);
+    if (density === 'comfortable') {
+      root.removeAttribute('data-density');
+    } else {
+      root.setAttribute('data-density', density);
+    }
+  }, [brand, density, mode]);
 
   const setBrand = useCallback((next: BrandName) => setBrandState(next), []);
   const setMode = useCallback((next: ModeName) => setModeState(next), []);
+  const setDensity = useCallback((next: Density) => setDensityState(next), []);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       brand,
       mode,
+      density,
       setBrand,
       setMode,
+      setDensity,
       themeName: mode,
       setTheme: setMode,
     }),
-    [brand, mode, setBrand, setMode]
+    [brand, density, mode, setBrand, setDensity, setMode]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -96,14 +116,16 @@ export interface ThemeScopeProps {
   children: ReactNode;
   brand?: BrandName;
   mode?: ModeName;
+  density?: Density;
   /** Extra className to merge onto the scope wrapper. */
   className?: string;
 }
 
-export function ThemeScope({ children, brand, mode, className }: ThemeScopeProps) {
+export function ThemeScope({ children, brand, mode, density, className }: ThemeScopeProps) {
   const parent = useTheme();
   const scopedBrand = brand ?? parent.brand;
   const scopedMode = mode ?? parent.mode;
+  const scopedDensity = density ?? parent.density;
 
   // Child context only — DOM attributes on the wrapper div handle CSS cascade.
   const value = useMemo<ThemeContextValue>(
@@ -111,19 +133,26 @@ export function ThemeScope({ children, brand, mode, className }: ThemeScopeProps
       ...parent,
       brand: scopedBrand,
       mode: scopedMode,
+      density: scopedDensity,
       themeName: scopedMode,
     }),
-    [parent, scopedBrand, scopedMode]
+    [parent, scopedBrand, scopedDensity, scopedMode]
   );
 
   // Keep colorScheme in sync so form controls, scrollbars, etc. adopt the mode.
   const wrapperStyle: CSSProperties = { colorScheme: scopedMode };
   const wrapperClass = [scopedMode === 'dark' ? 'dark' : '', className].filter(Boolean).join(' ');
   const brandAttr = scopedBrand === 'default' ? undefined : scopedBrand;
+  const densityAttr = scopedDensity === 'comfortable' ? undefined : scopedDensity;
 
   return (
     <ThemeContext.Provider value={value}>
-      <div className={wrapperClass || undefined} data-brand={brandAttr} style={wrapperStyle}>
+      <div
+        className={wrapperClass || undefined}
+        data-brand={brandAttr}
+        data-density={densityAttr}
+        style={wrapperStyle}
+      >
         {children}
       </div>
     </ThemeContext.Provider>
@@ -162,5 +191,5 @@ export function getResolvedColors(brand: BrandName, mode: ModeName) {
   return themes[brand][mode].colors;
 }
 
-export { brandNames };
-export type { BrandName, ModeName };
+export { brandNames, densityValues };
+export type { BrandName, Density, ModeName };

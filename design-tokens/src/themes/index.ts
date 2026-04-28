@@ -15,8 +15,8 @@
 export { brandNames } from '../raw/palettes';
 export type { BrandName } from '../raw/palettes';
 
-export { modeNames } from './dimensions';
-export type { ModeName } from './dimensions';
+export { densityValues, modeNames } from './dimensions';
+export type { Density, ModeName } from './dimensions';
 
 /**
  * Legacy alias — external callers still use `ThemeName` to mean light/dark mode.

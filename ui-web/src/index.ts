@@ -8,10 +8,12 @@ export {
   useBrand,
   getResolvedColors,
   brandNames,
+  densityValues,
   type ThemeProviderProps,
   type ThemeScopeProps,
   type ThemeContextValue,
   type BrandName,
+  type Density,
   type ModeName,
 } from './theme';
 export { Button, buttonVariants, type ButtonProps } from './ui/button';
