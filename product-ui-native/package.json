@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.6",
+    "nativewind": "5.0.0-preview.3",
     "@vfh/config": "workspace:*",
     "typescript": "^5.7.2"
   }

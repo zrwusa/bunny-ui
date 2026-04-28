@@ -4,6 +4,9 @@
     "composite": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
+    "lib": ["ESNext"],
+    "types": ["react", "react-native"],
+    "skipLibCheck": true,
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src/**/*"],

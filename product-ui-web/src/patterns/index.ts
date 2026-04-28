@@ -1,4 +1,2 @@
-// Reserved for product-expression patterns — composites of @bunny-ui/ui-web
-// primitives + theme-critical components. Examples: HeroBanner, FeatureTile,
-// PricingCard. Must remain governed by the shared theme contract.
-export {};
+export { ActionBar, PillAction, type ActionBarProps, type PillActionProps } from './action-bar';
+export { SummaryCard, type SummaryCardProps } from './summary-card';
