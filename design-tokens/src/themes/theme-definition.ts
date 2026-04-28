@@ -11,11 +11,10 @@
  *
  * Phase 1 honest reality
  * ----------------------
- * Brands currently *share* most foundations and recipes — only the brand
- * palette (`foundations.color`) and the resolved global semantic colors
- * (`semantics.global`) actually fork per brand. Typography / spacing / radius /
- * shadow / motion are centralised primitives, and component recipes are a
- * single shared map across brands.
+ * Brands share recipe keys and base token scales, but may override non-color
+ * foundation values through governed style profiles. This lets the MVP prove
+ * that theme switching can change spacing, radius, and typography scale — not
+ * only palette — while recipes still reference approved token keys.
  *
  * Rather than pretend each brand has its own copy (which would invite drift),
  * we model the contract as: each brand provides a *reference* to the shared
@@ -28,7 +27,14 @@
  * brands stay declaration-complete as components fill in.
  */
 
-import { type BrandName, type BrandPalette, brandNames, brandPalettes } from '../raw';
+import {
+  type BrandName,
+  type BrandPalette,
+  type BrandStyleProfile,
+  brandNames,
+  brandPalettes,
+  brandStyleProfiles,
+} from '../raw';
 import { elevation } from '../raw/elevation';
 import { duration, easing } from '../raw/motion';
 import { radii } from '../raw/radii';
@@ -88,6 +94,8 @@ export interface NonColorFoundations {
   readonly radius: typeof radii;
   readonly shadow: typeof elevation;
   readonly motion: { readonly duration: typeof duration; readonly easing: typeof easing };
+  /** Brand-owned non-color overrides layered over the base token scales. */
+  readonly styleProfile: BrandStyleProfile;
   /** No `borderWidth` scale yet — mirrors spec §5 with `borderWidth?` optional. */
   readonly borderWidth?: unknown;
 }
@@ -99,6 +107,7 @@ export interface Foundations {
   readonly radius: NonColorFoundations['radius'];
   readonly shadow: NonColorFoundations['shadow'];
   readonly motion: NonColorFoundations['motion'];
+  readonly styleProfile: NonColorFoundations['styleProfile'];
   readonly borderWidth?: NonColorFoundations['borderWidth'];
 }
 
@@ -193,6 +202,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       radius: radii,
       shadow: elevation,
       motion: Object.freeze({ duration, easing }),
+      styleProfile: brandStyleProfiles[brand],
     }),
     semantics: Object.freeze({
       global: Object.freeze({

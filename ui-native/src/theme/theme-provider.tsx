@@ -4,6 +4,7 @@ import {
   type NativeTheme,
   type ThemeName,
   brandNames,
+  brandStyleProfiles,
   nativeThemes,
   themes,
 } from '@bunny-ui/design-tokens';
@@ -92,11 +93,25 @@ function buildVarMap(brand: BrandName, mode: ModeName): Record<`--${string}`, st
   for (const [role, value] of Object.entries(colors)) {
     entries.push([`--color-${role}` as const, value]);
   }
-  // Font-family swaps per brand (mode-invariant)
+  // Font-family and non-color foundation swaps per brand (mode-invariant).
   const fontFamilies = nativeThemes[brand][mode].fontFamilies;
   entries.push(['--font-heading', fontFamilies.heading]);
   entries.push(['--font-body', fontFamilies.body]);
   entries.push(['--font-mono', fontFamilies.mono]);
+
+  const profile = brandStyleProfiles[brand];
+  for (const [key, value] of Object.entries(profile.radius ?? {})) {
+    entries.push([`--radius-${key}` as const, value]);
+  }
+  for (const [key, value] of Object.entries(profile.spacing ?? {})) {
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, value]);
+  }
+  for (const [key, value] of Object.entries(profile.fontSizes ?? {})) {
+    entries.push([`--font-size-${key}` as const, value]);
+  }
+  for (const [key, value] of Object.entries(profile.lineHeights ?? {})) {
+    entries.push([`--line-height-${key}` as const, value]);
+  }
   return Object.fromEntries(entries);
 }
 

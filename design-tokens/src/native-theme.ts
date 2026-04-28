@@ -15,6 +15,7 @@
  * keep using `useTheme()` (which returns the active cell).
  */
 
+import { brandStyleProfiles } from './raw/brand-style-profiles';
 import { elevation } from './raw/elevation';
 import { duration, durationMs, easing } from './raw/motion';
 import type { BrandName } from './raw/palettes';
@@ -26,6 +27,8 @@ import { zIndex } from './raw/z-index';
 import { componentContracts } from './semantic';
 import { type ModeName, type ThemeColors, modeNames, themes } from './themes';
 
+type TokenMap<T extends Record<string, string>> = Readonly<Record<keyof T, string>>;
+
 export interface NativeTheme {
   brand: BrandName;
   mode: ModeName;
@@ -33,11 +36,11 @@ export interface NativeTheme {
   name: ModeName;
   colors: ThemeColors;
   fontFamilies: (typeof fontFamilies)[BrandName];
-  radii: typeof radii;
-  spacing: typeof spacing;
-  fontSizes: typeof fontSizes;
+  radii: TokenMap<typeof radii>;
+  spacing: TokenMap<typeof spacing>;
+  fontSizes: TokenMap<typeof fontSizes>;
   fontWeights: typeof fontWeights;
-  lineHeights: typeof lineHeights;
+  lineHeights: TokenMap<typeof lineHeights>;
   letterSpacing: typeof letterSpacing;
   elevation: typeof elevation;
   duration: typeof duration;
@@ -48,17 +51,18 @@ export interface NativeTheme {
 }
 
 function buildCell(brand: BrandName, mode: ModeName): NativeTheme {
+  const profile = brandStyleProfiles[brand];
   return {
     brand,
     mode,
     name: mode,
     colors: themes[brand][mode].colors,
     fontFamilies: fontFamilies[brand],
-    radii,
-    spacing,
-    fontSizes,
+    radii: { ...radii, ...(profile.radius ?? {}) },
+    spacing: { ...spacing, ...(profile.spacing ?? {}) },
+    fontSizes: { ...fontSizes, ...(profile.fontSizes ?? {}) },
     fontWeights,
-    lineHeights,
+    lineHeights: { ...lineHeights, ...(profile.lineHeights ?? {}) },
     letterSpacing,
     elevation,
     duration,

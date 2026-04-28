@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { brandStyleProfiles } from '../src/raw/brand-style-profiles';
 import { elevation } from '../src/raw/elevation';
 import { duration, easing } from '../src/raw/motion';
 import { type BrandName, brandNames } from '../src/raw/palettes';
@@ -76,21 +77,13 @@ function emitFontFamilyVars(brand: BrandName, indent: string): string {
 function emitInvariantVars(indent: string, includeShadows: boolean): string {
   const lines: string[] = [];
 
-  for (const [k, v] of Object.entries(radii)) {
-    lines.push(`${indent}--radius-${k}: ${v};`);
-  }
-  for (const [k, v] of Object.entries(spacing)) {
-    lines.push(`${indent}--spacing-${String(k).replace('.', '_')}: ${v};`);
-  }
-  for (const [k, v] of Object.entries(fontSizes)) {
-    lines.push(`${indent}--font-size-${k}: ${v};`);
-  }
+  emitRadiusVars(lines, radii, indent);
+  emitSpacingVars(lines, spacing, indent);
+  emitFontSizeVars(lines, fontSizes, indent);
   for (const [k, v] of Object.entries(fontWeights)) {
     lines.push(`${indent}--font-weight-${k}: ${v};`);
   }
-  for (const [k, v] of Object.entries(lineHeights)) {
-    lines.push(`${indent}--line-height-${k}: ${v};`);
-  }
+  emitLineHeightVars(lines, lineHeights, indent);
   for (const [k, v] of Object.entries(letterSpacing)) {
     lines.push(`${indent}--letter-spacing-${k}: ${v};`);
   }
@@ -109,6 +102,49 @@ function emitInvariantVars(indent: string, includeShadows: boolean): string {
     }
   }
 
+  return lines.join('\n');
+}
+
+function emitRadiusVars(lines: string[], values: Partial<typeof radii>, indent: string): void {
+  for (const [k, v] of Object.entries(values)) {
+    lines.push(`${indent}--radius-${k}: ${v};`);
+  }
+}
+
+function emitSpacingVars(lines: string[], values: Partial<typeof spacing>, indent: string): void {
+  for (const [k, v] of Object.entries(values)) {
+    lines.push(`${indent}--spacing-${String(k).replace('.', '_')}: ${v};`);
+  }
+}
+
+function emitFontSizeVars(
+  lines: string[],
+  values: Partial<typeof fontSizes>,
+  indent: string
+): void {
+  for (const [k, v] of Object.entries(values)) {
+    lines.push(`${indent}--font-size-${k}: ${v};`);
+  }
+}
+
+function emitLineHeightVars(
+  lines: string[],
+  values: Partial<typeof lineHeights>,
+  indent: string
+): void {
+  for (const [k, v] of Object.entries(values)) {
+    lines.push(`${indent}--line-height-${k}: ${v};`);
+  }
+}
+
+/** Emit brand-owned non-color foundation overrides. */
+function emitBrandStyleVars(brand: BrandName, indent: string): string {
+  const profile = brandStyleProfiles[brand];
+  const lines: string[] = [];
+  emitRadiusVars(lines, profile.radius ?? {}, indent);
+  emitSpacingVars(lines, profile.spacing ?? {}, indent);
+  emitFontSizeVars(lines, profile.fontSizes ?? {}, indent);
+  emitLineHeightVars(lines, profile.lineHeights ?? {}, indent);
   return lines.join('\n');
 }
 
@@ -173,6 +209,8 @@ ${emitColorVars('default', 'dark', '    ')}
 ${emitColorVars(brand, 'light', '    ')}
 
 ${emitFontFamilyVars(brand, '    ')}
+
+${emitBrandStyleVars(brand, '    ')}
   }
 
   [data-brand="${brand}"].dark {
@@ -214,6 +252,8 @@ ${emitColorVars('default', 'dark', '  ')}
 ${emitColorVars(brand, 'light', '  ')}
 
 ${emitFontFamilyVars(brand, '  ')}
+
+${emitBrandStyleVars(brand, '  ')}
 }
 
 [data-brand="${brand}"].dark {
