@@ -219,6 +219,22 @@ interface SeparatorContract {
   readonly thickness: SpacingPx;
 }
 
+interface SheetContract {
+  readonly contentMaxWidth: MaxWidthKey;
+  readonly contentPadding: SpacingPx;
+  readonly contentGap: SpacingPx;
+  readonly headerGap: SpacingPx;
+  readonly footerGap: SpacingPx;
+  readonly closeButtonSize: SpacingPx;
+  readonly closeIconSize: SpacingPx;
+  readonly overlayPadding: SpacingPx;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+  readonly elevation: ElevationKey;
+  readonly motionDuration: DurationKey;
+  readonly motionEasing: EasingKey;
+}
+
 interface SwitchContract {
   readonly width: SpacingPx;
   readonly height: SpacingPx;
@@ -288,6 +304,16 @@ interface TextareaContract {
   readonly radius: RadiusKey;
 }
 
+interface ToastContract {
+  readonly padding: SpacingPx;
+  readonly gap: SpacingPx;
+  readonly titleTextSize: FontSizeKey;
+  readonly descriptionTextSize: FontSizeKey;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+  readonly elevation: ElevationKey;
+}
+
 interface TypographyHeadingContract {
   readonly fontSize: FontSizeKey;
   readonly fontWeight: FontWeightKey;
@@ -313,9 +339,11 @@ export interface ComponentContracts {
   readonly listItem: ListItemContract;
   readonly radioGroup: RadioGroupContract;
   readonly separator: SeparatorContract;
+  readonly sheet: SheetContract;
   readonly switch: SwitchContract;
   readonly tabs: TabsContract;
   readonly textarea: TextareaContract;
+  readonly toast: ToastContract;
   readonly typography: TypographyContract;
 }
 
@@ -412,6 +440,21 @@ export const componentContracts: ComponentContracts = Object.freeze({
     thickness: 1,
   }),
 
+  sheet: Object.freeze({
+    contentMaxWidth: 'md',
+    contentPadding: 24,
+    contentGap: 16,
+    headerGap: 6,
+    footerGap: 8,
+    closeButtonSize: 32,
+    closeIconSize: 16,
+    overlayPadding: 16,
+    radius: 'lg',
+    borderWidth: 1,
+    elevation: 3,
+    motionDuration: 'base',
+    motionEasing: 'standard',
+  }),
   switch: Object.freeze({
     width: 40,
     height: 24,
@@ -436,6 +479,15 @@ export const componentContracts: ComponentContracts = Object.freeze({
     paddingY: Object.freeze({ sm: 8, md: 8, lg: 12 }),
     textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
     radius: 'md',
+  }),
+  toast: Object.freeze({
+    padding: 16,
+    gap: 8,
+    titleTextSize: 'sm',
+    descriptionTextSize: 'xs',
+    radius: 'lg',
+    borderWidth: 1,
+    elevation: 3,
   }),
   /**
    * Typography defaults — values mirror shadcn/ui's typography preset so a

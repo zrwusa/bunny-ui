@@ -140,6 +140,13 @@ interface SeparatorSemantic {
   readonly bg: ColorRole;
 }
 
+interface SheetSemantic {
+  readonly overlayBg: ColorRole;
+  readonly contentBg: ColorRole;
+  readonly contentFg: ColorRole;
+  readonly border: ColorRole;
+}
+
 interface SwitchSemantic {
   readonly checkedBg: ColorRole;
   readonly uncheckedBg: ColorRole;
@@ -170,6 +177,21 @@ interface ListItemSemantic {
   readonly activeBg: ColorRole;
   readonly disabledFg: ColorRole;
   readonly focusRing: ColorRole;
+}
+
+interface ToastSemantic {
+  readonly bg: ColorRole;
+  readonly fg: ColorRole;
+  readonly descriptionFg: ColorRole;
+  readonly border: ColorRole;
+  readonly successBg: ColorRole;
+  readonly successFg: ColorRole;
+  readonly warningBg: ColorRole;
+  readonly warningFg: ColorRole;
+  readonly concernBg: ColorRole;
+  readonly concernFg: ColorRole;
+  readonly infoBg: ColorRole;
+  readonly infoFg: ColorRole;
 }
 
 interface InputSemantic {
@@ -204,9 +226,11 @@ export interface ComponentSemantics {
   readonly listItem: ListItemSemantic;
   readonly radioGroup: RadioGroupSemantic;
   readonly separator: SeparatorSemantic;
+  readonly sheet: SheetSemantic;
   readonly switch: SwitchSemantic;
   readonly tabs: TabsSemantic;
   readonly textarea: InputSemantic;
+  readonly toast: ToastSemantic;
 }
 
 /**
@@ -354,6 +378,12 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     bg: 'border',
   }),
 
+  sheet: Object.freeze({
+    overlayBg: 'foreground',
+    contentBg: 'background',
+    contentFg: 'foreground',
+    border: 'border',
+  }),
   switch: Object.freeze({
     checkedBg: 'primary',
     uncheckedBg: 'muted',
@@ -367,6 +397,20 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     triggerActiveFg: 'foreground',
     triggerInactiveFg: 'muted-foreground',
     focusRing: 'ring',
+  }),
+  toast: Object.freeze({
+    bg: 'card',
+    fg: 'card-foreground',
+    descriptionFg: 'muted-foreground',
+    border: 'border',
+    successBg: 'success-subtle',
+    successFg: 'success-subtle-foreground',
+    warningBg: 'warning-subtle',
+    warningFg: 'warning-subtle-foreground',
+    concernBg: 'concern-subtle',
+    concernFg: 'concern-subtle-foreground',
+    infoBg: 'info-subtle',
+    infoFg: 'info-subtle-foreground',
   }),
   textarea: Object.freeze({
     bg: 'background',

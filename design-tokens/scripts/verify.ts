@@ -753,6 +753,44 @@ expectClassRadius(
   componentContracts.textarea.radius
 );
 
+expectClassPx(
+  'componentClasses.toast.padding',
+  componentClasses.toast.padding,
+  componentContracts.toast.padding,
+  ['p']
+);
+expectClassPx(
+  'componentClasses.toast.gap',
+  componentClasses.toast.gap,
+  componentContracts.toast.gap,
+  ['gap']
+);
+expectClassFontSize(
+  'componentClasses.toast.titleText',
+  componentClasses.toast.titleText,
+  componentContracts.toast.titleTextSize
+);
+expectClassFontSize(
+  'componentClasses.toast.descriptionText',
+  componentClasses.toast.descriptionText,
+  componentContracts.toast.descriptionTextSize
+);
+expectClassRadius(
+  'componentClasses.toast.radius',
+  componentClasses.toast.radius,
+  componentContracts.toast.radius
+);
+expectClassBorder(
+  'componentClasses.toast.border',
+  componentClasses.toast.border,
+  componentContracts.toast.borderWidth
+);
+expectClassElevation(
+  'componentClasses.toast.shadow',
+  componentClasses.toast.shadow,
+  componentContracts.toast.elevation
+);
+
 // 8k. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
@@ -815,9 +853,11 @@ const REQUIRED_RECIPE_KEYS = [
   'listItem',
   'radioGroup',
   'separator',
+  'sheet',
   'switch',
   'tabs',
   'textarea',
+  'toast',
   'typography',
 ] as const;
 const REQUIRED_BUTTON_VARIANTS = [

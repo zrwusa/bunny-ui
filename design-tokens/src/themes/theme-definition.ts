@@ -58,9 +58,11 @@ import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type ListItemRecipe, listItemRecipe } from '../recipes/list-item';
 import { type RadioGroupRecipe, radioGroupRecipe } from '../recipes/radio-group';
 import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
+import { type SheetRecipe, sheetRecipe } from '../recipes/sheet';
 import { type SwitchRecipe, switchRecipe } from '../recipes/switch';
 import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
+import { type ToastRecipe, toastRecipe } from '../recipes/toast';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
 import type { ColorRole } from '../semantic';
 import { type ComponentSemantics, componentSemantics } from '../semantic/component-semantics';
@@ -145,13 +147,13 @@ export interface Recipes {
   readonly listItem: ListItemRecipe;
   readonly radioGroup: RadioGroupRecipe;
   readonly separator: SeparatorRecipe;
+  readonly sheet: SheetRecipe;
   readonly switch: SwitchRecipe;
   readonly tabs: TabsRecipe;
   readonly textarea: TextareaRecipe;
+  readonly toast: ToastRecipe;
   readonly typography: TypographyRecipe;
-  readonly sheet?: unknown;
   readonly nav?: unknown;
-  readonly toast?: unknown;
 }
 
 export interface ThemeMeta {
@@ -232,9 +234,11 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       listItem: listItemRecipe,
       radioGroup: radioGroupRecipe,
       separator: separatorRecipe,
+      sheet: sheetRecipe,
       switch: switchRecipe,
       tabs: tabsRecipe,
       textarea: textareaRecipe,
+      toast: toastRecipe,
       typography: typographyRecipe,
     }),
   });

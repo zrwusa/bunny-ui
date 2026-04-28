@@ -22,9 +22,11 @@ import { type InputRecipe, inputRecipe } from './input';
 import { type ListItemRecipe, listItemRecipe } from './list-item';
 import { type RadioGroupRecipe, radioGroupRecipe } from './radio-group';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
+import { type SheetRecipe, sheetRecipe } from './sheet';
 import { type SwitchRecipe, switchRecipe } from './switch';
 import { type TabsRecipe, tabsRecipe } from './tabs';
 import { type TextareaRecipe, textareaRecipe } from './textarea';
+import { type ToastRecipe, toastRecipe } from './toast';
 import { type TypographyRecipe, typographyRecipe } from './typography';
 
 export const componentRecipes = {
@@ -39,9 +41,11 @@ export const componentRecipes = {
   listItem: listItemRecipe,
   radioGroup: radioGroupRecipe,
   separator: separatorRecipe,
+  sheet: sheetRecipe,
   switch: switchRecipe,
   tabs: tabsRecipe,
   textarea: textareaRecipe,
+  toast: toastRecipe,
   typography: typographyRecipe,
 } as const;
 
@@ -59,9 +63,11 @@ export type {
   ListItemRecipe,
   RadioGroupRecipe,
   SeparatorRecipe,
+  SheetRecipe,
   SwitchRecipe,
   TabsRecipe,
   TextareaRecipe,
+  ToastRecipe,
   TypographyRecipe,
 };
 
@@ -77,8 +83,10 @@ export {
   listItemRecipe,
   radioGroupRecipe,
   separatorRecipe,
+  sheetRecipe,
   switchRecipe,
   tabsRecipe,
   textareaRecipe,
+  toastRecipe,
   typographyRecipe,
 };
