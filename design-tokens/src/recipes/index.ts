@@ -17,6 +17,7 @@ import { type CardRecipe, cardRecipe } from './card';
 import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
+import { type TextareaRecipe, textareaRecipe } from './textarea';
 import { type TypographyRecipe, typographyRecipe } from './typography';
 
 export const componentRecipes = {
@@ -26,6 +27,7 @@ export const componentRecipes = {
   dialog: dialogRecipe,
   field: fieldRecipe,
   input: inputRecipe,
+  textarea: textareaRecipe,
   typography: typographyRecipe,
 } as const;
 
@@ -38,6 +40,7 @@ export type {
   DialogRecipe,
   FieldRecipe,
   InputRecipe,
+  TextareaRecipe,
   TypographyRecipe,
 };
 
@@ -48,5 +51,6 @@ export {
   dialogRecipe,
   fieldRecipe,
   inputRecipe,
+  textareaRecipe,
   typographyRecipe,
 };

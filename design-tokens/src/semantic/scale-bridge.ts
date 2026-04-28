@@ -254,6 +254,7 @@ export function isMaxWidthKey(value: string): value is MaxWidthKey {
  */
 const SPACING_CLASS_PREFIXES: Readonly<Record<string, string>> = Object.freeze({
   size: 'width + height',
+  'min-h': 'min-height',
   h: 'height',
   w: 'width',
   px: 'padding-x',

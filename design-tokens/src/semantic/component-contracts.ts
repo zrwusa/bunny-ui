@@ -172,6 +172,34 @@ interface InputContract {
  * 28px ↔ no `7` in `SPACING_PX`) or a parallel scale we'd have to govern. The
  * carrying-cost isn't worth the return for a default text element.
  */
+interface TextareaContract {
+  /** Minimum height per size. */
+  readonly minHeight: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Horizontal inner padding per size. */
+  readonly paddingX: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Vertical inner padding per size. */
+  readonly paddingY: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Text font size per textarea size. */
+  readonly textSize: Readonly<{
+    sm: FontSizeKey;
+    md: FontSizeKey;
+    lg: FontSizeKey;
+  }>;
+  readonly radius: RadiusKey;
+}
+
 interface TypographyHeadingContract {
   readonly fontSize: FontSizeKey;
   readonly fontWeight: FontWeightKey;
@@ -192,6 +220,7 @@ export interface ComponentContracts {
   readonly dialog: DialogContract;
   readonly field: FieldContract;
   readonly input: InputContract;
+  readonly textarea: TextareaContract;
   readonly typography: TypographyContract;
 }
 
@@ -243,6 +272,13 @@ export const componentContracts: ComponentContracts = Object.freeze({
   input: Object.freeze({
     height: Object.freeze({ sm: 32, md: 40, lg: 48 }),
     paddingX: Object.freeze({ sm: 12, md: 12, lg: 16 }),
+    textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
+    radius: 'md',
+  }),
+  textarea: Object.freeze({
+    minHeight: Object.freeze({ sm: 80, md: 80, lg: 80 }),
+    paddingX: Object.freeze({ sm: 12, md: 12, lg: 16 }),
+    paddingY: Object.freeze({ sm: 8, md: 8, lg: 12 }),
     textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
     radius: 'md',
   }),

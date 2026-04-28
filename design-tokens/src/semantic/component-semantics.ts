@@ -125,6 +125,7 @@ export interface ComponentSemantics {
   readonly heading: HeadingSemantic;
   readonly field: FieldSemantic;
   readonly input: InputSemantic;
+  readonly textarea: InputSemantic;
 }
 
 /**
@@ -208,6 +209,16 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     requiredFg: 'destructive',
   }),
   input: Object.freeze({
+    bg: 'background',
+    fg: 'foreground',
+    placeholder: 'muted-foreground',
+    border: 'input',
+    focusRing: 'ring',
+    error: 'destructive',
+    disabledBg: 'muted',
+    disabledFg: 'muted-foreground',
+  }),
+  textarea: Object.freeze({
     bg: 'background',
     fg: 'foreground',
     placeholder: 'muted-foreground',

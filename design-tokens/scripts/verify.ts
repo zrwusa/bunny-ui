@@ -496,7 +496,39 @@ expectClassRadius(
   componentContracts.input.radius
 );
 
-// 8g. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// 8g. Textarea.
+for (const size of buttonSizes) {
+  expectClassPx(
+    `componentClasses.textarea.minHeight.${size}`,
+    componentClasses.textarea.minHeight[size],
+    componentContracts.textarea.minHeight[size],
+    ['min-h']
+  );
+  expectClassPx(
+    `componentClasses.textarea.paddingX.${size}`,
+    componentClasses.textarea.paddingX[size],
+    componentContracts.textarea.paddingX[size],
+    ['px']
+  );
+  expectClassPx(
+    `componentClasses.textarea.paddingY.${size}`,
+    componentClasses.textarea.paddingY[size],
+    componentContracts.textarea.paddingY[size],
+    ['py']
+  );
+  expectClassFontSize(
+    `componentClasses.textarea.text.${size}`,
+    componentClasses.textarea.text[size],
+    componentContracts.textarea.textSize[size]
+  );
+}
+expectClassRadius(
+  'componentClasses.textarea.radius',
+  componentClasses.textarea.radius,
+  componentContracts.textarea.radius
+);
+
+// 8h. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
 // `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`
@@ -553,6 +585,7 @@ const REQUIRED_RECIPE_KEYS = [
   'dialog',
   'field',
   'input',
+  'textarea',
   'typography',
 ] as const;
 const REQUIRED_BUTTON_VARIANTS = [
