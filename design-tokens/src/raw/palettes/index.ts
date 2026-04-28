@@ -2,6 +2,7 @@ import { calmPalette } from './calm';
 import { dangerPalette } from './danger';
 import { defaultPalette } from './default';
 import { healthCreatorPalette } from './health-creator';
+import { intentPalettes } from './intent';
 import { vibrantPalette } from './vibrant';
 
 export const brandNames = ['default', 'calm', 'vibrant', 'health-creator'] as const;
@@ -18,6 +19,6 @@ export const brandPalettes = {
   'health-creator': healthCreatorPalette,
 } as const;
 
-export { dangerPalette };
+export { dangerPalette, intentPalettes };
 
 export type BrandPalette = (typeof brandPalettes)[BrandName];

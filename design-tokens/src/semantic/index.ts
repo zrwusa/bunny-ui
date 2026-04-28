@@ -3,7 +3,7 @@
  * not value. Per-theme values live in `../themes/`.
  *
  * Architecture:
- *   baseRoles    — 19 surface/text/border/ring roles (shadcn convention)
+ *   baseRoles    — surface/text/border/ring roles (shadcn convention + product intents)
  *   stateRoles   — hover/active/disabled variants for 4 interactive base roles
  *   colorRoles   — union: all 31 role names
  *
@@ -50,6 +50,26 @@ export const baseRoles = [
   'accent-foreground',
   'destructive',
   'destructive-foreground',
+  'success',
+  'success-foreground',
+  'success-subtle',
+  'success-subtle-foreground',
+  'warning',
+  'warning-foreground',
+  'warning-subtle',
+  'warning-subtle-foreground',
+  'concern',
+  'concern-foreground',
+  'concern-subtle',
+  'concern-subtle-foreground',
+  'info',
+  'info-foreground',
+  'info-subtle',
+  'info-subtle-foreground',
+  'chart-good',
+  'chart-caution',
+  'chart-risk',
+  'chart-neutral',
   'border',
   'input',
   'ring',
@@ -103,6 +123,14 @@ export const strictContrastPairs = [
   ['secondary', 'secondary-foreground'],
   ['accent', 'accent-foreground'],
   ['destructive', 'destructive-foreground'],
+  ['success', 'success-foreground'],
+  ['success-subtle', 'success-subtle-foreground'],
+  ['warning', 'warning-foreground'],
+  ['warning-subtle', 'warning-subtle-foreground'],
+  ['concern', 'concern-foreground'],
+  ['concern-subtle', 'concern-subtle-foreground'],
+  ['info', 'info-foreground'],
+  ['info-subtle', 'info-subtle-foreground'],
 ] as const satisfies ReadonlyArray<readonly [BaseRole, BaseRole]>;
 
 /**

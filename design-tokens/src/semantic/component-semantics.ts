@@ -37,6 +37,10 @@ interface BadgeSemantic {
   readonly default: BadgeVariantSemantic;
   readonly secondary: BadgeVariantSemantic;
   readonly destructive: BadgeVariantSemantic;
+  readonly success: BadgeVariantSemantic;
+  readonly warning: BadgeVariantSemantic;
+  readonly concern: BadgeVariantSemantic;
+  readonly info: BadgeVariantSemantic;
   readonly outline: BadgeVariantSemantic;
 }
 
@@ -237,6 +241,22 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     default: Object.freeze({ bg: 'primary', fg: 'primary-foreground' }),
     secondary: Object.freeze({ bg: 'secondary', fg: 'secondary-foreground' }),
     destructive: Object.freeze({ bg: 'destructive', fg: 'destructive-foreground' }),
+    success: Object.freeze({
+      bg: 'success-subtle',
+      fg: 'success-subtle-foreground',
+      border: 'success',
+    }),
+    warning: Object.freeze({
+      bg: 'warning-subtle',
+      fg: 'warning-subtle-foreground',
+      border: 'warning',
+    }),
+    concern: Object.freeze({
+      bg: 'concern-subtle',
+      fg: 'concern-subtle-foreground',
+      border: 'concern',
+    }),
+    info: Object.freeze({ bg: 'info-subtle', fg: 'info-subtle-foreground', border: 'info' }),
     outline: Object.freeze({ bg: 'background', fg: 'foreground', border: 'border' }),
   }),
   heading: Object.freeze({

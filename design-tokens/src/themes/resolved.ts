@@ -20,6 +20,7 @@ import {
   brandNames,
   brandPalettes,
   dangerPalette,
+  intentPalettes,
 } from '../raw/palettes';
 import { type ColorRole, colorRoles } from '../semantic';
 import { type ModeName, modeNames } from './dimensions';
@@ -36,7 +37,11 @@ export type ThemeColors = Record<ColorRole, string>;
 type PaletteRef =
   | { scale: 'neutral'; step: keyof BrandPalette['neutral'] }
   | { scale: 'brand'; step: keyof BrandPalette['brand'] }
-  | { scale: 'danger'; step: keyof typeof dangerPalette };
+  | { scale: 'danger'; step: keyof typeof dangerPalette }
+  | { scale: 'success'; step: keyof typeof intentPalettes.success }
+  | { scale: 'warning'; step: keyof typeof intentPalettes.warning }
+  | { scale: 'concern'; step: keyof typeof intentPalettes.concern }
+  | { scale: 'info'; step: keyof typeof intentPalettes.info };
 
 const lightTable: Record<ColorRole, PaletteRef> = {
   // Surfaces
@@ -79,6 +84,28 @@ const lightTable: Record<ColorRole, PaletteRef> = {
   'destructive-hover': { scale: 'danger', step: 700 },
   'destructive-active': { scale: 'danger', step: 800 },
   'destructive-disabled': { scale: 'danger', step: 200 },
+
+  // Product/UI intents and health-domain chart roles.
+  success: { scale: 'success', step: 600 },
+  'success-foreground': { scale: 'neutral', step: 0 },
+  'success-subtle': { scale: 'success', step: 100 },
+  'success-subtle-foreground': { scale: 'success', step: 800 },
+  warning: { scale: 'warning', step: 700 },
+  'warning-foreground': { scale: 'neutral', step: 0 },
+  'warning-subtle': { scale: 'warning', step: 100 },
+  'warning-subtle-foreground': { scale: 'warning', step: 800 },
+  concern: { scale: 'concern', step: 600 },
+  'concern-foreground': { scale: 'neutral', step: 0 },
+  'concern-subtle': { scale: 'concern', step: 100 },
+  'concern-subtle-foreground': { scale: 'concern', step: 800 },
+  info: { scale: 'info', step: 600 },
+  'info-foreground': { scale: 'neutral', step: 0 },
+  'info-subtle': { scale: 'info', step: 100 },
+  'info-subtle-foreground': { scale: 'info', step: 800 },
+  'chart-good': { scale: 'success', step: 500 },
+  'chart-caution': { scale: 'warning', step: 500 },
+  'chart-risk': { scale: 'concern', step: 500 },
+  'chart-neutral': { scale: 'neutral', step: 400 },
 
   // Borders + focus
   border: { scale: 'neutral', step: 200 },
@@ -128,6 +155,28 @@ const darkTable: Record<ColorRole, PaletteRef> = {
   'destructive-active': { scale: 'danger', step: 400 },
   'destructive-disabled': { scale: 'danger', step: 800 },
 
+  // Product/UI intents and health-domain chart roles.
+  success: { scale: 'success', step: 400 },
+  'success-foreground': { scale: 'neutral', step: 950 },
+  'success-subtle': { scale: 'success', step: 900 },
+  'success-subtle-foreground': { scale: 'success', step: 100 },
+  warning: { scale: 'warning', step: 400 },
+  'warning-foreground': { scale: 'neutral', step: 950 },
+  'warning-subtle': { scale: 'warning', step: 900 },
+  'warning-subtle-foreground': { scale: 'warning', step: 100 },
+  concern: { scale: 'concern', step: 400 },
+  'concern-foreground': { scale: 'neutral', step: 950 },
+  'concern-subtle': { scale: 'concern', step: 900 },
+  'concern-subtle-foreground': { scale: 'concern', step: 100 },
+  info: { scale: 'info', step: 400 },
+  'info-foreground': { scale: 'neutral', step: 950 },
+  'info-subtle': { scale: 'info', step: 900 },
+  'info-subtle-foreground': { scale: 'info', step: 100 },
+  'chart-good': { scale: 'success', step: 400 },
+  'chart-caution': { scale: 'warning', step: 400 },
+  'chart-risk': { scale: 'concern', step: 400 },
+  'chart-neutral': { scale: 'neutral', step: 500 },
+
   // Borders + focus
   border: { scale: 'neutral', step: 800 },
   input: { scale: 'neutral', step: 800 },
@@ -158,6 +207,14 @@ function resolveRef(ref: PaletteRef, palette: BrandPalette): string {
       return palette.brand[ref.step];
     case 'danger':
       return dangerPalette[ref.step];
+    case 'success':
+      return intentPalettes.success[ref.step];
+    case 'warning':
+      return intentPalettes.warning[ref.step];
+    case 'concern':
+      return intentPalettes.concern[ref.step];
+    case 'info':
+      return intentPalettes.info[ref.step];
   }
 }
 

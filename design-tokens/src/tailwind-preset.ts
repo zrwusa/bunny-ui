@@ -60,6 +60,37 @@ export const tailwindPreset = {
           active: 'var(--color-destructive-active)',
           disabled: 'var(--color-destructive-disabled)',
         },
+
+        success: {
+          DEFAULT: 'var(--color-success)',
+          foreground: 'var(--color-success-foreground)',
+          subtle: 'var(--color-success-subtle)',
+          'subtle-foreground': 'var(--color-success-subtle-foreground)',
+        },
+        warning: {
+          DEFAULT: 'var(--color-warning)',
+          foreground: 'var(--color-warning-foreground)',
+          subtle: 'var(--color-warning-subtle)',
+          'subtle-foreground': 'var(--color-warning-subtle-foreground)',
+        },
+        concern: {
+          DEFAULT: 'var(--color-concern)',
+          foreground: 'var(--color-concern-foreground)',
+          subtle: 'var(--color-concern-subtle)',
+          'subtle-foreground': 'var(--color-concern-subtle-foreground)',
+        },
+        info: {
+          DEFAULT: 'var(--color-info)',
+          foreground: 'var(--color-info-foreground)',
+          subtle: 'var(--color-info-subtle)',
+          'subtle-foreground': 'var(--color-info-subtle-foreground)',
+        },
+        chart: {
+          good: 'var(--color-chart-good)',
+          caution: 'var(--color-chart-caution)',
+          risk: 'var(--color-chart-risk)',
+          neutral: 'var(--color-chart-neutral)',
+        },
         border: 'var(--color-border)',
         input: 'var(--color-input)',
         ring: 'var(--color-ring)',
