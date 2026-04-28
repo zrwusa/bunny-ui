@@ -44,6 +44,7 @@ import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
 import { type CardRecipe, cardRecipe } from '../recipes/card';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
+import { type FieldRecipe, fieldRecipe } from '../recipes/field';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
 import type { ColorRole } from '../semantic';
@@ -119,6 +120,7 @@ export interface Recipes {
   readonly button: ButtonRecipe;
   readonly card: CardRecipe;
   readonly dialog: DialogRecipe;
+  readonly field: FieldRecipe;
   readonly input: InputRecipe;
   readonly typography: TypographyRecipe;
   readonly sheet?: unknown;
@@ -143,7 +145,7 @@ export interface ThemeMeta {
  *   - foundations.color.modes covers every supportedMode
  *   - semantics.global.roles ⊇ colorRoles (no missing role)
  *   - semantics.components.button has every required variant
- *   - recipes.{avatar,button,card,dialog,input,typography} present (not optional today)
+ *   - recipes.{avatar,button,card,dialog,field,input,typography} present (not optional today)
  */
 export interface ThemeDefinition {
   readonly meta: ThemeMeta;
@@ -197,6 +199,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       button: buttonRecipe,
       card: cardRecipe,
       dialog: dialogRecipe,
+      field: fieldRecipe,
       input: inputRecipe,
       typography: typographyRecipe,
     }),

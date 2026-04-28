@@ -125,6 +125,17 @@ interface DialogContract {
   readonly overlayAlpha: number;
 }
 
+interface FieldContract {
+  /** Vertical gap between label, control, helper, and error. */
+  readonly gap: SpacingPx;
+  /** Gap between label text and required marker. */
+  readonly labelGap: SpacingPx;
+  /** Label font size. */
+  readonly labelTextSize: FontSizeKey;
+  /** Helper/error font size. */
+  readonly helperTextSize: FontSizeKey;
+}
+
 interface InputContract {
   /** Outer height per size. */
   readonly height: Readonly<{
@@ -179,6 +190,7 @@ export interface ComponentContracts {
   readonly button: ButtonContract;
   readonly card: CardContract;
   readonly dialog: DialogContract;
+  readonly field: FieldContract;
   readonly input: InputContract;
   readonly typography: TypographyContract;
 }
@@ -221,6 +233,12 @@ export const componentContracts: ComponentContracts = Object.freeze({
     overlayPadding: 16,
     radius: 'lg',
     overlayAlpha: 0.5,
+  }),
+  field: Object.freeze({
+    gap: 8,
+    labelGap: 4,
+    labelTextSize: 'sm',
+    helperTextSize: 'xs',
   }),
   input: Object.freeze({
     height: Object.freeze({ sm: 32, md: 40, lg: 48 }),

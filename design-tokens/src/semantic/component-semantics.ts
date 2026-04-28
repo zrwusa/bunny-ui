@@ -87,6 +87,17 @@ interface HeadingSemantic {
   readonly fg: ColorRole;
 }
 
+interface FieldSemantic {
+  /** Label text colour. */
+  readonly labelFg: ColorRole;
+  /** Description/helper text colour. */
+  readonly descriptionFg: ColorRole;
+  /** Error text colour. */
+  readonly errorFg: ColorRole;
+  /** Required marker colour. */
+  readonly requiredFg: ColorRole;
+}
+
 interface InputSemantic {
   /** Control surface. */
   readonly bg: ColorRole;
@@ -112,6 +123,7 @@ export interface ComponentSemantics {
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
   readonly heading: HeadingSemantic;
+  readonly field: FieldSemantic;
   readonly input: InputSemantic;
 }
 
@@ -188,6 +200,12 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
   }),
   heading: Object.freeze({
     fg: 'foreground',
+  }),
+  field: Object.freeze({
+    labelFg: 'foreground',
+    descriptionFg: 'muted-foreground',
+    errorFg: 'destructive',
+    requiredFg: 'destructive',
   }),
   input: Object.freeze({
     bg: 'background',
