@@ -120,6 +120,14 @@ interface SeparatorSemantic {
   readonly bg: ColorRole;
 }
 
+interface SwitchSemantic {
+  readonly checkedBg: ColorRole;
+  readonly uncheckedBg: ColorRole;
+  readonly thumbBg: ColorRole;
+  readonly disabledBg: ColorRole;
+  readonly focusRing: ColorRole;
+}
+
 interface TabsSemantic {
   /** Trigger-list surface. */
   readonly listBg: ColorRole;
@@ -174,6 +182,7 @@ export interface ComponentSemantics {
   readonly input: InputSemantic;
   readonly listItem: ListItemSemantic;
   readonly separator: SeparatorSemantic;
+  readonly switch: SwitchSemantic;
   readonly tabs: TabsSemantic;
   readonly textarea: InputSemantic;
 }
@@ -303,6 +312,14 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
   }),
   separator: Object.freeze({
     bg: 'border',
+  }),
+
+  switch: Object.freeze({
+    checkedBg: 'primary',
+    uncheckedBg: 'muted',
+    thumbBg: 'background',
+    disabledBg: 'muted',
+    focusRing: 'ring',
   }),
   tabs: Object.freeze({
     listBg: 'muted',

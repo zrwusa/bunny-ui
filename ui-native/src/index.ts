@@ -31,6 +31,7 @@ export { Field, type FieldLabelProps, type FieldRootProps } from './ui/field';
 export { Input, inputVariants, type InputProps } from './ui/input';
 export { ListItem, type ListItemProps } from './ui/list-item';
 export { Separator, type SeparatorProps } from './ui/separator';
+export { Switch, type SwitchProps } from './ui/switch';
 export { Tabs, type TabsRootProps, type TabsTriggerProps, type TabsContentProps } from './ui/tabs';
 export { Textarea, textareaVariants, type TextareaProps } from './ui/textarea';
 export {

@@ -203,6 +203,15 @@ interface SeparatorContract {
   readonly thickness: SpacingPx;
 }
 
+interface SwitchContract {
+  readonly width: SpacingPx;
+  readonly height: SpacingPx;
+  readonly padding: SpacingPx;
+  readonly thumbSize: SpacingPx;
+  readonly radius: RadiusKey;
+  readonly thumbRadius: RadiusKey;
+}
+
 interface TabsContract {
   /** Padding around the tab trigger list. */
   readonly listPadding: SpacingPx;
@@ -286,6 +295,7 @@ export interface ComponentContracts {
   readonly input: InputContract;
   readonly listItem: ListItemContract;
   readonly separator: SeparatorContract;
+  readonly switch: SwitchContract;
   readonly tabs: TabsContract;
   readonly textarea: TextareaContract;
   readonly typography: TypographyContract;
@@ -369,6 +379,15 @@ export const componentContracts: ComponentContracts = Object.freeze({
   }),
   separator: Object.freeze({
     thickness: 1,
+  }),
+
+  switch: Object.freeze({
+    width: 40,
+    height: 24,
+    padding: 2,
+    thumbSize: 20,
+    radius: 'full',
+    thumbRadius: 'full',
   }),
   tabs: Object.freeze({
     listPadding: 4,

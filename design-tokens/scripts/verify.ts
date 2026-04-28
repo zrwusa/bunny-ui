@@ -639,6 +639,42 @@ expectClassPx(
 );
 
 // 8i. Tabs.
+
+expectClassPx(
+  'componentClasses.switch.width',
+  componentClasses.switch.width,
+  componentContracts.switch.width,
+  ['w']
+);
+expectClassPx(
+  'componentClasses.switch.height',
+  componentClasses.switch.height,
+  componentContracts.switch.height,
+  ['h']
+);
+expectClassPx(
+  'componentClasses.switch.padding',
+  componentClasses.switch.padding,
+  componentContracts.switch.padding,
+  ['p']
+);
+expectClassPx(
+  'componentClasses.switch.thumbSize',
+  componentClasses.switch.thumbSize,
+  componentContracts.switch.thumbSize,
+  ['size']
+);
+expectClassRadius(
+  'componentClasses.switch.radius',
+  componentClasses.switch.radius,
+  componentContracts.switch.radius
+);
+expectClassRadius(
+  'componentClasses.switch.thumbRadius',
+  componentClasses.switch.thumbRadius,
+  componentContracts.switch.thumbRadius
+);
+
 expectClassPx(
   'componentClasses.tabs.listPadding',
   componentClasses.tabs.listPadding,
@@ -777,6 +813,7 @@ const REQUIRED_RECIPE_KEYS = [
   'input',
   'listItem',
   'separator',
+  'switch',
   'tabs',
   'textarea',
   'typography',

@@ -56,6 +56,7 @@ import { type FieldRecipe, fieldRecipe } from '../recipes/field';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type ListItemRecipe, listItemRecipe } from '../recipes/list-item';
 import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
+import { type SwitchRecipe, switchRecipe } from '../recipes/switch';
 import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
@@ -140,6 +141,7 @@ export interface Recipes {
   readonly input: InputRecipe;
   readonly listItem: ListItemRecipe;
   readonly separator: SeparatorRecipe;
+  readonly switch: SwitchRecipe;
   readonly tabs: TabsRecipe;
   readonly textarea: TextareaRecipe;
   readonly typography: TypographyRecipe;
@@ -224,6 +226,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       input: inputRecipe,
       listItem: listItemRecipe,
       separator: separatorRecipe,
+      switch: switchRecipe,
       tabs: tabsRecipe,
       textarea: textareaRecipe,
       typography: typographyRecipe,

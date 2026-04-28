@@ -20,6 +20,7 @@ import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
 import { type ListItemRecipe, listItemRecipe } from './list-item';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
+import { type SwitchRecipe, switchRecipe } from './switch';
 import { type TabsRecipe, tabsRecipe } from './tabs';
 import { type TextareaRecipe, textareaRecipe } from './textarea';
 import { type TypographyRecipe, typographyRecipe } from './typography';
@@ -34,6 +35,7 @@ export const componentRecipes = {
   input: inputRecipe,
   listItem: listItemRecipe,
   separator: separatorRecipe,
+  switch: switchRecipe,
   tabs: tabsRecipe,
   textarea: textareaRecipe,
   typography: typographyRecipe,
@@ -51,6 +53,7 @@ export type {
   InputRecipe,
   ListItemRecipe,
   SeparatorRecipe,
+  SwitchRecipe,
   TabsRecipe,
   TextareaRecipe,
   TypographyRecipe,
@@ -66,6 +69,7 @@ export {
   inputRecipe,
   listItemRecipe,
   separatorRecipe,
+  switchRecipe,
   tabsRecipe,
   textareaRecipe,
   typographyRecipe,
