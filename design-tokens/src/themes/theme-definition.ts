@@ -24,8 +24,8 @@
  * already exists and turns from "shared reference" into "branch override".
  *
  * The interface is intentionally a superset: optional fields hold space for
- * components we haven't built yet (input/card/sheet/tabs/nav/badge/toast/
- * listItem) so brands stay declaration-complete as components fill in.
+ * components we haven't built yet (card/sheet/tabs/nav/badge/toast/listItem)
+ * so brands stay declaration-complete as components fill in.
  */
 
 import { type BrandName, type BrandPalette, brandNames, brandPalettes } from '../raw';
@@ -43,6 +43,7 @@ import {
 import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
+import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
 import type { ColorRole } from '../semantic';
 import { type ComponentSemantics, componentSemantics } from '../semantic/component-semantics';
@@ -109,15 +110,15 @@ export interface Semantics {
 
 /**
  * Recipes layer — class strings per component. Optional for components not
- * yet shipped; spec lists 10 components, we currently have 4 (avatar, button,
- * dialog, typography). The optional fields hold space without lying.
+ * yet shipped; spec lists more components than this proof point currently
+ * implements. The optional fields hold space without lying.
  */
 export interface Recipes {
   readonly avatar: AvatarRecipe;
   readonly button: ButtonRecipe;
   readonly dialog: DialogRecipe;
+  readonly input: InputRecipe;
   readonly typography: TypographyRecipe;
-  readonly input?: unknown;
   readonly card?: unknown;
   readonly sheet?: unknown;
   readonly tabs?: unknown;
@@ -141,7 +142,7 @@ export interface ThemeMeta {
  *   - foundations.color.modes covers every supportedMode
  *   - semantics.global.roles ⊇ colorRoles (no missing role)
  *   - semantics.components.button has every required variant
- *   - recipes.{avatar,button,dialog,typography} present (not optional today)
+ *   - recipes.{avatar,button,dialog,input,typography} present (not optional today)
  */
 export interface ThemeDefinition {
   readonly meta: ThemeMeta;
@@ -194,6 +195,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       avatar: avatarRecipe,
       button: buttonRecipe,
       dialog: dialogRecipe,
+      input: inputRecipe,
       typography: typographyRecipe,
     }),
   });

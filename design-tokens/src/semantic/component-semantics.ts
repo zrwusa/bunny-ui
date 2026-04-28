@@ -78,11 +78,31 @@ interface HeadingSemantic {
   readonly fg: ColorRole;
 }
 
+interface InputSemantic {
+  /** Control surface. */
+  readonly bg: ColorRole;
+  /** Control text colour. */
+  readonly fg: ColorRole;
+  /** Placeholder / supporting text colour. */
+  readonly placeholder: ColorRole;
+  /** Resting border colour. */
+  readonly border: ColorRole;
+  /** Focus ring colour. */
+  readonly focusRing: ColorRole;
+  /** Error border and focus ring colour. */
+  readonly error: ColorRole;
+  /** Disabled surface. */
+  readonly disabledBg: ColorRole;
+  /** Disabled text colour. */
+  readonly disabledFg: ColorRole;
+}
+
 export interface ComponentSemantics {
   readonly button: ButtonSemantic;
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
   readonly heading: HeadingSemantic;
+  readonly input: InputSemantic;
 }
 
 /**
@@ -153,5 +173,15 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
   }),
   heading: Object.freeze({
     fg: 'foreground',
+  }),
+  input: Object.freeze({
+    bg: 'background',
+    fg: 'foreground',
+    placeholder: 'muted-foreground',
+    border: 'input',
+    focusRing: 'ring',
+    error: 'destructive',
+    disabledBg: 'muted',
+    disabledFg: 'muted-foreground',
   }),
 });

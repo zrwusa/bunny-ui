@@ -416,7 +416,33 @@ expectClassRadius(
   componentContracts.dialog.radius
 );
 
-// 8d. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// 8d. Input.
+for (const size of buttonSizes) {
+  expectClassPx(
+    `componentClasses.input.height.${size}`,
+    componentClasses.input.height[size],
+    componentContracts.input.height[size],
+    ['h']
+  );
+  expectClassPx(
+    `componentClasses.input.paddingX.${size}`,
+    componentClasses.input.paddingX[size],
+    componentContracts.input.paddingX[size],
+    ['px']
+  );
+  expectClassFontSize(
+    `componentClasses.input.text.${size}`,
+    componentClasses.input.text[size],
+    componentContracts.input.textSize[size]
+  );
+}
+expectClassRadius(
+  'componentClasses.input.radius',
+  componentClasses.input.radius,
+  componentContracts.input.radius
+);
+
+// 8e. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
 // `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`
@@ -466,7 +492,7 @@ for (const tag of headingTags) {
 // architecture spec (`design-tokens-and-theme-architecture.md` §5) requires
 // each brand to formalize these explicitly — the verifier asserts the shape
 // at runtime so a brand can't silently ship a half-built definition.
-const REQUIRED_RECIPE_KEYS = ['avatar', 'button', 'dialog', 'typography'] as const;
+const REQUIRED_RECIPE_KEYS = ['avatar', 'button', 'dialog', 'input', 'typography'] as const;
 const REQUIRED_BUTTON_VARIANTS = [
   'default',
   'destructive',

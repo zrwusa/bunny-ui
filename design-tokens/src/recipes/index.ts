@@ -14,17 +14,19 @@
 import { type AvatarRecipe, avatarRecipe } from './avatar';
 import { type ButtonRecipe, buttonRecipe } from './button';
 import { type DialogRecipe, dialogRecipe } from './dialog';
+import { type InputRecipe, inputRecipe } from './input';
 import { type TypographyRecipe, typographyRecipe } from './typography';
 
 export const componentRecipes = {
   avatar: avatarRecipe,
   button: buttonRecipe,
   dialog: dialogRecipe,
+  input: inputRecipe,
   typography: typographyRecipe,
 } as const;
 
 export type ComponentRecipes = typeof componentRecipes;
 
-export type { AvatarRecipe, ButtonRecipe, DialogRecipe, TypographyRecipe };
+export type { AvatarRecipe, ButtonRecipe, DialogRecipe, InputRecipe, TypographyRecipe };
 
-export { avatarRecipe, buttonRecipe, dialogRecipe, typographyRecipe };
+export { avatarRecipe, buttonRecipe, dialogRecipe, inputRecipe, typographyRecipe };

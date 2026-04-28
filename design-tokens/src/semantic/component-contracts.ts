@@ -109,6 +109,28 @@ interface DialogContract {
   readonly overlayAlpha: number;
 }
 
+interface InputContract {
+  /** Outer height per size. */
+  readonly height: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Horizontal inner padding per size. */
+  readonly paddingX: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Text font size per input size. */
+  readonly textSize: Readonly<{
+    sm: FontSizeKey;
+    md: FontSizeKey;
+    lg: FontSizeKey;
+  }>;
+  readonly radius: RadiusKey;
+}
+
 /**
  * Typography contract — the *governable* subset of the heading/paragraph
  * defaults shadcn ships. We deliberately track only the three knobs developers
@@ -140,6 +162,7 @@ export interface ComponentContracts {
   readonly avatar: AvatarContract;
   readonly button: ButtonContract;
   readonly dialog: DialogContract;
+  readonly input: InputContract;
   readonly typography: TypographyContract;
 }
 
@@ -174,6 +197,12 @@ export const componentContracts: ComponentContracts = Object.freeze({
     overlayPadding: 16,
     radius: 'lg',
     overlayAlpha: 0.5,
+  }),
+  input: Object.freeze({
+    height: Object.freeze({ sm: 32, md: 40, lg: 48 }),
+    paddingX: Object.freeze({ sm: 12, md: 12, lg: 16 }),
+    textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
+    radius: 'md',
   }),
   /**
    * Typography defaults — values mirror shadcn/ui's typography preset so a

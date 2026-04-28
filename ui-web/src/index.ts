@@ -22,6 +22,7 @@ export {
   type AvatarRootProps,
 } from './ui/avatar';
 export { Dialog } from './ui/dialog';
+export { Input, inputVariants, type InputProps } from './ui/input';
 export {
   Div,
   Span,
