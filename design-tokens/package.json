@@ -19,7 +19,8 @@
     "codegen": "tsx scripts/codegen.ts",
     "codegen:check": "tsx scripts/codegen.ts --check",
     "verify": "tsx scripts/verify.ts",
-    "lint:no-raw-color": "tsx scripts/lint-no-raw-color.ts"
+    "lint:no-raw-color": "tsx scripts/lint-no-raw-color.ts",
+    "lint:layout": "tsx scripts/lint-layout-utilities.ts"
   },
   "devDependencies": {
     "@vfh/config": "workspace:*",
