@@ -19,31 +19,182 @@ export { Button, buttonVariants, buttonLabelVariants, type ButtonProps } from '.
 export { Badge, badgeVariants, badgeTextVariants, type BadgeProps } from './ui/badge';
 export {
   Avatar,
+  AvatarImage,
+  AvatarFallback,
   avatarVariants,
   avatarFallbackTextVariants,
   type AvatarRootProps,
+  type AvatarProps,
   type AvatarImageProps,
   type AvatarFallbackProps,
 } from './ui/avatar';
-export { Card, cardVariants, type CardRootProps } from './ui/card';
-export { Checkbox, type CheckboxProps } from './ui/checkbox';
-export { Dialog } from './ui/dialog';
-export { Field, type FieldLabelProps, type FieldRootProps } from './ui/field';
-export { Input, inputVariants, type InputProps } from './ui/input';
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  cardVariants,
+  type CardRootProps,
+} from './ui/card';
+export { Checkbox, CheckboxField, type CheckboxProps } from './ui/checkbox';
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog';
+export {
+  Field,
+  FieldContent,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+  type FieldLabelProps,
+  type FieldRootProps,
+} from './ui/field';
+export { Input, InputGroup, inputVariants, type InputProps } from './ui/input';
 export { ListItem, type ListItemProps } from './ui/list-item';
-export { RadioGroup, type RadioGroupProps } from './ui/radio-group';
+export { RadioGroup, RadioGroupItem, type RadioGroupProps } from './ui/radio-group';
 export { Separator, type SeparatorProps } from './ui/separator';
 export { Sheet, type SheetProps } from './ui/sheet';
 export { Switch, type SwitchProps } from './ui/switch';
-export { Tabs, type TabsRootProps, type TabsTriggerProps, type TabsContentProps } from './ui/tabs';
+export {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  type TabsRootProps,
+  type TabsTriggerProps,
+  type TabsContentProps,
+} from './ui/tabs';
+export { Text, textVariants, type TextProps } from './ui/text';
 export { Textarea, textareaVariants, type TextareaProps } from './ui/textarea';
-export { Toast, type ToastProps } from './ui/toast';
+export {
+  Toast,
+  ToastProvider,
+  ToastViewport,
+  ToastTitle,
+  ToastDescription,
+  useToast,
+  type ToastProps,
+} from './ui/toast';
 export {
   View,
-  Text,
   Pressable,
+  TouchableOpacity,
   ScrollView,
+  TextInput,
+  Image,
+  Modal,
+  KeyboardAvoidingView,
   Heading,
   type HeadingProps,
   Screen,
 } from './primitives';
+
+// Legacy parity exports governed by bunny-ui wrappers.
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './ui/accordion';
+export { Alert, AlertTitle, AlertDescription } from './ui/alert';
+export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from './ui/alert-dialog';
+export { AspectRatio } from './ui/aspect-ratio';
+export {
+  BottomSheet,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetFooter,
+  BottomSheetHandle,
+  BottomSheetHeader,
+  BottomSheetTitle,
+} from './ui/bottom-sheet';
+export {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+} from './ui/context-menu';
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
+export { ContinuousSlider } from './ui/continuous-slider';
+export type { ContinuousSliderProps, SliderMark } from './ui/continuous-slider';
+export {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
+export { HoverCard, HoverCardContent, HoverCardTrigger } from './ui/hover-card';
+export { Icon } from './ui/icon';
+export type { IconName } from './ui/icon';
+export { Label } from './ui/label';
+export {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarPortal,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+} from './ui/menubar';
+export { Popover, PopoverClose, PopoverContent, PopoverTrigger } from './ui/popover';
+export { Progress, ProgressIndicator } from './ui/progress';
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
+export { Skeleton } from './ui/skeleton';
+export { Stepper } from './ui/stepper';
+export type { StepperProps } from './ui/stepper';
+export { Toggle } from './ui/toggle';
+export { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
+export { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';

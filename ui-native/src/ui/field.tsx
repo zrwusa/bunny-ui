@@ -59,8 +59,30 @@ function FieldError({ className, ...props }: TextProps) {
   return <Text className={cn('font-body text-destructive', c.helperText, className)} {...props} />;
 }
 
+function FieldContent({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+function FieldSet({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+function FieldLegend({ className, ...props }: TextProps) {
+  return (
+    <Text
+      className={cn('font-body font-medium text-foreground', c.labelText, className)}
+      {...props}
+    />
+  );
+}
+
 export const Field = Object.assign(FieldRoot, {
   Label: FieldLabel,
   Description: FieldDescription,
   Error: FieldError,
+  Content: FieldContent,
+  Set: FieldSet,
+  Legend: FieldLegend,
 });
+
+export { FieldContent, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend };

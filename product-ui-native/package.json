@@ -11,6 +11,7 @@
     "react-native": "^0.81.0"
   },
   "dependencies": {
+    "@bunny-ui/design-tokens": "workspace:*",
     "@bunny-ui/ui-native": "workspace:*"
   },
   "devDependencies": {

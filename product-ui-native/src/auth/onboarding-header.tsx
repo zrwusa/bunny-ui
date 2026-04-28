@@ -1,0 +1,33 @@
+import { Text, View, cn } from '@bunny-ui/ui-native';
+import type { ViewProps } from 'react-native';
+
+export interface OnboardingHeaderProps extends ViewProps {
+  title: string;
+  tone?: 'primary' | 'surface';
+}
+
+export function OnboardingHeader({
+  title,
+  tone = 'primary',
+  className,
+  style,
+  ...props
+}: OnboardingHeaderProps) {
+  const inverse = tone === 'primary';
+
+  return (
+    <View
+      className={cn(
+        'items-center rounded-b-3xl px-6 pb-7',
+        inverse ? 'bg-primary' : 'bg-background',
+        className
+      )}
+      style={style}
+      {...props}
+    >
+      <Text align="center" size="xl" weight="semibold" tone={inverse ? 'inverse' : 'default'}>
+        {title}
+      </Text>
+    </View>
+  );
+}

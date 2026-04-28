@@ -95,3 +95,4 @@ function RadioGroupItem({
 export const RadioGroup = Object.assign(RadioGroupRoot, { Item: RadioGroupItem });
 
 export type RadioGroupProps = RadioGroupRootProps;
+export { RadioGroupItem };

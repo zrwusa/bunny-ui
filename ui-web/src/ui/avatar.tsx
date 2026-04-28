@@ -109,3 +109,4 @@ export const Avatar = Object.assign(AvatarRoot, {
 });
 
 export { avatarVariants, avatarFallbackTextVariants };
+export { AvatarImage, AvatarFallback };

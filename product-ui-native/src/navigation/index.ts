@@ -1,3 +1,2 @@
-// Reserved for reusable navigation patterns on native — tab bars, header
-// bars, list-row navigation cells.
-export {};
+export { ProductHeader } from './header';
+export type { ProductHeaderProps } from './header';

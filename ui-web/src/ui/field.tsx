@@ -84,8 +84,46 @@ function FieldError({ className, ref, ...props }: ComponentProps<'p'>) {
   );
 }
 
+function FieldContent({ className, ref, ...props }: ComponentProps<'div'>) {
+  return (
+    <div
+      ref={ref}
+      data-slot="field-content"
+      className={cn('flex flex-col', c.gap, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldSet({ className, ref, ...props }: ComponentProps<'fieldset'>) {
+  return (
+    <fieldset
+      ref={ref}
+      data-slot="field-set"
+      className={cn('flex flex-col', c.gap, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldLegend({ className, ref, ...props }: ComponentProps<'legend'>) {
+  return (
+    <legend
+      ref={ref}
+      data-slot="field-legend"
+      className={cn('font-medium text-foreground', c.labelText, className)}
+      {...props}
+    />
+  );
+}
+
 export const Field = Object.assign(FieldRoot, {
   Label: FieldLabel,
   Description: FieldDescription,
   Error: FieldError,
+  Content: FieldContent,
+  Set: FieldSet,
+  Legend: FieldLegend,
 });
+
+export { FieldContent, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend };

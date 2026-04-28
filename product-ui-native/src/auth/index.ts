@@ -1,3 +1,5 @@
-// Reserved for authentication patterns on native — sign-in screens, profile
-// surfaces, account-section frames.
-export {};
+export { ContinueFooter } from './continue-footer';
+export type { ContinueFooterProps } from './continue-footer';
+
+export { OnboardingHeader } from './onboarding-header';
+export type { OnboardingHeaderProps } from './onboarding-header';

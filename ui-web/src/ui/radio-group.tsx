@@ -97,3 +97,4 @@ function RadioGroupItem({ className, value, disabled, children, ...props }: Radi
 export const RadioGroup = Object.assign(RadioGroupRoot, { Item: RadioGroupItem });
 
 export type RadioGroupProps = RadioGroupRootProps;
+export { RadioGroupItem };

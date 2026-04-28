@@ -114,6 +114,10 @@ function SheetFooter({ className, ...props }: SheetContainerProps) {
   );
 }
 
+const SheetPortal = SheetRoot;
+const SheetOverlay = SheetContent;
+const SheetClose = Button;
+
 export const Sheet = Object.assign(SheetRoot, {
   Trigger: SheetTrigger,
   Content: SheetContent,
@@ -121,4 +125,19 @@ export const Sheet = Object.assign(SheetRoot, {
   Title: SheetTitle,
   Description: SheetDescription,
   Footer: SheetFooter,
+  Portal: SheetPortal,
+  Overlay: SheetOverlay,
+  Close: SheetClose,
 });
+
+export {
+  SheetPortal,
+  SheetOverlay,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetFooter,
+  SheetTitle,
+  SheetDescription,
+};

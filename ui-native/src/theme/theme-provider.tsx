@@ -70,8 +70,12 @@ export interface ThemeProviderProps {
   children: ReactNode;
   /** Initial brand. Defaults to 'default'. */
   defaultBrand?: BrandName;
+  /** Back-compat alias for legacy theme family. */
+  family?: string;
   /** Initial mode. Defaults to 'light'. */
   defaultMode?: ModeName;
+  /** Back-compat alias for defaultMode. */
+  mode?: string;
   /** Initial density. Defaults to 'comfortable'. */
   defaultDensity?: Density;
   /** @deprecated Use `defaultMode`. */
@@ -145,12 +149,21 @@ function buildVarMap(
 export function ThemeProvider({
   children,
   defaultBrand = 'default',
+  family,
   defaultMode,
+  mode: modeProp,
   defaultDensity = 'comfortable',
   defaultTheme,
 }: ThemeProviderProps) {
-  const [brand, setBrandState] = useState<BrandName>(defaultBrand);
-  const [mode, setModeState] = useState<ModeName>(defaultMode ?? defaultTheme ?? 'light');
+  const initialBrand = brandNames.includes(family as BrandName)
+    ? (family as BrandName)
+    : defaultBrand;
+  const initialMode =
+    modeProp === 'dark' || modeProp === 'light'
+      ? modeProp
+      : (defaultMode ?? defaultTheme ?? 'light');
+  const [brand, setBrandState] = useState<BrandName>(initialBrand);
+  const [mode, setModeState] = useState<ModeName>(initialMode);
   const [density, setDensityState] = useState<Density>(defaultDensity);
 
   // Sync DOM (web / RNW) — class + attribute on <html>.

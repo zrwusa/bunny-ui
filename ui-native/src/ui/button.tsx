@@ -107,15 +107,20 @@ export interface ButtonProps
   children?: ReactNode;
   asChild?: boolean;
   className?: string;
+  fullWidth?: boolean;
   /** Override classes on the internal label Text. */
   labelClassName?: string;
+  /** Back-compat alias for legacy @vfh/ui-native Button. */
+  textClassName?: string;
 }
 
 export function Button({
   className,
   labelClassName,
+  textClassName,
   variant,
   size,
+  fullWidth = false,
   asChild = false,
   children,
   ref,
@@ -124,7 +129,9 @@ export function Button({
   const Comp = asChild ? Slot.Pressable : Pressable;
   const rendered =
     typeof children === 'string' ? (
-      <Text className={cn(buttonLabelVariants({ variant, size }), labelClassName)}>{children}</Text>
+      <Text className={cn(buttonLabelVariants({ variant, size }), labelClassName, textClassName)}>
+        {children}
+      </Text>
     ) : (
       children
     );
@@ -133,7 +140,7 @@ export function Button({
     <Comp
       ref={ref as never}
       role="button"
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
       {...props}
     >
       <View className={cn('flex-row items-center justify-center', c.gap)}>{rendered}</View>

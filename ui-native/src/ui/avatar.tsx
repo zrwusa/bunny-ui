@@ -60,14 +60,21 @@ function useAvatarContext(component: string): AvatarContextValue {
 
 export interface AvatarRootProps extends ViewProps, VariantProps<typeof avatarVariants> {
   children?: ReactNode;
+  /** Back-compat convenience source URI. Prefer <Avatar.Image>. */
+  source?: string;
+  /** Back-compat fallback name. Prefer <Avatar.Fallback>. */
+  name?: string;
 }
+export type AvatarProps = AvatarRootProps;
 
-function AvatarRoot({ className, size = 'md', children, ...props }: AvatarRootProps) {
+function AvatarRoot({ className, size = 'md', children, source, name, ...props }: AvatarRootProps) {
   const [status, setStatus] = useState<AvatarImageStatus>('idle');
   return (
     <AvatarContext.Provider value={{ status, setStatus, size: size ?? 'md' }}>
       <View className={cn(avatarVariants({ size }), className)} {...props}>
-        {children}
+        {source ? <AvatarImage source={{ uri: source }} /> : null}
+        {children ??
+          (name ? <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback> : null)}
       </View>
     </AvatarContext.Provider>
   );
@@ -99,6 +106,8 @@ function AvatarImage({ className, onLoad, onError, ...props }: AvatarImageProps)
 
 export interface AvatarFallbackProps extends ViewProps {
   children?: ReactNode;
+  /** Back-compat label alias. */
+  label?: string;
   /** Override text style class when children is a string. */
   textClassName?: string;
   textProps?: TextProps;
@@ -109,6 +118,7 @@ function AvatarFallback({
   textClassName,
   textProps,
   children,
+  label,
   ...props
 }: AvatarFallbackProps) {
   const { status, size } = useAvatarContext('Fallback');
@@ -118,9 +128,9 @@ function AvatarFallback({
       className={cn('h-full w-full items-center justify-center bg-muted', className)}
       {...props}
     >
-      {typeof children === 'string' ? (
+      {typeof (children ?? label) === 'string' ? (
         <Text className={cn(avatarFallbackTextVariants({ size }), textClassName)} {...textProps}>
-          {children}
+          {children ?? label}
         </Text>
       ) : (
         children
@@ -142,3 +152,4 @@ export const Avatar = Object.assign(AvatarRoot, {
 });
 
 export { avatarVariants, avatarFallbackTextVariants };
+export { AvatarImage, AvatarFallback };

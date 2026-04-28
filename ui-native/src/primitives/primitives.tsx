@@ -49,13 +49,23 @@
 import { componentRecipes } from '@bunny-ui/design-tokens';
 import { type ComponentType, createElement } from 'react';
 import {
+  type ImageProps,
+  type KeyboardAvoidingViewProps,
+  type ModalProps,
   type PressableProps,
+  Image as RNImage,
+  KeyboardAvoidingView as RNKeyboardAvoidingView,
+  Modal as RNModal,
   Pressable as RNPressable,
   ScrollView as RNScrollView,
   Text as RNText,
+  TextInput as RNTextInput,
+  TouchableOpacity as RNTouchableOpacity,
   View as RNView,
   type ScrollViewProps,
+  type TextInputProps,
   type TextProps,
+  type TouchableOpacityProps,
   type ViewProps,
 } from 'react-native';
 import { cn } from '../internal/cn';
@@ -81,6 +91,7 @@ const isDev = process.env.NODE_ENV !== 'production';
 interface GovernedProps {
   className?: string;
   style?: unknown;
+  ref?: unknown;
 }
 
 /**
@@ -97,7 +108,7 @@ function createPrimitive<P extends GovernedProps>(
   Base: ComponentType<P>,
   defaultClassName?: string
 ) {
-  function Primitive({ className, ...rest }: P) {
+  function Primitive({ className, ...rest }: P & { ref?: unknown }) {
     if (isDev) {
       const restWithStyle = rest as { style?: unknown };
       assertGovernedProps(tag, {
@@ -121,7 +132,18 @@ const typo = componentRecipes.typography.native;
 export const View = createPrimitive<ViewProps>('View', RNView);
 export const Text = createPrimitive<TextProps>('Text', RNText);
 export const Pressable = createPrimitive<PressableProps>('Pressable', RNPressable);
+export const TouchableOpacity = createPrimitive<TouchableOpacityProps>(
+  'TouchableOpacity',
+  RNTouchableOpacity
+);
 export const ScrollView = createPrimitive<ScrollViewProps>('ScrollView', RNScrollView);
+export const TextInput = createPrimitive<TextInputProps>('TextInput', RNTextInput);
+export const Image = createPrimitive<ImageProps>('Image', RNImage);
+export const Modal = createPrimitive<ModalProps>('Modal', RNModal);
+export const KeyboardAvoidingView = createPrimitive<KeyboardAvoidingViewProps>(
+  'KeyboardAvoidingView',
+  RNKeyboardAvoidingView
+);
 
 // ── Heading (Text-based, visual defaults only) ──────────────────────────
 /**

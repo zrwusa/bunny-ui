@@ -1,6 +1,6 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
-import { TextInput, type TextInputProps } from 'react-native';
+import { TextInput, type TextInputProps, View, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { useTheme } from '../theme';
 
@@ -70,6 +70,10 @@ export function Input({
       {...props}
     />
   );
+}
+
+export function InputGroup({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-col gap-2', className)} {...props} />;
 }
 
 export { inputVariants };

@@ -31,6 +31,12 @@ const goodCases: Case[] = [
     expectedWarnings: 0,
   },
   {
+    name: 'KeyboardAvoidingView accepts governed layout classes',
+    tag: 'KeyboardAvoidingView',
+    props: { className: 'flex-1 bg-background' },
+    expectedWarnings: 0,
+  },
+  {
     name: 'arbitrary VARIANT data-state (not a value)',
     tag: 'View',
     props: { className: 'data-[state=open]:bg-primary' },

@@ -147,3 +147,17 @@ export const Dialog = Object.assign(DialogRoot, {
   Description: DialogDescription,
   Host: DialogHost,
 });
+
+export {
+  DialogRoot,
+  DialogTrigger,
+  DialogClose,
+  DialogPortal,
+  DialogHost,
+  DialogOverlay,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+};

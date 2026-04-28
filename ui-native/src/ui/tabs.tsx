@@ -145,3 +145,4 @@ export const Tabs = Object.assign(TabsRoot, {
   Trigger: TabsTrigger,
   Content: TabsContent,
 });
+export { TabsList, TabsTrigger, TabsContent };

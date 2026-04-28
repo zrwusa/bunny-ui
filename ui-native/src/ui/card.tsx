@@ -69,3 +69,4 @@ export const Card = Object.assign(CardRoot, {
 });
 
 export { cardVariants };
+export { CardHeader, CardFooter, CardTitle, CardDescription, CardContent };

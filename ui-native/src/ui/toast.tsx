@@ -69,8 +69,22 @@ function ToastViewport({ className, ...props }: ViewProps) {
   );
 }
 
+function ToastProvider({ children }: { children?: ReactNode }) {
+  return <>{children}</>;
+}
+
+function useToast() {
+  return {
+    toast: () => undefined,
+    dismiss: () => undefined,
+  };
+}
+
 export const Toast = Object.assign(ToastRoot, {
   Title: ToastTitle,
   Description: ToastDescription,
   Viewport: ToastViewport,
+  Provider: ToastProvider,
 });
+
+export { ToastProvider, ToastViewport, ToastTitle, ToastDescription, useToast };

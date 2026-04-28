@@ -56,8 +56,24 @@ function ToastViewport({
   );
 }
 
+function ToastProvider({ children }: { children?: ReactNode }) {
+  return <>{children}</>;
+}
+function ToastClose(props: ComponentProps<'button'>) {
+  return <button type="button" {...props} />;
+}
+function ToastAction(props: ComponentProps<'button'>) {
+  return <button type="button" {...props} />;
+}
+export type ToastActionElement = ReactNode;
+
 export const Toast = Object.assign(ToastRoot, {
   Title: ToastTitle,
   Description: ToastDescription,
   Viewport: ToastViewport,
+  Provider: ToastProvider,
+  Close: ToastClose,
+  Action: ToastAction,
 });
+
+export { ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose, ToastAction };
