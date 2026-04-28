@@ -1,9 +1,10 @@
 import { calmPalette } from './calm';
 import { dangerPalette } from './danger';
 import { defaultPalette } from './default';
+import { healthCreatorPalette } from './health-creator';
 import { vibrantPalette } from './vibrant';
 
-export const brandNames = ['default', 'calm', 'vibrant'] as const;
+export const brandNames = ['default', 'calm', 'vibrant', 'health-creator'] as const;
 export type BrandName = (typeof brandNames)[number];
 
 /**
@@ -14,6 +15,7 @@ export const brandPalettes = {
   default: defaultPalette,
   calm: calmPalette,
   vibrant: vibrantPalette,
+  'health-creator': healthCreatorPalette,
 } as const;
 
 export { dangerPalette };

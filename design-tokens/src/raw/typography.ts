@@ -5,6 +5,7 @@
  *  - default  : Inter (neutral geometric sans)
  *  - calm     : Fraunces (editorial serif) for headings + Inter for body
  *  - vibrant  : Plus Jakarta Sans (expressive sans) for both
+ *  - health-creator : Inter (clean wellness UI sans) for both
  *
  * Size/line-height/weight/letter-spacing scales are brand-invariant — only the
  * face changes between brands, not the rhythm.
@@ -40,6 +41,11 @@ export const fontFamilies: Record<BrandName, FontFamilySlots> = {
   vibrant: {
     heading: `"Plus Jakarta Sans", ${SYSTEM_SANS_FALLBACK}`,
     body: `"Plus Jakarta Sans", ${SYSTEM_SANS_FALLBACK}`,
+    mono: SYSTEM_MONO_FALLBACK,
+  },
+  'health-creator': {
+    heading: `"Inter", ${SYSTEM_SANS_FALLBACK}`,
+    body: `"Inter", ${SYSTEM_SANS_FALLBACK}`,
     mono: SYSTEM_MONO_FALLBACK,
   },
 };

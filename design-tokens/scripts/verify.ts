@@ -227,8 +227,8 @@ function expectClassBorder(check: string, classString: string, expectedWidth: nu
 }
 
 // 1. brandNames is the canonical brand list.
-expectEq('brandNames cardinality', brandNames.length, 3);
-for (const expected of ['default', 'calm', 'vibrant'] as const) {
+expectEq('brandNames cardinality', brandNames.length, 4);
+for (const expected of ['default', 'calm', 'vibrant', 'health-creator'] as const) {
   if (!brandNames.includes(expected)) {
     fail('brandNames includes', `missing "${expected}"`);
   }

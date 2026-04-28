@@ -30,7 +30,7 @@ export type ThemeColors = Record<ColorRole, string>;
  * Light-mode palette-index table. Every semantic role resolves to a
  * `(scale, step)` pair where scale ∈ { neutral, brand, danger }.
  *
- * The mapping here is shared across all 3 brands. To override, re-resolve
+ * The mapping here is shared across all brands. To override, re-resolve
  * from a different table (not planned for Phase 1).
  */
 type PaletteRef =
