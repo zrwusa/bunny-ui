@@ -21,6 +21,7 @@ export {
   avatarFallbackTextVariants,
   type AvatarRootProps,
 } from './ui/avatar';
+export { Card, cardVariants, type CardRootProps } from './ui/card';
 export { Dialog } from './ui/dialog';
 export { Input, inputVariants, type InputProps } from './ui/input';
 export {

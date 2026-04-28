@@ -24,8 +24,8 @@
  * already exists and turns from "shared reference" into "branch override".
  *
  * The interface is intentionally a superset: optional fields hold space for
- * components we haven't built yet (card/sheet/tabs/nav/badge/toast/listItem)
- * so brands stay declaration-complete as components fill in.
+ * components we haven't built yet (sheet/tabs/nav/badge/toast/listItem) so
+ * brands stay declaration-complete as components fill in.
  */
 
 import { type BrandName, type BrandPalette, brandNames, brandPalettes } from '../raw';
@@ -42,6 +42,7 @@ import {
 } from '../raw/typography';
 import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
+import { type CardRecipe, cardRecipe } from '../recipes/card';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
@@ -116,10 +117,10 @@ export interface Semantics {
 export interface Recipes {
   readonly avatar: AvatarRecipe;
   readonly button: ButtonRecipe;
+  readonly card: CardRecipe;
   readonly dialog: DialogRecipe;
   readonly input: InputRecipe;
   readonly typography: TypographyRecipe;
-  readonly card?: unknown;
   readonly sheet?: unknown;
   readonly tabs?: unknown;
   readonly nav?: unknown;
@@ -142,7 +143,7 @@ export interface ThemeMeta {
  *   - foundations.color.modes covers every supportedMode
  *   - semantics.global.roles ⊇ colorRoles (no missing role)
  *   - semantics.components.button has every required variant
- *   - recipes.{avatar,button,dialog,input,typography} present (not optional today)
+ *   - recipes.{avatar,button,card,dialog,input,typography} present (not optional today)
  */
 export interface ThemeDefinition {
   readonly meta: ThemeMeta;
@@ -194,6 +195,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
     recipes: Object.freeze({
       avatar: avatarRecipe,
       button: buttonRecipe,
+      card: cardRecipe,
       dialog: dialogRecipe,
       input: inputRecipe,
       typography: typographyRecipe,

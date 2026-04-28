@@ -1,0 +1,68 @@
+import { componentClasses } from '@bunny-ui/design-tokens';
+import { type VariantProps, cva } from 'class-variance-authority';
+import type { ReactNode } from 'react';
+import { Text, type TextProps, View, type ViewProps } from 'react-native';
+import { cn } from '../internal/cn';
+
+const c = componentClasses.card;
+
+/**
+ * Card — native governed container/surface primitive.
+ *
+ * Mirrors the web Card API conceptually while rendering through React Native
+ * primitives. Surface, foreground, border, radius, padding, and gaps stay in
+ * the shared token/recipe stack.
+ */
+const cardVariants = cva(['flex-col border border-border bg-card', c.radius, c.gap].join(' '), {
+  variants: {
+    size: {
+      sm: c.padding.sm,
+      md: c.padding.md,
+      lg: c.padding.lg,
+    },
+  },
+  defaultVariants: { size: 'md' },
+});
+
+export interface CardRootProps extends ViewProps, VariantProps<typeof cardVariants> {
+  children?: ReactNode;
+}
+
+function CardRoot({ className, size, ...props }: CardRootProps) {
+  return <View className={cn(cardVariants({ size }), className)} {...props} />;
+}
+
+function CardHeader({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-col', c.headerGap, className)} {...props} />;
+}
+
+function CardTitle({ className, ...props }: TextProps) {
+  return (
+    <Text
+      className={cn('font-heading font-semibold text-base text-foreground', className)}
+      {...props}
+    />
+  );
+}
+
+function CardDescription({ className, ...props }: TextProps) {
+  return <Text className={cn('font-body text-sm text-muted-foreground', className)} {...props} />;
+}
+
+function CardContent({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+function CardFooter({ className, ...props }: ViewProps) {
+  return <View className={cn('flex-row items-center', c.footerGap, className)} {...props} />;
+}
+
+export const Card = Object.assign(CardRoot, {
+  Header: CardHeader,
+  Title: CardTitle,
+  Description: CardDescription,
+  Content: CardContent,
+  Footer: CardFooter,
+});
+
+export { cardVariants };

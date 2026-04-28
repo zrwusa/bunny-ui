@@ -362,7 +362,37 @@ expectClassRadius(
   componentContracts.button.radius
 );
 
-// 8c. Dialog.
+// 8c. Card.
+for (const size of buttonSizes) {
+  expectClassPx(
+    `componentClasses.card.padding.${size}`,
+    componentClasses.card.padding[size],
+    componentContracts.card.padding[size],
+    ['p']
+  );
+}
+expectClassPx('componentClasses.card.gap', componentClasses.card.gap, componentContracts.card.gap, [
+  'gap',
+]);
+expectClassPx(
+  'componentClasses.card.headerGap',
+  componentClasses.card.headerGap,
+  componentContracts.card.headerGap,
+  ['gap']
+);
+expectClassPx(
+  'componentClasses.card.footerGap',
+  componentClasses.card.footerGap,
+  componentContracts.card.footerGap,
+  ['gap']
+);
+expectClassRadius(
+  'componentClasses.card.radius',
+  componentClasses.card.radius,
+  componentContracts.card.radius
+);
+
+// 8d. Dialog.
 expectClassMaxWidth(
   'componentClasses.dialog.contentMaxWidth',
   componentClasses.dialog.contentMaxWidth,
@@ -416,7 +446,7 @@ expectClassRadius(
   componentContracts.dialog.radius
 );
 
-// 8d. Input.
+// 8e. Input.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.input.height.${size}`,
@@ -442,7 +472,7 @@ expectClassRadius(
   componentContracts.input.radius
 );
 
-// 8e. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// 8f. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
 // `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`
@@ -492,7 +522,7 @@ for (const tag of headingTags) {
 // architecture spec (`design-tokens-and-theme-architecture.md` §5) requires
 // each brand to formalize these explicitly — the verifier asserts the shape
 // at runtime so a brand can't silently ship a half-built definition.
-const REQUIRED_RECIPE_KEYS = ['avatar', 'button', 'dialog', 'input', 'typography'] as const;
+const REQUIRED_RECIPE_KEYS = ['avatar', 'button', 'card', 'dialog', 'input', 'typography'] as const;
 const REQUIRED_BUTTON_VARIANTS = [
   'default',
   'destructive',

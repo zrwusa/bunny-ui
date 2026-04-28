@@ -22,6 +22,7 @@ export {
   type AvatarImageProps,
   type AvatarFallbackProps,
 } from './ui/avatar';
+export { Card, cardVariants, type CardRootProps } from './ui/card';
 export { Dialog } from './ui/dialog';
 export { Input, inputVariants, type InputProps } from './ui/input';
 export {

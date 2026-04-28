@@ -55,6 +55,15 @@ interface ButtonSemantic {
   readonly focusRing: ColorRole;
 }
 
+interface CardSemantic {
+  /** Card surface. */
+  readonly bg: ColorRole;
+  /** Card foreground. */
+  readonly fg: ColorRole;
+  /** Card border. */
+  readonly border: ColorRole;
+}
+
 interface DialogSemantic {
   /** Overlay behind the modal. Alpha lives on the `componentContracts.dialog.overlayAlpha` numeric. */
   readonly overlayBg: ColorRole;
@@ -99,6 +108,7 @@ interface InputSemantic {
 
 export interface ComponentSemantics {
   readonly button: ButtonSemantic;
+  readonly card: CardSemantic;
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
   readonly heading: HeadingSemantic;
@@ -160,6 +170,11 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
       disabledFg: 'muted-foreground',
     }),
     focusRing: 'ring',
+  }),
+  card: Object.freeze({
+    bg: 'card',
+    fg: 'card-foreground',
+    border: 'border',
   }),
   dialog: Object.freeze({
     overlayBg: 'foreground',

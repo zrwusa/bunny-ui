@@ -83,6 +83,22 @@ interface ButtonContract {
   readonly minTouchTarget: number;
 }
 
+interface CardContract {
+  /** Inner padding per density-like size. */
+  readonly padding: Readonly<{
+    sm: SpacingPx;
+    md: SpacingPx;
+    lg: SpacingPx;
+  }>;
+  /** Default vertical gap for simple card stacks. */
+  readonly gap: SpacingPx;
+  /** Gap between title and description inside the header. */
+  readonly headerGap: SpacingPx;
+  /** Gap between footer actions. */
+  readonly footerGap: SpacingPx;
+  readonly radius: RadiusKey;
+}
+
 interface DialogContract {
   /** Tailwind max-w key — the floating card never exceeds this width. */
   readonly contentMaxWidth: MaxWidthKey;
@@ -161,6 +177,7 @@ interface TypographyContract {
 export interface ComponentContracts {
   readonly avatar: AvatarContract;
   readonly button: ButtonContract;
+  readonly card: CardContract;
   readonly dialog: DialogContract;
   readonly input: InputContract;
   readonly typography: TypographyContract;
@@ -185,6 +202,13 @@ export const componentContracts: ComponentContracts = Object.freeze({
     gap: 8,
     radius: 'md',
     minTouchTarget: 44,
+  }),
+  card: Object.freeze({
+    padding: Object.freeze({ sm: 16, md: 24, lg: 32 }),
+    gap: 16,
+    headerGap: 6,
+    footerGap: 8,
+    radius: 'lg',
   }),
   dialog: Object.freeze({
     contentMaxWidth: 'lg',
