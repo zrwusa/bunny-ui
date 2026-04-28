@@ -81,6 +81,17 @@ interface CardSemantic {
   readonly border: ColorRole;
 }
 
+interface CheckboxSemantic {
+  readonly bg: ColorRole;
+  readonly fg: ColorRole;
+  readonly border: ColorRole;
+  readonly checkedBg: ColorRole;
+  readonly checkedFg: ColorRole;
+  readonly disabledBg: ColorRole;
+  readonly disabledFg: ColorRole;
+  readonly focusRing: ColorRole;
+}
+
 interface DialogSemantic {
   /** Overlay behind the modal. Alpha lives on the `componentContracts.dialog.overlayAlpha` numeric. */
   readonly overlayBg: ColorRole;
@@ -113,6 +124,15 @@ interface FieldSemantic {
   readonly errorFg: ColorRole;
   /** Required marker colour. */
   readonly requiredFg: ColorRole;
+}
+
+interface RadioGroupSemantic {
+  readonly bg: ColorRole;
+  readonly border: ColorRole;
+  readonly indicatorBg: ColorRole;
+  readonly checkedBorder: ColorRole;
+  readonly disabledBg: ColorRole;
+  readonly focusRing: ColorRole;
 }
 
 interface SeparatorSemantic {
@@ -174,6 +194,7 @@ interface InputSemantic {
 export interface ComponentSemantics {
   readonly button: ButtonSemantic;
   readonly card: CardSemantic;
+  readonly checkbox: CheckboxSemantic;
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
   readonly badge: BadgeSemantic;
@@ -181,6 +202,7 @@ export interface ComponentSemantics {
   readonly field: FieldSemantic;
   readonly input: InputSemantic;
   readonly listItem: ListItemSemantic;
+  readonly radioGroup: RadioGroupSemantic;
   readonly separator: SeparatorSemantic;
   readonly switch: SwitchSemantic;
   readonly tabs: TabsSemantic;
@@ -248,6 +270,16 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     fg: 'card-foreground',
     border: 'border',
   }),
+  checkbox: Object.freeze({
+    bg: 'background',
+    fg: 'foreground',
+    border: 'input',
+    checkedBg: 'primary',
+    checkedFg: 'primary-foreground',
+    disabledBg: 'muted',
+    disabledFg: 'muted-foreground',
+    focusRing: 'ring',
+  }),
   dialog: Object.freeze({
     overlayBg: 'foreground',
     contentBg: 'background',
@@ -308,6 +340,14 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     hoverBg: 'accent-hover',
     activeBg: 'accent-active',
     disabledFg: 'muted-foreground',
+    focusRing: 'ring',
+  }),
+  radioGroup: Object.freeze({
+    bg: 'background',
+    border: 'input',
+    indicatorBg: 'primary',
+    checkedBorder: 'primary',
+    disabledBg: 'muted',
     focusRing: 'ring',
   }),
   separator: Object.freeze({

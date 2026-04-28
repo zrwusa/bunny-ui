@@ -15,10 +15,12 @@ import { type AvatarRecipe, avatarRecipe } from './avatar';
 import { type BadgeRecipe, badgeRecipe } from './badge';
 import { type ButtonRecipe, buttonRecipe } from './button';
 import { type CardRecipe, cardRecipe } from './card';
+import { type CheckboxRecipe, checkboxRecipe } from './checkbox';
 import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
 import { type ListItemRecipe, listItemRecipe } from './list-item';
+import { type RadioGroupRecipe, radioGroupRecipe } from './radio-group';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
 import { type SwitchRecipe, switchRecipe } from './switch';
 import { type TabsRecipe, tabsRecipe } from './tabs';
@@ -30,10 +32,12 @@ export const componentRecipes = {
   badge: badgeRecipe,
   button: buttonRecipe,
   card: cardRecipe,
+  checkbox: checkboxRecipe,
   dialog: dialogRecipe,
   field: fieldRecipe,
   input: inputRecipe,
   listItem: listItemRecipe,
+  radioGroup: radioGroupRecipe,
   separator: separatorRecipe,
   switch: switchRecipe,
   tabs: tabsRecipe,
@@ -48,10 +52,12 @@ export type {
   BadgeRecipe,
   ButtonRecipe,
   CardRecipe,
+  CheckboxRecipe,
   DialogRecipe,
   FieldRecipe,
   InputRecipe,
   ListItemRecipe,
+  RadioGroupRecipe,
   SeparatorRecipe,
   SwitchRecipe,
   TabsRecipe,
@@ -64,10 +70,12 @@ export {
   badgeRecipe,
   buttonRecipe,
   cardRecipe,
+  checkboxRecipe,
   dialogRecipe,
   fieldRecipe,
   inputRecipe,
   listItemRecipe,
+  radioGroupRecipe,
   separatorRecipe,
   switchRecipe,
   tabsRecipe,

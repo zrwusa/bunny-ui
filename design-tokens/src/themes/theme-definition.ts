@@ -51,10 +51,12 @@ import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
 import { type BadgeRecipe, badgeRecipe } from '../recipes/badge';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
 import { type CardRecipe, cardRecipe } from '../recipes/card';
+import { type CheckboxRecipe, checkboxRecipe } from '../recipes/checkbox';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
 import { type FieldRecipe, fieldRecipe } from '../recipes/field';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
 import { type ListItemRecipe, listItemRecipe } from '../recipes/list-item';
+import { type RadioGroupRecipe, radioGroupRecipe } from '../recipes/radio-group';
 import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
 import { type SwitchRecipe, switchRecipe } from '../recipes/switch';
 import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
@@ -136,10 +138,12 @@ export interface Recipes {
   readonly badge: BadgeRecipe;
   readonly button: ButtonRecipe;
   readonly card: CardRecipe;
+  readonly checkbox: CheckboxRecipe;
   readonly dialog: DialogRecipe;
   readonly field: FieldRecipe;
   readonly input: InputRecipe;
   readonly listItem: ListItemRecipe;
+  readonly radioGroup: RadioGroupRecipe;
   readonly separator: SeparatorRecipe;
   readonly switch: SwitchRecipe;
   readonly tabs: TabsRecipe;
@@ -221,10 +225,12 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       badge: badgeRecipe,
       button: buttonRecipe,
       card: cardRecipe,
+      checkbox: checkboxRecipe,
       dialog: dialogRecipe,
       field: fieldRecipe,
       input: inputRecipe,
       listItem: listItemRecipe,
+      radioGroup: radioGroupRecipe,
       separator: separatorRecipe,
       switch: switchRecipe,
       tabs: tabsRecipe,

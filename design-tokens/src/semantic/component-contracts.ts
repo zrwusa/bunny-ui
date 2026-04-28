@@ -118,6 +118,13 @@ interface CardContract {
   readonly radius: RadiusKey;
 }
 
+interface CheckboxContract {
+  readonly size: SpacingPx;
+  readonly iconSize: SpacingPx;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+}
+
 interface DialogContract {
   /** Tailwind max-w key — the floating card never exceeds this width. */
   readonly contentMaxWidth: MaxWidthKey;
@@ -198,6 +205,15 @@ interface InputContract {
  * 28px ↔ no `7` in `SPACING_PX`) or a parallel scale we'd have to govern. The
  * carrying-cost isn't worth the return for a default text element.
  */
+
+interface RadioGroupContract {
+  readonly gap: SpacingPx;
+  readonly itemSize: SpacingPx;
+  readonly indicatorSize: SpacingPx;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+}
+
 interface SeparatorContract {
   /** One-pixel divider thickness. */
   readonly thickness: SpacingPx;
@@ -290,10 +306,12 @@ export interface ComponentContracts {
   readonly badge: BadgeContract;
   readonly button: ButtonContract;
   readonly card: CardContract;
+  readonly checkbox: CheckboxContract;
   readonly dialog: DialogContract;
   readonly field: FieldContract;
   readonly input: InputContract;
   readonly listItem: ListItemContract;
+  readonly radioGroup: RadioGroupContract;
   readonly separator: SeparatorContract;
   readonly switch: SwitchContract;
   readonly tabs: TabsContract;
@@ -337,6 +355,12 @@ export const componentContracts: ComponentContracts = Object.freeze({
     footerGap: 8,
     radius: 'lg',
   }),
+  checkbox: Object.freeze({
+    size: 20,
+    iconSize: 12,
+    radius: 'sm',
+    borderWidth: 1,
+  }),
   dialog: Object.freeze({
     contentMaxWidth: 'lg',
     contentPadding: 24,
@@ -375,6 +399,13 @@ export const componentContracts: ComponentContracts = Object.freeze({
     titleTextSize: 'sm',
     descriptionTextSize: 'xs',
     radius: 'lg',
+    borderWidth: 1,
+  }),
+  radioGroup: Object.freeze({
+    gap: 12,
+    itemSize: 20,
+    indicatorSize: 8,
+    radius: 'full',
     borderWidth: 1,
   }),
   separator: Object.freeze({
