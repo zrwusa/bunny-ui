@@ -14,7 +14,8 @@
  */
 
 import { nativeThemes, nativeThemesByMode } from '../src/native-theme';
-import { brandNames } from '../src/raw/palettes';
+import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
+import { brandNames, brandPalettes } from '../src/raw/palettes';
 import { fontFamilies } from '../src/raw/typography';
 import {
   classToFontSizeKey,
@@ -771,7 +772,42 @@ function walkSemantics(path: string, node: unknown) {
 }
 walkSemantics('componentSemantics', componentSemantics);
 
-// 11. **Semantic foreground/background pair governance.** `semanticColorPairs`
+// 11. **Brand role strategy governance.** Raw brand swatches are expressive
+// material; semantic primary is an action surface selected from that material.
+// The strategy makes the selection explicit and contrast-gated instead of
+// patching individual brands after visual review.
+for (const brand of brandNames) {
+  const palette = brandPalettes[brand];
+  for (const mode of modeNames) {
+    const strategy = brandRoleStrategies[brand][mode].primary;
+    const cell = themes[brand][mode].colors;
+    const expectedPrimary = palette.brand[strategy.surfaceStep];
+    const expectedForeground = palette.neutral[strategy.foregroundStep];
+    expectEq(`brandRoleStrategy.${brand}.${mode}.primary`, cell.primary, expectedPrimary);
+    expectEq(
+      `brandRoleStrategy.${brand}.${mode}.primary-foreground`,
+      cell['primary-foreground'],
+      expectedForeground
+    );
+
+    const ratio = contrastRatio(expectedPrimary, expectedForeground);
+    if (ratio < WCAG_AA_NORMAL) {
+      fail(
+        `brandRoleStrategy.${brand}.${mode}.primaryContrast`,
+        `${ratio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for strategy-defined primary pair`
+      );
+    }
+
+    if (mode === 'light' && expectedForeground === 'oklch(0 0 0)') {
+      fail(
+        `brandRoleStrategy.${brand}.${mode}.primaryForeground`,
+        'strategy-defined light primary foreground resolves to pure black'
+      );
+    }
+  }
+}
+
+// 12. **Semantic foreground/background pair governance.** `semanticColorPairs`
 // is the design-facing policy; the legacy strict/large pair arrays are the
 // executable contrast groups consumed by codegen. Keep them aligned so new
 // semantic pairs are never documented without a gate.
@@ -788,7 +824,7 @@ for (const pair of semanticColorPairs) {
   }
 }
 
-// 12. **Cross-brand WCAG contrast.** `codegen.ts` runs this gate before
+// 13. **Cross-brand WCAG contrast.** `codegen.ts` runs this gate before
 // emitting CSS, but `verify` is the lighter pre-PR check developers run
 // most often. Replicate the loop here so a brand-table edit fails verify
 // without needing a full codegen pass.

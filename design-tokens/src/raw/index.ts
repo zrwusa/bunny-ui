@@ -1,3 +1,8 @@
+export {
+  brandRoleStrategies,
+  type BrandPrimaryRoleStrategy,
+  type BrandRoleStrategy,
+} from './brand-role-strategies';
 export { brandStyleProfiles, type BrandStyleProfile } from './brand-style-profiles';
 export { brandNames, brandPalettes, dangerPalette } from './palettes';
 export type { BrandName, BrandPalette } from './palettes';

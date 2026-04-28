@@ -33,6 +33,7 @@ import {
   type BrandStyleProfile,
   brandNames,
   brandPalettes,
+  brandRoleStrategies,
   brandStyleProfiles,
 } from '../raw';
 import { elevation } from '../raw/elevation';
@@ -166,6 +167,7 @@ export interface ThemeDefinition {
   readonly meta: ThemeMeta;
   readonly foundations: Foundations;
   readonly semantics: Semantics;
+  readonly roleStrategy: (typeof brandRoleStrategies)[BrandName];
   readonly recipes: Recipes;
 }
 
@@ -210,6 +212,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       }),
       components: componentSemantics,
     }),
+    roleStrategy: brandRoleStrategies[brand],
     recipes: Object.freeze({
       avatar: avatarRecipe,
       badge: badgeRecipe,

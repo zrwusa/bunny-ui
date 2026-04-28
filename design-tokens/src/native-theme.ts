@@ -15,6 +15,7 @@
  * keep using `useTheme()` (which returns the active cell).
  */
 
+import { brandRoleStrategies } from './raw/brand-role-strategies';
 import { brandStyleProfiles } from './raw/brand-style-profiles';
 import { elevation } from './raw/elevation';
 import { duration, durationMs, easing } from './raw/motion';
@@ -48,6 +49,7 @@ export interface NativeTheme {
   easing: typeof easing;
   zIndex: typeof zIndex;
   contracts: typeof componentContracts;
+  roleStrategy: (typeof brandRoleStrategies)[BrandName];
 }
 
 function buildCell(brand: BrandName, mode: ModeName): NativeTheme {
@@ -70,6 +72,7 @@ function buildCell(brand: BrandName, mode: ModeName): NativeTheme {
     easing,
     zIndex,
     contracts: componentContracts,
+    roleStrategy: brandRoleStrategies[brand],
   };
 }
 

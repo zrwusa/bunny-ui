@@ -13,6 +13,7 @@
  * — the public API is unchanged.
  */
 
+import { brandRoleStrategies } from '../raw/brand-role-strategies';
 import {
   type BrandName,
   type BrandPalette,
@@ -46,7 +47,7 @@ const lightTable: Record<ColorRole, PaletteRef> = {
   popover: { scale: 'neutral', step: 0 },
   'popover-foreground': { scale: 'neutral', step: 800 },
 
-  // Primary (brand-hued)
+  // Primary (brand-hued). Concrete steps are owned by brandRoleStrategies.
   primary: { scale: 'brand', step: 600 },
   'primary-foreground': { scale: 'neutral', step: 0 },
   'primary-hover': { scale: 'brand', step: 700 },
@@ -94,7 +95,7 @@ const darkTable: Record<ColorRole, PaletteRef> = {
   popover: { scale: 'neutral', step: 900 },
   'popover-foreground': { scale: 'neutral', step: 50 },
 
-  // Primary — lighter step in dark mode (more legible on dark bg)
+  // Primary — concrete steps are owned by brandRoleStrategies.
   primary: { scale: 'brand', step: 400 },
   'primary-foreground': { scale: 'neutral', step: 950 },
   'primary-hover': { scale: 'brand', step: 300 },
@@ -147,25 +148,7 @@ const tableByMode: Record<ModeName, Record<ColorRole, PaletteRef>> = {
  */
 type BrandOverride = Partial<Record<ModeName, Partial<Record<ColorRole, PaletteRef>>>>;
 
-const brandOverrides: Partial<Record<BrandName, BrandOverride>> = {
-  calm: {
-    // Calm uses a darker primary surface in light mode so it can keep a soft
-    // light foreground. That avoids pure-black CTA labels while still clearing
-    // WCAG AA for normal text.
-    light: {
-      primary: { scale: 'brand', step: 700 },
-      'primary-foreground': { scale: 'neutral', step: 50 },
-      'primary-hover': { scale: 'brand', step: 800 },
-      'primary-active': { scale: 'brand', step: 900 },
-    },
-  },
-  vibrant: {
-    // Orange primary at L=0.68 / white fg = 3.14:1 (fails). Dark fg = 8+:1 (passes).
-    light: {
-      'primary-foreground': { scale: 'neutral', step: 950 },
-    },
-  },
-};
+const brandOverrides: Partial<Record<BrandName, BrandOverride>> = {};
 
 function resolveRef(ref: PaletteRef, palette: BrandPalette): string {
   switch (ref.scale) {
@@ -178,13 +161,28 @@ function resolveRef(ref: PaletteRef, palette: BrandPalette): string {
   }
 }
 
+function primaryStrategyRefs(
+  brand: BrandName,
+  mode: ModeName
+): Partial<Record<ColorRole, PaletteRef>> {
+  const strategy = brandRoleStrategies[brand][mode].primary;
+  return {
+    primary: { scale: 'brand', step: strategy.surfaceStep },
+    'primary-foreground': { scale: 'neutral', step: strategy.foregroundStep },
+    'primary-hover': { scale: 'brand', step: strategy.hoverStep },
+    'primary-active': { scale: 'brand', step: strategy.activeStep },
+    'primary-disabled': { scale: 'brand', step: strategy.disabledStep },
+  };
+}
+
 function resolveCell(brand: BrandName, mode: ModeName): ThemeColors {
   const palette = brandPalettes[brand];
   const table = tableByMode[mode];
   const overrides = brandOverrides[brand]?.[mode] ?? {};
+  const primaryRefs = primaryStrategyRefs(brand, mode);
   const out = {} as ThemeColors;
   for (const role of colorRoles) {
-    const ref = overrides[role] ?? table[role];
+    const ref = overrides[role] ?? primaryRefs[role] ?? table[role];
     out[role] = resolveRef(ref, palette);
   }
   return out;
