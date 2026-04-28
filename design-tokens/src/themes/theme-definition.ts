@@ -54,6 +54,7 @@ import { type CardRecipe, cardRecipe } from '../recipes/card';
 import { type DialogRecipe, dialogRecipe } from '../recipes/dialog';
 import { type FieldRecipe, fieldRecipe } from '../recipes/field';
 import { type InputRecipe, inputRecipe } from '../recipes/input';
+import { type ListItemRecipe, listItemRecipe } from '../recipes/list-item';
 import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
 import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
@@ -137,6 +138,7 @@ export interface Recipes {
   readonly dialog: DialogRecipe;
   readonly field: FieldRecipe;
   readonly input: InputRecipe;
+  readonly listItem: ListItemRecipe;
   readonly separator: SeparatorRecipe;
   readonly tabs: TabsRecipe;
   readonly textarea: TextareaRecipe;
@@ -144,7 +146,6 @@ export interface Recipes {
   readonly sheet?: unknown;
   readonly nav?: unknown;
   readonly toast?: unknown;
-  readonly listItem?: unknown;
 }
 
 export interface ThemeMeta {
@@ -221,6 +222,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       dialog: dialogRecipe,
       field: fieldRecipe,
       input: inputRecipe,
+      listItem: listItemRecipe,
       separator: separatorRecipe,
       tabs: tabsRecipe,
       textarea: textareaRecipe,

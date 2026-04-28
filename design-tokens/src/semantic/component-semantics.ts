@@ -133,6 +133,17 @@ interface TabsSemantic {
   readonly focusRing: ColorRole;
 }
 
+interface ListItemSemantic {
+  readonly bg: ColorRole;
+  readonly fg: ColorRole;
+  readonly descriptionFg: ColorRole;
+  readonly border: ColorRole;
+  readonly hoverBg: ColorRole;
+  readonly activeBg: ColorRole;
+  readonly disabledFg: ColorRole;
+  readonly focusRing: ColorRole;
+}
+
 interface InputSemantic {
   /** Control surface. */
   readonly bg: ColorRole;
@@ -161,6 +172,7 @@ export interface ComponentSemantics {
   readonly heading: HeadingSemantic;
   readonly field: FieldSemantic;
   readonly input: InputSemantic;
+  readonly listItem: ListItemSemantic;
   readonly separator: SeparatorSemantic;
   readonly tabs: TabsSemantic;
   readonly textarea: InputSemantic;
@@ -277,6 +289,17 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     error: 'destructive',
     disabledBg: 'muted',
     disabledFg: 'muted-foreground',
+  }),
+
+  listItem: Object.freeze({
+    bg: 'card',
+    fg: 'card-foreground',
+    descriptionFg: 'muted-foreground',
+    border: 'border',
+    hoverBg: 'accent-hover',
+    activeBg: 'accent-active',
+    disabledFg: 'muted-foreground',
+    focusRing: 'ring',
   }),
   separator: Object.freeze({
     bg: 'border',

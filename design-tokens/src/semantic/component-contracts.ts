@@ -220,6 +220,21 @@ interface TabsContract {
   readonly contentGap: SpacingPx;
 }
 
+interface ListItemContract {
+  /** Minimum row height; rows can grow with multiline descriptions. */
+  readonly minHeight: SpacingPx;
+  readonly paddingX: SpacingPx;
+  readonly paddingY: SpacingPx;
+  /** Gap between leading slot, content, and trailing slot. */
+  readonly gap: SpacingPx;
+  /** Gap between title and description inside the content column. */
+  readonly contentGap: SpacingPx;
+  readonly titleTextSize: FontSizeKey;
+  readonly descriptionTextSize: FontSizeKey;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+}
+
 interface TextareaContract {
   /** Minimum height per size. */
   readonly minHeight: Readonly<{
@@ -269,6 +284,7 @@ export interface ComponentContracts {
   readonly dialog: DialogContract;
   readonly field: FieldContract;
   readonly input: InputContract;
+  readonly listItem: ListItemContract;
   readonly separator: SeparatorContract;
   readonly tabs: TabsContract;
   readonly textarea: TextareaContract;
@@ -338,6 +354,18 @@ export const componentContracts: ComponentContracts = Object.freeze({
     paddingX: Object.freeze({ sm: 12, md: 12, lg: 16 }),
     textSize: Object.freeze({ sm: 'xs', md: 'sm', lg: 'base' }),
     radius: 'md',
+  }),
+
+  listItem: Object.freeze({
+    minHeight: 48,
+    paddingX: 16,
+    paddingY: 12,
+    gap: 12,
+    contentGap: 4,
+    titleTextSize: 'sm',
+    descriptionTextSize: 'xs',
+    radius: 'lg',
+    borderWidth: 1,
   }),
   separator: Object.freeze({
     thickness: 1,

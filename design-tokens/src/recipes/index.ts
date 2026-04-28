@@ -18,6 +18,7 @@ import { type CardRecipe, cardRecipe } from './card';
 import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
+import { type ListItemRecipe, listItemRecipe } from './list-item';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
 import { type TabsRecipe, tabsRecipe } from './tabs';
 import { type TextareaRecipe, textareaRecipe } from './textarea';
@@ -31,6 +32,7 @@ export const componentRecipes = {
   dialog: dialogRecipe,
   field: fieldRecipe,
   input: inputRecipe,
+  listItem: listItemRecipe,
   separator: separatorRecipe,
   tabs: tabsRecipe,
   textarea: textareaRecipe,
@@ -47,6 +49,7 @@ export type {
   DialogRecipe,
   FieldRecipe,
   InputRecipe,
+  ListItemRecipe,
   SeparatorRecipe,
   TabsRecipe,
   TextareaRecipe,
@@ -61,6 +64,7 @@ export {
   dialogRecipe,
   fieldRecipe,
   inputRecipe,
+  listItemRecipe,
   separatorRecipe,
   tabsRecipe,
   textareaRecipe,

@@ -775,6 +775,7 @@ const REQUIRED_RECIPE_KEYS = [
   'dialog',
   'field',
   'input',
+  'listItem',
   'separator',
   'tabs',
   'textarea',
