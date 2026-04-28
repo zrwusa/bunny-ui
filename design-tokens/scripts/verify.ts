@@ -663,6 +663,11 @@ expectClassRadius(
   componentClasses.tabs.triggerRadius,
   componentContracts.tabs.triggerRadius
 );
+expectClassElevation(
+  'componentClasses.tabs.triggerShadow',
+  componentClasses.tabs.triggerShadow,
+  componentContracts.tabs.triggerElevation
+);
 expectClassPx(
   'componentClasses.tabs.contentGap',
   componentClasses.tabs.contentGap,

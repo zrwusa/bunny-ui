@@ -32,7 +32,7 @@ const inputVariants = cva(
         false: '',
       },
       disabled: {
-        true: 'bg-muted text-muted-foreground opacity-100',
+        true: 'bg-muted text-muted-foreground',
         false: '',
       },
     },

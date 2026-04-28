@@ -85,7 +85,8 @@ function TabsTrigger({ value, className, ref, ...props }: TabsTriggerProps) {
       data-state={active ? 'active' : 'inactive'}
       aria-selected={active}
       className={cn(
-        'inline-flex items-center justify-center whitespace-nowrap font-medium text-muted-foreground transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs',
+        'inline-flex items-center justify-center whitespace-nowrap font-medium text-muted-foreground transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground data-[state=active]:bg-background data-[state=active]:text-foreground',
+        `data-[state=active]:${c.triggerShadow}`,
         c.triggerHeight,
         c.triggerPaddingX,
         c.triggerText,

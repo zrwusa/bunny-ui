@@ -16,13 +16,13 @@ const c = componentClasses.input;
 const inputVariants = cva(
   [
     'flex w-full min-w-0 bg-background text-foreground font-body',
-    'border border-input shadow-xs',
+    'border border-input shadow-1',
     c.radius,
     'placeholder:text-muted-foreground',
     'transition-colors duration-fast',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     'aria-invalid:border-destructive aria-invalid:ring-destructive',
-    'disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100',
+    'disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground',
     'file:border-0 file:bg-transparent file:font-medium file:text-foreground',
   ].join(' '),
   {

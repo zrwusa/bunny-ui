@@ -215,6 +215,7 @@ interface TabsContract {
   /** Trigger label font size. */
   readonly triggerTextSize: FontSizeKey;
   readonly triggerRadius: RadiusKey;
+  readonly triggerElevation: ElevationKey;
   /** Gap inside tab content stacks. */
   readonly contentGap: SpacingPx;
 }
@@ -348,6 +349,7 @@ export const componentContracts: ComponentContracts = Object.freeze({
     triggerPaddingX: 12,
     triggerTextSize: 'sm',
     triggerRadius: 'md',
+    triggerElevation: 1,
     contentGap: 16,
   }),
   textarea: Object.freeze({

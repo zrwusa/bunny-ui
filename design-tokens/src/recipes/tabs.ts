@@ -12,6 +12,7 @@ export const tabsRecipe = {
   triggerPaddingX: 'px-3',
   triggerText: 'text-sm',
   triggerRadius: 'rounded-md',
+  triggerShadow: 'shadow-1',
   contentGap: 'gap-4',
 } as const;
 

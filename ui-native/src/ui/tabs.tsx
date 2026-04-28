@@ -97,7 +97,7 @@ function TabsTrigger({
       }}
       className={cn(
         'items-center justify-center',
-        active ? 'bg-background shadow-xs' : 'bg-transparent',
+        active ? ['bg-background', c.triggerShadow] : 'bg-transparent',
         c.triggerHeight,
         c.triggerPaddingX,
         c.triggerRadius,
