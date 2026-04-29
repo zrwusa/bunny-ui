@@ -27,34 +27,33 @@ export function ProductHeader({
 }: ProductHeaderProps) {
   return (
     <View
-      className={cn(
-        'flex-row items-center justify-between bg-primary px-6 pb-4 shadow-2',
-        className
-      )}
+      className={cn('bg-primary shadow-2', className)}
       style={[topInset == null ? undefined : { paddingTop: topInset }, style]}
       {...props}
     >
-      {leftSlot ?? <View className="w-10" />}
-      <View className="flex-1 items-center px-2">
-        <Text
-          className={cn('text-primary-foreground', titleClassName)}
-          align="center"
-          size="lg"
-          weight="semibold"
-        >
-          {title}
-        </Text>
-        {subtitle ? (
+      <View className="min-h-14 flex-row items-center justify-between px-6 py-2">
+        {leftSlot ?? <View className="h-10 w-10" />}
+        <View className="flex-1 items-center justify-center px-2">
           <Text
-            className={cn('text-primary-foreground', subtitleClassName)}
+            className={cn('text-primary-foreground', titleClassName)}
             align="center"
-            size="xs"
+            size="lg"
+            weight="semibold"
           >
-            {subtitle}
+            {title}
           </Text>
-        ) : null}
+          {subtitle ? (
+            <Text
+              className={cn('text-primary-foreground', subtitleClassName)}
+              align="center"
+              size="xs"
+            >
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+        {rightSlot ?? <View className="h-10 w-10" />}
       </View>
-      {rightSlot ?? <View className="w-10" />}
     </View>
   );
 }
