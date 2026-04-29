@@ -115,6 +115,34 @@ export interface ButtonProps
   textClassName?: string;
 }
 
+function renderButtonChildren(children: ReactNode, labelClass: string) {
+  const rendered: ReactNode[] = [];
+  let textBuffer = '';
+
+  const flushText = () => {
+    if (!textBuffer) return;
+    rendered.push(
+      <Text key={`text-${rendered.length}`} className={labelClass}>
+        {textBuffer}
+      </Text>
+    );
+    textBuffer = '';
+  };
+
+  Children.toArray(children).forEach((child) => {
+    if (typeof child === 'string' || typeof child === 'number') {
+      textBuffer += child;
+      return;
+    }
+
+    flushText();
+    rendered.push(child);
+  });
+
+  flushText();
+  return rendered;
+}
+
 export function Button({
   className,
   labelClassName,
@@ -129,13 +157,7 @@ export function Button({
 }: ButtonProps) {
   const Comp = asChild ? Slot.Pressable : Pressable;
   const labelClass = cn(buttonLabelVariants({ variant, size }), labelClassName, textClassName);
-  const rendered = Children.map(children, (child) =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <Text className={labelClass}>{child}</Text>
-    ) : (
-      child
-    )
-  );
+  const rendered = renderButtonChildren(children, labelClass);
 
   return (
     <Comp
