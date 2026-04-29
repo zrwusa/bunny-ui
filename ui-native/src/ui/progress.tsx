@@ -28,12 +28,14 @@ export const Progress = React.forwardRef<
 >(({ value = 0, max = 100, className, indicatorClassName, ...props }, ref) => {
   const clampedValue = Math.min(Math.max(value ?? 0, 0), max);
   const percent = max === 0 ? 0 : Math.round((clampedValue / max) * 100);
+  const primitiveMax = Math.max(Math.round(max), 0);
+  const primitiveValue = Math.min(Math.max(Math.round(clampedValue), 0), primitiveMax);
 
   return (
     <ProgressPrimitive.Root
       ref={ref}
-      value={clampedValue}
-      max={max}
+      value={primitiveValue}
+      max={primitiveMax}
       className={cn('relative h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >

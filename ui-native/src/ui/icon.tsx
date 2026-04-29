@@ -111,7 +111,7 @@ export function Icon({ name, size = 24, color, style }: IconProps) {
     return null;
   }
 
-  const commonProps = { size, color: color ?? colors.foreground, style };
+  const commonProps = { size, color: color ?? colors['muted-foreground'], style };
 
   switch (iconConfig.set) {
     case 'MaterialIcons':

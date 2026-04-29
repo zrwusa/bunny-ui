@@ -1,6 +1,7 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import * as Slot from '@rn-primitives/slot';
 import { type VariantProps, cva } from 'class-variance-authority';
+import { Children } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../internal/cn';
 import { Pressable, Text, View } from '../primitives';
@@ -127,14 +128,14 @@ export function Button({
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Pressable : Pressable;
-  const rendered =
-    typeof children === 'string' ? (
-      <Text className={cn(buttonLabelVariants({ variant, size }), labelClassName, textClassName)}>
-        {children}
-      </Text>
+  const labelClass = cn(buttonLabelVariants({ variant, size }), labelClassName, textClassName);
+  const rendered = Children.map(children, (child) =>
+    typeof child === 'string' || typeof child === 'number' ? (
+      <Text className={labelClass}>{child}</Text>
     ) : (
-      children
-    );
+      child
+    )
+  );
 
   return (
     <Comp
