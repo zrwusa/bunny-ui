@@ -102,6 +102,11 @@ interface DashboardCardSemantic {
   readonly iconFg: ColorRole;
 }
 
+interface ScheduleCardSemantic {
+  /** Recommended/desired schedule item icon colour. */
+  readonly iconFg: ColorRole;
+}
+
 interface ChartSemantic {
   readonly primary: ColorRole;
   readonly track: ColorRole;
@@ -262,6 +267,7 @@ export interface ComponentSemantics {
   readonly bottomNavigation: BottomNavigationSemantic;
   readonly card: CardSemantic;
   readonly dashboardCard: DashboardCardSemantic;
+  readonly scheduleCard: ScheduleCardSemantic;
   readonly chart: ChartSemantic;
   readonly checkbox: CheckboxSemantic;
   readonly dialog: DialogSemantic;
@@ -357,6 +363,9 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     border: 'border',
   }),
   dashboardCard: Object.freeze({
+    iconFg: 'muted-foreground',
+  }),
+  scheduleCard: Object.freeze({
     iconFg: 'muted-foreground',
   }),
   chart: Object.freeze({
