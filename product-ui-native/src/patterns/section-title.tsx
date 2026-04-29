@@ -1,5 +1,5 @@
-import { Text, cn } from '@bunny-ui/ui-native';
-import { TouchableOpacity, View, type ViewProps } from 'react-native';
+import { Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
+import type { ViewProps } from 'react-native';
 
 export interface SectionTitleProps extends ViewProps {
   title: string;

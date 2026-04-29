@@ -1,6 +1,6 @@
-import { Text, cn } from '@bunny-ui/ui-native';
+import { Text, View, cn } from '@bunny-ui/ui-native';
 import type React from 'react';
-import { View, type ViewProps } from 'react-native';
+import type { ViewProps } from 'react-native';
 
 export interface ProfileSectionProps extends ViewProps {
   title: string;

@@ -1,6 +1,6 @@
-import { Text, cn } from '@bunny-ui/ui-native';
+import { Text, TouchableOpacity, cn } from '@bunny-ui/ui-native';
 import type React from 'react';
-import { TouchableOpacity, type ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
 
 export interface FloatingActionButtonProps {
   icon?: React.ReactNode;

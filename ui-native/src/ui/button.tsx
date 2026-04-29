@@ -2,8 +2,8 @@ import { componentClasses } from '@bunny-ui/design-tokens';
 import * as Slot from '@rn-primitives/slot';
 import { type VariantProps, cva } from 'class-variance-authority';
 import type { ComponentProps, ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.button;
 

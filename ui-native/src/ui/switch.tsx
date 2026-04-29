@@ -1,8 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { useState } from 'react';
-import { type PressableProps, View } from 'react-native';
+import type { PressableProps } from 'react-native';
 import { cn } from '../internal/cn';
-import { Pressable } from '../primitives';
+import { Pressable, View } from '../primitives';
 
 const c = componentClasses.switch;
 
@@ -50,12 +50,8 @@ export function Switch({
       {...props}
     >
       <View
-        className={cn(
-          'bg-background shadow-1',
-          current ? 'translate-x-4' : 'translate-x-0',
-          c.thumbSize,
-          c.thumbRadius
-        )}
+        className={cn('bg-background shadow-1', c.thumbSize, c.thumbRadius)}
+        style={{ transform: [{ translateX: current ? 16 : 0 }] }}
       />
     </Pressable>
   );

@@ -1,8 +1,9 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
 import type { ReactNode } from 'react';
-import { Text, type TextProps, View, type ViewProps } from 'react-native';
+import type { TextProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { Text, View } from '../primitives';
 
 const c = componentClasses.badge;
 

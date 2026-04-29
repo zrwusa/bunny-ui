@@ -90,6 +90,7 @@ const isDev = process.env.NODE_ENV !== 'production';
  */
 interface GovernedProps {
   className?: string;
+  contentContainerClassName?: string;
   style?: unknown;
   ref?: unknown;
 }
@@ -110,18 +111,27 @@ function createPrimitive<P extends GovernedProps>(
 ) {
   function Primitive({ className, ...rest }: P & { ref?: unknown }) {
     if (isDev) {
-      const restWithStyle = rest as { style?: unknown };
+      const restWithGovernedProps = rest as {
+        contentContainerClassName?: unknown;
+        style?: unknown;
+      };
       assertGovernedProps(tag, {
         className: typeof className === 'string' ? className : undefined,
-        style: restWithStyle.style,
+        style: restWithGovernedProps.style,
       });
+      if (typeof restWithGovernedProps.contentContainerClassName === 'string') {
+        assertGovernedProps(`${tag}.contentContainer`, {
+          className: restWithGovernedProps.contentContainerClassName,
+        });
+      }
     }
     const userClass = typeof className === 'string' ? className : undefined;
     const merged = defaultClassName || userClass ? cn(defaultClassName, userClass) : undefined;
-    return createElement(Base, {
+    const props = {
       ...(rest as unknown as P),
       className: merged && merged.length > 0 ? merged : undefined,
-    });
+    };
+    return createElement(Base, props);
   }
   Primitive.displayName = `bunny.${tag}`;
   return Primitive;
