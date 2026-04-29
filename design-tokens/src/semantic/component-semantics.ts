@@ -91,6 +91,17 @@ interface CardSemantic {
   readonly border: ColorRole;
 }
 
+interface ChartSemantic {
+  readonly primary: ColorRole;
+  readonly track: ColorRole;
+  readonly surface: ColorRole;
+  readonly labelFg: ColorRole;
+  readonly mutedLabelFg: ColorRole;
+  readonly petalBg: ColorRole;
+  readonly pointBg: ColorRole;
+  readonly neutralIconFg: ColorRole;
+}
+
 interface CheckboxSemantic {
   readonly bg: ColorRole;
   readonly fg: ColorRole;
@@ -238,6 +249,7 @@ export interface ComponentSemantics {
   readonly button: ButtonSemantic;
   readonly bottomNavigation: BottomNavigationSemantic;
   readonly card: CardSemantic;
+  readonly chart: ChartSemantic;
   readonly checkbox: CheckboxSemantic;
   readonly dialog: DialogSemantic;
   readonly avatar: AvatarSemantic;
@@ -325,6 +337,16 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     bg: 'card',
     fg: 'card-foreground',
     border: 'border',
+  }),
+  chart: Object.freeze({
+    primary: 'primary',
+    track: 'border',
+    surface: 'card',
+    labelFg: 'foreground',
+    mutedLabelFg: 'muted-foreground',
+    petalBg: 'success-subtle',
+    pointBg: 'primary',
+    neutralIconFg: 'muted-foreground',
   }),
   checkbox: Object.freeze({
     bg: 'background',
