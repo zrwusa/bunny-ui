@@ -1,7 +1,7 @@
 import { elevation } from '@bunny-ui/design-tokens';
 import * as AccordionPrimitive from '@rn-primitives/accordion';
 import * as React from 'react';
-import { View, type ViewProps } from 'react-native';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Text } from './text';
 
@@ -57,7 +57,7 @@ const Accordion = React.forwardRef<
         defaultValue={defaultValue}
         onValueChange={(value) => onOpenChange?.(value === itemValue)}
         className={cn('overflow-hidden rounded-2xl border border-border bg-card', className)}
-        style={[elevation[1].native, style]}
+        style={StyleSheet.flatten([elevation[1].native, style])}
         {...props}
       >
         <AccordionPrimitive.Item value={itemValue}>{children}</AccordionPrimitive.Item>
