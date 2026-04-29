@@ -9,7 +9,6 @@ import {
   densityStyleProfiles,
   densityValues,
   nativeThemes,
-  themes,
 } from '@bunny-ui/design-tokens';
 import { VariableContextProvider } from 'nativewind';
 import {
@@ -90,6 +89,20 @@ type WebRoot = {
   removeAttribute(name: string): void;
 };
 
+const NATIVE_REM_IN_PX = 14;
+
+function toNativeVariableValue(value: string): string | number {
+  const trimmed = value.trim();
+  const rem = trimmed.match(/^(-?\d*\.?\d+)rem$/);
+  if (rem?.[1]) return Number((Number(rem[1]) * NATIVE_REM_IN_PX).toFixed(4));
+
+  const px = trimmed.match(/^(-?\d*\.?\d+)px$/);
+  if (px?.[1]) return Number(px[1]);
+
+  if (/^-?\d*\.?\d+$/.test(trimmed)) return Number(trimmed);
+  return value;
+}
+
 function getWebRoot(): WebRoot | null {
   const doc = (globalThis as { document?: { documentElement?: WebRoot } }).document;
   return doc?.documentElement ?? null;
@@ -104,30 +117,31 @@ function buildVarMap(
   brand: BrandName,
   mode: ModeName,
   density: Density
-): Record<`--${string}`, string> {
-  const colors = themes[brand][mode].colors;
-  const entries: Array<[`--${string}`, string]> = [];
+): Record<`--${string}`, string | number> {
+  const nativeTheme = nativeThemes[brand][mode];
+  const colors = nativeTheme.colors;
+  const entries: Array<[`--${string}`, string | number]> = [];
   for (const [role, value] of Object.entries(colors)) {
     entries.push([`--color-${role}` as const, value]);
   }
   // Font-family and non-color foundation swaps per brand (mode-invariant).
-  const fontFamilies = nativeThemes[brand][mode].fontFamilies;
+  const fontFamilies = nativeTheme.fontFamilies;
   entries.push(['--font-heading', fontFamilies.heading]);
   entries.push(['--font-body', fontFamilies.body]);
   entries.push(['--font-mono', fontFamilies.mono]);
 
   const profile = brandStyleProfiles[brand];
   for (const [key, value] of Object.entries(profile.radius ?? {})) {
-    entries.push([`--radius-${key}` as const, value]);
+    entries.push([`--radius-${key}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(profile.spacing ?? {})) {
-    entries.push([`--spacing-${key.replace('.', '_')}` as const, value]);
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(profile.fontSizes ?? {})) {
-    entries.push([`--font-size-${key}` as const, value]);
+    entries.push([`--font-size-${key}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(profile.lineHeights ?? {})) {
-    entries.push([`--line-height-${key}` as const, value]);
+    entries.push([`--line-height-${key}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(profile.shadow ?? {})) {
     entries.push([`--shadow-${key}` as const, value]);
@@ -135,13 +149,13 @@ function buildVarMap(
 
   const densityProfile = densityStyleProfiles[density];
   for (const [key, value] of Object.entries(densityProfile.spacing ?? {})) {
-    entries.push([`--spacing-${key.replace('.', '_')}` as const, value]);
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(densityProfile.fontSizes ?? {})) {
-    entries.push([`--font-size-${key}` as const, value]);
+    entries.push([`--font-size-${key}` as const, toNativeVariableValue(value)]);
   }
   for (const [key, value] of Object.entries(densityProfile.lineHeights ?? {})) {
-    entries.push([`--line-height-${key}` as const, value]);
+    entries.push([`--line-height-${key}` as const, toNativeVariableValue(value)]);
   }
   return Object.fromEntries(entries);
 }

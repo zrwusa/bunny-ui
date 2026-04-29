@@ -43,7 +43,7 @@ import { zIndex } from '../src/raw/z-index';
 import type { BaseRole } from '../src/semantic';
 import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/semantic';
 import { type Density, type ModeName, densityValues, modeNames, themes } from '../src/themes';
-import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
+import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio, oklchToRgb } from './contrast';
 
 const PRIMARY_SURFACE_EXPRESSIVE_MIN = 2.0;
 
@@ -60,10 +60,32 @@ const HEADER = (target: 'web' | 'native') =>
  */
 `;
 
+function toHexChannel(value: number): string {
+  return Math.round(value * 255)
+    .toString(16)
+    .padStart(2, '0');
+}
+
+function toNativeColor(value: string): string {
+  if (!value.trim().toLowerCase().startsWith('oklch(')) return value;
+  const rgb = oklchToRgb(value);
+  return `#${toHexChannel(rgb.r)}${toHexChannel(rgb.g)}${toHexChannel(rgb.b)}`;
+}
+
 /** Emit the `--color-*` block for a (brand, mode) cell (values only, no selector). */
-function emitColorVars(brand: BrandName, mode: ModeName, indent: string): string {
+function emitColorVars(
+  brand: BrandName,
+  mode: ModeName,
+  indent: string,
+  target: 'web' | 'native' = 'web'
+): string {
   const cell = themes[brand][mode].colors;
-  return colorRoles.map((role) => `${indent}--color-${role}: ${cell[role]};`).join('\n');
+  return colorRoles
+    .map((role) => {
+      const value = target === 'native' ? toNativeColor(cell[role]) : cell[role];
+      return `${indent}--color-${role}: ${value};`;
+    })
+    .join('\n');
 }
 
 /** Emit font-family vars for a brand. */
@@ -268,7 +290,7 @@ function buildNativeCss(): string {
   const chunks: string[] = [HEADER('native')];
 
   chunks.push(`@theme {
-${emitColorVars('default', 'light', '  ')}
+${emitColorVars('default', 'light', '  ', 'native')}
 
 ${emitFontFamilyVars('default', '  ')}
 
@@ -276,14 +298,14 @@ ${emitInvariantVars('  ', true)}
 }
 
 .dark {
-${emitColorVars('default', 'dark', '  ')}
+${emitColorVars('default', 'dark', '  ', 'native')}
 }`);
 
   for (const brand of brandNames) {
     if (brand === 'default') continue;
     chunks.push(`
 [data-brand="${brand}"] {
-${emitColorVars(brand, 'light', '  ')}
+${emitColorVars(brand, 'light', '  ', 'native')}
 
 ${emitFontFamilyVars(brand, '  ')}
 
@@ -291,7 +313,7 @@ ${emitBrandStyleVars(brand, '  ')}
 }
 
 [data-brand="${brand}"].dark {
-${emitColorVars(brand, 'dark', '  ')}
+${emitColorVars(brand, 'dark', '  ', 'native')}
 }`);
   }
 
