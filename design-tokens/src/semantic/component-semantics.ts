@@ -350,7 +350,7 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
   }),
   bottomNavigation: Object.freeze({
     barBg: 'background',
-    barBorder: 'background',
+    barBorder: 'border',
     activeIconFg: 'primary',
     inactiveIconFg: 'muted-foreground',
     activeLabelFg: 'primary',
