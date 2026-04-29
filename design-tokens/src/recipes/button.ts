@@ -9,8 +9,8 @@
 
 export const buttonRecipe = {
   height: {
-    sm: 'h-8',
-    md: 'h-10',
+    sm: 'h-10',
+    md: 'h-12',
     lg: 'h-12',
   },
   paddingX: {
@@ -34,7 +34,7 @@ export const buttonRecipe = {
    */
   iconChild: '[&_svg]:size-4',
   /** Icon-only button square size. */
-  iconButton: 'size-10',
+  iconButton: 'size-12',
   gap: 'gap-2',
   radius: 'rounded-md',
 } as const;

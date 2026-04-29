@@ -8,7 +8,10 @@ export interface SectionSurfaceContentProps extends PropsWithChildren<ViewProps>
 
 function SectionSurfaceRoot({ children, className, ...props }: SectionSurfaceProps) {
   return (
-    <View className={cn('rounded-xl border border-border bg-muted p-3', className)} {...props}>
+    <View
+      className={cn('rounded-xl border border-border bg-secondary-disabled p-3', className)}
+      {...props}
+    >
       {children}
     </View>
   );
