@@ -72,6 +72,12 @@ interface ButtonSemantic {
   readonly focusRing: ColorRole;
 }
 
+interface AppHeaderSemantic {
+  readonly bg: ColorRole;
+  readonly fg: ColorRole;
+  readonly iconFg: ColorRole;
+}
+
 interface BottomNavigationSemantic {
   readonly barBg: ColorRole;
   readonly barBorder: ColorRole;
@@ -246,6 +252,7 @@ interface InputSemantic {
 }
 
 export interface ComponentSemantics {
+  readonly appHeader: AppHeaderSemantic;
   readonly button: ButtonSemantic;
   readonly bottomNavigation: BottomNavigationSemantic;
   readonly card: CardSemantic;
@@ -273,6 +280,11 @@ export interface ComponentSemantics {
  * verifier asserts membership at build time so a typo can't ship.
  */
 export const componentSemantics: ComponentSemantics = Object.freeze({
+  appHeader: Object.freeze({
+    bg: 'primary',
+    fg: 'brand-chrome-foreground',
+    iconFg: 'brand-chrome-foreground',
+  }),
   button: Object.freeze({
     default: Object.freeze({
       bg: 'primary',

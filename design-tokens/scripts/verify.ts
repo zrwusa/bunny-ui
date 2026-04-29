@@ -1005,6 +1005,7 @@ for (const brand of brandNames) {
     const expectedPrimary = palette.brand[strategy.surfaceStep];
     const expectedForeground = palette.neutral[strategy.foregroundStep];
     const expectedAccent = palette.brand[strategy.accentStep];
+    const expectedChromeForeground = palette.neutral[strategy.chromeForegroundStep];
     expectEq(`brandRoleStrategy.${brand}.${mode}.primary`, cell.primary, expectedPrimary);
     expectEq(
       `brandRoleStrategy.${brand}.${mode}.primary-foreground`,
@@ -1015,6 +1016,11 @@ for (const brand of brandNames) {
       `brandRoleStrategy.${brand}.${mode}.primary-accent`,
       cell['primary-accent'],
       expectedAccent
+    );
+    expectEq(
+      `brandRoleStrategy.${brand}.${mode}.brand-chrome-foreground`,
+      cell['brand-chrome-foreground'],
+      expectedChromeForeground
     );
 
     const ratio = contrastRatio(expectedPrimary, expectedForeground);

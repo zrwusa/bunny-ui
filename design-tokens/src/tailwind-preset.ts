@@ -36,6 +36,7 @@ export const tailwindPreset = {
           active: 'var(--color-primary-active)',
           disabled: 'var(--color-primary-disabled)',
         },
+        'brand-chrome-foreground': 'var(--color-brand-chrome-foreground)',
         secondary: {
           DEFAULT: 'var(--color-secondary)',
           foreground: 'var(--color-secondary-foreground)',

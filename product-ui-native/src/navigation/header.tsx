@@ -36,11 +36,20 @@ export function ProductHeader({
     >
       {leftSlot ?? <View className="w-10" />}
       <View className="flex-1 items-center px-2">
-        <Text className={titleClassName} align="center" size="lg" weight="semibold" tone="inverse">
+        <Text
+          className={cn('text-primary-foreground', titleClassName)}
+          align="center"
+          size="lg"
+          weight="semibold"
+        >
           {title}
         </Text>
         {subtitle ? (
-          <Text className={subtitleClassName} align="center" size="xs" tone="inverse">
+          <Text
+            className={cn('text-primary-foreground', subtitleClassName)}
+            align="center"
+            size="xs"
+          >
             {subtitle}
           </Text>
         ) : null}

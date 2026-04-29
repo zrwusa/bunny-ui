@@ -22,6 +22,7 @@
  *   primary          — dominant brand surface (CTA buttons)
  *   primary-foreground
  *   primary-accent   — brand-hued text/icon accent for broad surfaces
+ *   brand-chrome-foreground — expressive foreground for branded chrome/header surfaces
  *   secondary        — secondary action surface (neutral)
  *   secondary-foreground
  *   muted            — low-emphasis surface (disabled-ish, subtle bg)
@@ -44,6 +45,7 @@ export const baseRoles = [
   'primary',
   'primary-foreground',
   'primary-accent',
+  'brand-chrome-foreground',
   'secondary',
   'secondary-foreground',
   'muted',

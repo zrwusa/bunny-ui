@@ -19,6 +19,8 @@ export interface BrandPrimaryRoleStrategy {
   readonly foregroundStep: keyof BrandPalette['neutral'];
   /** Brand-hued text/icon accent for broad background/card surfaces. */
   readonly accentStep: keyof BrandPalette['brand'];
+  /** Expressive foreground for branded chrome surfaces such as app headers. */
+  readonly chromeForegroundStep: keyof BrandPalette['neutral'];
   /** Human-readable governance note for designers and reviewers. */
   readonly intent: string;
 }
@@ -43,6 +45,7 @@ export const brandRoleStrategies = {
         disabledStep: 300,
         foregroundStep: 0,
         accentStep: 600,
+        chromeForegroundStep: 0,
         intent: 'Default purple is dark enough to carry white primary action labels.',
       },
     },
@@ -55,6 +58,7 @@ export const brandRoleStrategies = {
         disabledStep: 800,
         foregroundStep: 950,
         accentStep: 400,
+        chromeForegroundStep: 950,
         intent: 'Dark mode uses the lighter purple action surface with dark ink.',
       },
     },
@@ -69,6 +73,7 @@ export const brandRoleStrategies = {
         disabledStep: 300,
         foregroundStep: 50,
         accentStep: 700,
+        chromeForegroundStep: 50,
         intent:
           'Calm teal raw brand is slightly too light for soft white labels, so CTA surface uses a deeper step.',
       },
@@ -82,6 +87,7 @@ export const brandRoleStrategies = {
         disabledStep: 800,
         foregroundStep: 950,
         accentStep: 400,
+        chromeForegroundStep: 950,
         intent: 'Dark mode uses the lighter teal action surface with dark ink.',
       },
     },
@@ -96,6 +102,7 @@ export const brandRoleStrategies = {
         disabledStep: 300,
         foregroundStep: 50,
         accentStep: 700,
+        chromeForegroundStep: 50,
         intent:
           'Vibrant orange raw brand is highlight material; primary action surfaces use a deeper orange that carries warm-white labels.',
       },
@@ -109,6 +116,7 @@ export const brandRoleStrategies = {
         disabledStep: 800,
         foregroundStep: 950,
         accentStep: 400,
+        chromeForegroundStep: 950,
         intent: 'Dark mode keeps the bright orange action surface where dark ink passes contrast.',
       },
     },
@@ -123,8 +131,9 @@ export const brandRoleStrategies = {
         disabledStep: 200,
         foregroundStep: 950,
         accentStep: 700,
+        chromeForegroundStep: 50,
         intent:
-          'Health Creator light mode uses the lighter fresh green as the primary surface, paired with dark wellness ink for contrast.',
+          'Health Creator light mode uses the lighter fresh green as the primary surface, paired with dark wellness ink for controls and expressive light chrome foreground for headers.',
       },
     },
     dark: {
@@ -136,6 +145,7 @@ export const brandRoleStrategies = {
         disabledStep: 900,
         foregroundStep: 50,
         accentStep: 400,
+        chromeForegroundStep: 50,
         intent:
           'Health Creator dark mode uses a deeper wellness green primary surface, paired with soft-white labels and icons.',
       },
