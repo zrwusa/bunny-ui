@@ -108,26 +108,26 @@ export const brandRoleStrategies = {
   'health-creator': {
     light: {
       primary: {
-        rawBrandStep: 500,
-        surfaceStep: 700,
-        hoverStep: 800,
-        activeStep: 900,
-        disabledStep: 300,
-        foregroundStep: 50,
+        rawBrandStep: 400,
+        surfaceStep: 400,
+        hoverStep: 500,
+        activeStep: 600,
+        disabledStep: 200,
+        foregroundStep: 950,
         intent:
-          'Health Creator uses a fresh green raw brand, while primary actions use a deeper wellness green for compact white labels.',
+          'Health Creator light mode uses the lighter fresh green as the primary surface, paired with dark wellness ink for contrast.',
       },
     },
     dark: {
       primary: {
-        rawBrandStep: 400,
-        surfaceStep: 400,
-        hoverStep: 300,
-        activeStep: 200,
-        disabledStep: 800,
-        foregroundStep: 950,
+        rawBrandStep: 700,
+        surfaceStep: 700,
+        hoverStep: 600,
+        activeStep: 500,
+        disabledStep: 900,
+        foregroundStep: 50,
         intent:
-          'Dark mode keeps Health Creator green vibrant enough for wellness identity while pairing it with dark ink.',
+          'Health Creator dark mode uses a deeper wellness green primary surface, paired with soft-white labels and icons.',
       },
     },
   },
