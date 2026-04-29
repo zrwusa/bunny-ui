@@ -31,6 +31,7 @@ export const tailwindPreset = {
         primary: {
           DEFAULT: 'var(--color-primary)',
           foreground: 'var(--color-primary-foreground)',
+          accent: 'var(--color-primary-accent)',
           hover: 'var(--color-primary-hover)',
           active: 'var(--color-primary-active)',
           disabled: 'var(--color-primary-disabled)',

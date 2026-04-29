@@ -55,6 +55,7 @@ const lightTable: Record<ColorRole, PaletteRef> = {
   // Primary (brand-hued). Concrete steps are owned by brandRoleStrategies.
   primary: { scale: 'brand', step: 600 },
   'primary-foreground': { scale: 'neutral', step: 0 },
+  'primary-accent': { scale: 'brand', step: 600 },
   'primary-hover': { scale: 'brand', step: 700 },
   'primary-active': { scale: 'brand', step: 800 },
   'primary-disabled': { scale: 'brand', step: 300 },
@@ -125,6 +126,7 @@ const darkTable: Record<ColorRole, PaletteRef> = {
   // Primary — concrete steps are owned by brandRoleStrategies.
   primary: { scale: 'brand', step: 400 },
   'primary-foreground': { scale: 'neutral', step: 950 },
+  'primary-accent': { scale: 'brand', step: 400 },
   'primary-hover': { scale: 'brand', step: 300 },
   'primary-active': { scale: 'brand', step: 200 },
   'primary-disabled': { scale: 'brand', step: 800 },
@@ -226,6 +228,7 @@ function primaryStrategyRefs(
   return {
     primary: { scale: 'brand', step: strategy.surfaceStep },
     'primary-foreground': { scale: 'neutral', step: strategy.foregroundStep },
+    'primary-accent': { scale: 'brand', step: strategy.accentStep },
     'primary-hover': { scale: 'brand', step: strategy.hoverStep },
     'primary-active': { scale: 'brand', step: strategy.activeStep },
     'primary-disabled': { scale: 'brand', step: strategy.disabledStep },

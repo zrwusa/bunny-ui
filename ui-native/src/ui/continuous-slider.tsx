@@ -84,6 +84,8 @@ function resolveSliderTextClass(role: ColorRole) {
   switch (role) {
     case 'primary':
       return 'text-primary';
+    case 'primary-accent':
+      return 'text-primary-accent';
     case 'muted-foreground':
       return 'text-muted-foreground';
     default:

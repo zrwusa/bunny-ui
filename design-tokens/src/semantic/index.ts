@@ -21,6 +21,7 @@
  *   popover-foreground
  *   primary          — dominant brand surface (CTA buttons)
  *   primary-foreground
+ *   primary-accent   — brand-hued text/icon accent for broad surfaces
  *   secondary        — secondary action surface (neutral)
  *   secondary-foreground
  *   muted            — low-emphasis surface (disabled-ish, subtle bg)
@@ -42,6 +43,7 @@ export const baseRoles = [
   'popover-foreground',
   'primary',
   'primary-foreground',
+  'primary-accent',
   'secondary',
   'secondary-foreground',
   'muted',

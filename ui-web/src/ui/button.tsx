@@ -70,9 +70,9 @@ const buttonVariants = cva(
           'disabled:bg-transparent disabled:text-muted-foreground',
         ].join(' '),
         link: [
-          'bg-transparent text-primary underline-offset-4',
-          'hover:underline hover:text-primary-hover',
-          'active:text-primary-active',
+          'bg-transparent text-primary-accent underline-offset-4',
+          'hover:underline hover:text-primary-accent',
+          'active:text-primary-accent',
           'disabled:text-muted-foreground disabled:no-underline',
         ].join(' '),
       },

@@ -20,7 +20,7 @@ export const textVariants = cva('', {
       default: 'text-foreground',
       secondary: 'text-muted-foreground',
       muted: 'text-muted-foreground',
-      primary: 'text-primary',
+      primary: 'text-primary-accent',
       success: 'text-success',
       warning: 'text-warning-subtle-foreground',
       destructive: 'text-destructive',

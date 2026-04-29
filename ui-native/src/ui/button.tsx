@@ -89,7 +89,7 @@ const buttonLabelVariants = cva('font-medium font-body', {
       outline: 'text-foreground',
       secondary: 'text-secondary-foreground',
       ghost: 'text-foreground',
-      link: 'text-primary underline',
+      link: 'text-primary-accent underline',
     },
     size: {
       sm: c.text.sm,

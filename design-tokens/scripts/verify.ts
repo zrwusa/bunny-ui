@@ -1004,11 +1004,17 @@ for (const brand of brandNames) {
     const cell = themes[brand][mode].colors;
     const expectedPrimary = palette.brand[strategy.surfaceStep];
     const expectedForeground = palette.neutral[strategy.foregroundStep];
+    const expectedAccent = palette.brand[strategy.accentStep];
     expectEq(`brandRoleStrategy.${brand}.${mode}.primary`, cell.primary, expectedPrimary);
     expectEq(
       `brandRoleStrategy.${brand}.${mode}.primary-foreground`,
       cell['primary-foreground'],
       expectedForeground
+    );
+    expectEq(
+      `brandRoleStrategy.${brand}.${mode}.primary-accent`,
+      cell['primary-accent'],
+      expectedAccent
     );
 
     const ratio = contrastRatio(expectedPrimary, expectedForeground);
@@ -1016,6 +1022,21 @@ for (const brand of brandNames) {
       fail(
         `brandRoleStrategy.${brand}.${mode}.primaryContrast`,
         `${ratio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for strategy-defined primary pair`
+      );
+    }
+
+    const accentOnBackgroundRatio = contrastRatio(cell.background, expectedAccent);
+    const accentOnCardRatio = contrastRatio(cell.card, expectedAccent);
+    if (accentOnBackgroundRatio < WCAG_AA_NORMAL) {
+      fail(
+        `brandRoleStrategy.${brand}.${mode}.primaryAccentBackgroundContrast`,
+        `${accentOnBackgroundRatio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for primary-accent on background`
+      );
+    }
+    if (accentOnCardRatio < WCAG_AA_NORMAL) {
+      fail(
+        `brandRoleStrategy.${brand}.${mode}.primaryAccentCardContrast`,
+        `${accentOnCardRatio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for primary-accent on card`
       );
     }
 
