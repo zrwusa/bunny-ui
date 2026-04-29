@@ -91,6 +91,8 @@ type WebRoot = {
 
 const NATIVE_REM_IN_PX = 14;
 
+type VariableTarget = 'native' | 'web';
+
 function toNativeVariableValue(value: string): string | number {
   const trimmed = value.trim();
   const rem = trimmed.match(/^(-?\d*\.?\d+)rem$/);
@@ -101,6 +103,10 @@ function toNativeVariableValue(value: string): string | number {
 
   if (/^-?\d*\.?\d+$/.test(trimmed)) return Number(trimmed);
   return value;
+}
+
+function toVariableValue(value: string, target: VariableTarget): string | number {
+  return target === 'native' ? toNativeVariableValue(value) : value;
 }
 
 function getWebRoot(): WebRoot | null {
@@ -116,7 +122,8 @@ function getWebRoot(): WebRoot | null {
 function buildVarMap(
   brand: BrandName,
   mode: ModeName,
-  density: Density
+  density: Density,
+  target: VariableTarget
 ): Record<`--${string}`, string | number> {
   const nativeTheme = nativeThemes[brand][mode];
   const colors = nativeTheme.colors;
@@ -132,16 +139,16 @@ function buildVarMap(
 
   const profile = brandStyleProfiles[brand];
   for (const [key, value] of Object.entries(profile.radius ?? {})) {
-    entries.push([`--radius-${key}` as const, toNativeVariableValue(value)]);
+    entries.push([`--radius-${key}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(profile.spacing ?? {})) {
-    entries.push([`--spacing-${key.replace('.', '_')}` as const, toNativeVariableValue(value)]);
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(profile.fontSizes ?? {})) {
-    entries.push([`--font-size-${key}` as const, toNativeVariableValue(value)]);
+    entries.push([`--font-size-${key}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(profile.lineHeights ?? {})) {
-    entries.push([`--line-height-${key}` as const, toNativeVariableValue(value)]);
+    entries.push([`--line-height-${key}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(profile.shadow ?? {})) {
     entries.push([`--shadow-${key}` as const, value]);
@@ -149,13 +156,13 @@ function buildVarMap(
 
   const densityProfile = densityStyleProfiles[density];
   for (const [key, value] of Object.entries(densityProfile.spacing ?? {})) {
-    entries.push([`--spacing-${key.replace('.', '_')}` as const, toNativeVariableValue(value)]);
+    entries.push([`--spacing-${key.replace('.', '_')}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(densityProfile.fontSizes ?? {})) {
-    entries.push([`--font-size-${key}` as const, toNativeVariableValue(value)]);
+    entries.push([`--font-size-${key}` as const, toVariableValue(value, target)]);
   }
   for (const [key, value] of Object.entries(densityProfile.lineHeights ?? {})) {
-    entries.push([`--line-height-${key}` as const, toNativeVariableValue(value)]);
+    entries.push([`--line-height-${key}` as const, toVariableValue(value, target)]);
   }
   return Object.fromEntries(entries);
 }
@@ -226,7 +233,11 @@ export function ThemeProvider({
     [brand, density, mode, setBrand, setDensity, setMode]
   );
 
-  const varMap = useMemo(() => buildVarMap(brand, mode, density), [brand, density, mode]);
+  const variableTarget = Platform.OS === 'web' ? 'web' : 'native';
+  const varMap = useMemo(
+    () => buildVarMap(brand, mode, density, variableTarget),
+    [brand, density, mode, variableTarget]
+  );
 
   return (
     <ThemeContext.Provider value={value}>
@@ -254,9 +265,10 @@ export function ThemeScope({ children, brand, mode, density }: ThemeScopeProps) 
   const scopedMode = mode ?? parent.mode;
   const scopedDensity = density ?? parent.density;
 
+  const variableTarget = Platform.OS === 'web' ? 'web' : 'native';
   const varMap = useMemo(
-    () => buildVarMap(scopedBrand, scopedMode, scopedDensity),
-    [scopedBrand, scopedDensity, scopedMode]
+    () => buildVarMap(scopedBrand, scopedMode, scopedDensity, variableTarget),
+    [scopedBrand, scopedDensity, scopedMode, variableTarget]
   );
 
   const value = useMemo<ThemeContextValue>(
