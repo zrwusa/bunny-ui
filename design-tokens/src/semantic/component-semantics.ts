@@ -339,11 +339,11 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
   bottomNavigation: Object.freeze({
     barBg: 'background',
     barBorder: 'background',
-    activeIconFg: 'primary-accent',
+    activeIconFg: 'primary',
     inactiveIconFg: 'muted-foreground',
-    activeLabelFg: 'primary-accent',
+    activeLabelFg: 'primary',
     inactiveLabelFg: 'muted-foreground',
-    activeIndicatorBg: 'primary-accent',
+    activeIndicatorBg: 'primary',
   }),
   card: Object.freeze({
     bg: 'card',
@@ -351,7 +351,7 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     border: 'border',
   }),
   chart: Object.freeze({
-    primary: 'primary-accent',
+    primary: 'primary',
     track: 'border',
     surface: 'card',
     labelFg: 'foreground',
