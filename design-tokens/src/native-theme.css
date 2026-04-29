@@ -504,7 +504,7 @@
   --color-popover: oklch(1 0 0);
   --color-popover-foreground: oklch(0.28 0.012 140);
   --color-primary: oklch(0.74 0.145 135);
-  --color-primary-foreground: oklch(0.15 0.008 140);
+  --color-primary-foreground: oklch(0.985 0.004 140);
   --color-primary-accent: oklch(0.49 0.13 135);
   --color-brand-chrome-foreground: oklch(0.985 0.004 140);
   --color-secondary: oklch(0.965 0.006 140);

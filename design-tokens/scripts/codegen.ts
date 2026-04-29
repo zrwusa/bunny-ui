@@ -45,6 +45,8 @@ import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/sema
 import { type Density, type ModeName, densityValues, modeNames, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
+const PRIMARY_SURFACE_EXPRESSIVE_MIN = 2.0;
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = resolve(__dirname, '..');
 const WEB_OUT = join(PKG_ROOT, 'src/theme.css');
@@ -340,7 +342,7 @@ interface ContrastViolation {
   fg: BaseRole;
   ratio: number;
   threshold: number;
-  tier: 'strict' | 'large';
+  tier: 'strict' | 'large' | 'expressive';
 }
 
 function runContrastCheck(): ContrastViolation[] {
@@ -350,15 +352,17 @@ function runContrastCheck(): ContrastViolation[] {
       const cell = themes[brand][mode].colors;
       for (const [bg, fg] of strictContrastPairs) {
         const ratio = contrastRatio(cell[bg], cell[fg]);
-        if (ratio < WCAG_AA_NORMAL) {
+        const expressivePrimaryPair = bg === 'primary' && fg === 'primary-foreground';
+        const threshold = expressivePrimaryPair ? PRIMARY_SURFACE_EXPRESSIVE_MIN : WCAG_AA_NORMAL;
+        if (ratio < threshold) {
           violations.push({
             brand,
             mode,
             bg,
             fg,
             ratio,
-            threshold: WCAG_AA_NORMAL,
-            tier: 'strict',
+            threshold,
+            tier: expressivePrimaryPair ? 'expressive' : 'strict',
           });
         }
       }

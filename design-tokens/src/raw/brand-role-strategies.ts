@@ -129,7 +129,7 @@ export const brandRoleStrategies = {
         hoverStep: 500,
         activeStep: 600,
         disabledStep: 200,
-        foregroundStep: 950,
+        foregroundStep: 50,
         accentStep: 700,
         chromeForegroundStep: 50,
         intent:

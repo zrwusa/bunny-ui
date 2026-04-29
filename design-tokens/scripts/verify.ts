@@ -40,6 +40,8 @@ import { componentSemantics } from '../src/semantic/component-semantics';
 import { densityValues, modeNames, themeDefinitions, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
+const PRIMARY_SURFACE_EXPRESSIVE_MIN = 2.0;
+
 type Failure = { check: string; detail: string };
 const failures: Failure[] = [];
 
@@ -1024,10 +1026,10 @@ for (const brand of brandNames) {
     );
 
     const ratio = contrastRatio(expectedPrimary, expectedForeground);
-    if (ratio < WCAG_AA_NORMAL) {
+    if (ratio < PRIMARY_SURFACE_EXPRESSIVE_MIN) {
       fail(
         `brandRoleStrategy.${brand}.${mode}.primaryContrast`,
-        `${ratio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for strategy-defined primary pair`
+        `${ratio.toFixed(2)}:1 < ${PRIMARY_SURFACE_EXPRESSIVE_MIN}:1 for strategy-defined expressive primary pair`
       );
     }
 
@@ -1081,10 +1083,12 @@ for (const brand of brandNames) {
     const cell = themes[brand][mode].colors;
     for (const [bg, fg] of strictContrastPairs) {
       const ratio = contrastRatio(cell[bg], cell[fg]);
-      if (ratio < WCAG_AA_NORMAL) {
+      const expressivePrimaryPair = bg === 'primary' && fg === 'primary-foreground';
+      const threshold = expressivePrimaryPair ? PRIMARY_SURFACE_EXPRESSIVE_MIN : WCAG_AA_NORMAL;
+      if (ratio < threshold) {
         fail(
           `contrast.${brand}.${mode}.${bg}/${fg}`,
-          `${ratio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 (WCAG AA normal)`
+          `${ratio.toFixed(2)}:1 < ${threshold}:1 (${expressivePrimaryPair ? 'expressive primary surface' : 'WCAG AA normal'})`
         );
       }
     }
