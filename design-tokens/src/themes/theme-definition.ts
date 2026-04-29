@@ -49,6 +49,7 @@ import {
 } from '../raw/typography';
 import { type AvatarRecipe, avatarRecipe } from '../recipes/avatar';
 import { type BadgeRecipe, badgeRecipe } from '../recipes/badge';
+import { type BottomNavigationRecipe, bottomNavigationRecipe } from '../recipes/bottom-navigation';
 import { type ButtonRecipe, buttonRecipe } from '../recipes/button';
 import { type CardRecipe, cardRecipe } from '../recipes/card';
 import { type CheckboxRecipe, checkboxRecipe } from '../recipes/checkbox';
@@ -59,6 +60,7 @@ import { type ListItemRecipe, listItemRecipe } from '../recipes/list-item';
 import { type RadioGroupRecipe, radioGroupRecipe } from '../recipes/radio-group';
 import { type SeparatorRecipe, separatorRecipe } from '../recipes/separator';
 import { type SheetRecipe, sheetRecipe } from '../recipes/sheet';
+import { type SliderRecipe, sliderRecipe } from '../recipes/slider';
 import { type SwitchRecipe, switchRecipe } from '../recipes/switch';
 import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
@@ -138,6 +140,7 @@ export interface Semantics {
 export interface Recipes {
   readonly avatar: AvatarRecipe;
   readonly badge: BadgeRecipe;
+  readonly bottomNavigation: BottomNavigationRecipe;
   readonly button: ButtonRecipe;
   readonly card: CardRecipe;
   readonly checkbox: CheckboxRecipe;
@@ -148,6 +151,7 @@ export interface Recipes {
   readonly radioGroup: RadioGroupRecipe;
   readonly separator: SeparatorRecipe;
   readonly sheet: SheetRecipe;
+  readonly slider: SliderRecipe;
   readonly switch: SwitchRecipe;
   readonly tabs: TabsRecipe;
   readonly textarea: TextareaRecipe;
@@ -225,6 +229,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
     recipes: Object.freeze({
       avatar: avatarRecipe,
       badge: badgeRecipe,
+      bottomNavigation: bottomNavigationRecipe,
       button: buttonRecipe,
       card: cardRecipe,
       checkbox: checkboxRecipe,
@@ -235,6 +240,7 @@ function buildThemeDefinition(brand: BrandName): ThemeDefinition {
       radioGroup: radioGroupRecipe,
       separator: separatorRecipe,
       sheet: sheetRecipe,
+      slider: sliderRecipe,
       switch: switchRecipe,
       tabs: tabsRecipe,
       textarea: textareaRecipe,

@@ -72,6 +72,16 @@ interface ButtonSemantic {
   readonly focusRing: ColorRole;
 }
 
+interface BottomNavigationSemantic {
+  readonly barBg: ColorRole;
+  readonly barBorder: ColorRole;
+  readonly activeIconFg: ColorRole;
+  readonly inactiveIconFg: ColorRole;
+  readonly activeLabelFg: ColorRole;
+  readonly inactiveLabelFg: ColorRole;
+  readonly activeIndicatorBg: ColorRole;
+}
+
 interface CardSemantic {
   /** Card surface. */
   readonly bg: ColorRole;
@@ -147,6 +157,17 @@ interface SheetSemantic {
   readonly border: ColorRole;
 }
 
+interface SliderSemantic {
+  readonly trackBg: ColorRole;
+  readonly fillBg: ColorRole;
+  readonly thumbBg: ColorRole;
+  readonly thumbBorder: ColorRole;
+  readonly markBg: ColorRole;
+  readonly valueFg: ColorRole;
+  readonly markLabelFg: ColorRole;
+  readonly focusRing: ColorRole;
+}
+
 interface SwitchSemantic {
   readonly checkedBg: ColorRole;
   readonly uncheckedBg: ColorRole;
@@ -215,6 +236,7 @@ interface InputSemantic {
 
 export interface ComponentSemantics {
   readonly button: ButtonSemantic;
+  readonly bottomNavigation: BottomNavigationSemantic;
   readonly card: CardSemantic;
   readonly checkbox: CheckboxSemantic;
   readonly dialog: DialogSemantic;
@@ -227,6 +249,7 @@ export interface ComponentSemantics {
   readonly radioGroup: RadioGroupSemantic;
   readonly separator: SeparatorSemantic;
   readonly sheet: SheetSemantic;
+  readonly slider: SliderSemantic;
   readonly switch: SwitchSemantic;
   readonly tabs: TabsSemantic;
   readonly textarea: InputSemantic;
@@ -288,6 +311,15 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
       disabledFg: 'muted-foreground',
     }),
     focusRing: 'ring',
+  }),
+  bottomNavigation: Object.freeze({
+    barBg: 'background',
+    barBorder: 'background',
+    activeIconFg: 'primary',
+    inactiveIconFg: 'muted-foreground',
+    activeLabelFg: 'primary',
+    inactiveLabelFg: 'muted-foreground',
+    activeIndicatorBg: 'primary',
   }),
   card: Object.freeze({
     bg: 'card',
@@ -383,6 +415,16 @@ export const componentSemantics: ComponentSemantics = Object.freeze({
     contentBg: 'background',
     contentFg: 'foreground',
     border: 'border',
+  }),
+  slider: Object.freeze({
+    trackBg: 'border',
+    fillBg: 'primary',
+    thumbBg: 'primary',
+    thumbBorder: 'card',
+    markBg: 'border',
+    valueFg: 'primary',
+    markLabelFg: 'muted-foreground',
+    focusRing: 'ring',
   }),
   switch: Object.freeze({
     checkedBg: 'primary',

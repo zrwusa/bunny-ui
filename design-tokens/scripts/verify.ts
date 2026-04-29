@@ -844,6 +844,7 @@ for (const tag of headingTags) {
 const REQUIRED_RECIPE_KEYS = [
   'avatar',
   'badge',
+  'bottomNavigation',
   'button',
   'card',
   'checkbox',
@@ -854,6 +855,7 @@ const REQUIRED_RECIPE_KEYS = [
   'radioGroup',
   'separator',
   'sheet',
+  'slider',
   'switch',
   'tabs',
   'textarea',
@@ -867,6 +869,25 @@ const REQUIRED_BUTTON_VARIANTS = [
   'secondary',
   'ghost',
   'link',
+] as const;
+const REQUIRED_BOTTOM_NAVIGATION_SEMANTIC_KEYS = [
+  'barBg',
+  'barBorder',
+  'activeIconFg',
+  'inactiveIconFg',
+  'activeLabelFg',
+  'inactiveLabelFg',
+  'activeIndicatorBg',
+] as const;
+const REQUIRED_SLIDER_SEMANTIC_KEYS = [
+  'trackBg',
+  'fillBg',
+  'thumbBg',
+  'thumbBorder',
+  'markBg',
+  'valueFg',
+  'markLabelFg',
+  'focusRing',
 ] as const;
 
 for (const brand of brandNames) {
@@ -928,7 +949,22 @@ for (const brand of brandNames) {
     );
   }
 
-  // 9e. recipes — required keys must all be present (optional keys may be undefined)
+  // 9e. bottom navigation semantics must define every shell color slot.
+  for (const key of REQUIRED_BOTTOM_NAVIGATION_SEMANTIC_KEYS) {
+    expectNonEmptyString(
+      `themeDefinitions.${brand}.semantics.components.bottomNavigation.${key}`,
+      def.semantics.components.bottomNavigation[key]
+    );
+  }
+
+  for (const key of REQUIRED_SLIDER_SEMANTIC_KEYS) {
+    expectNonEmptyString(
+      `themeDefinitions.${brand}.semantics.components.slider.${key}`,
+      def.semantics.components.slider[key]
+    );
+  }
+
+  // 9f. recipes — required keys must all be present (optional keys may be undefined)
   for (const key of REQUIRED_RECIPE_KEYS) {
     if (def.recipes[key] === undefined || def.recipes[key] === null) {
       fail(`themeDefinitions.${brand}.recipes.${key}`, 'missing required recipe');

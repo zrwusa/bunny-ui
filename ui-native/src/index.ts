@@ -139,8 +139,8 @@ export {
   ContextMenuTrigger,
 } from './ui/context-menu';
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
-export { ContinuousSlider } from './ui/continuous-slider';
-export type { ContinuousSliderProps, SliderMark } from './ui/continuous-slider';
+export { ContinuousSlider, Slider } from './ui/continuous-slider';
+export type { ContinuousSliderProps, SliderMark, SliderRootProps } from './ui/continuous-slider';
 export {
   DropdownMenu,
   DropdownMenuCheckboxItem,

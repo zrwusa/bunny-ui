@@ -13,6 +13,7 @@
 
 import { type AvatarRecipe, avatarRecipe } from './avatar';
 import { type BadgeRecipe, badgeRecipe } from './badge';
+import { type BottomNavigationRecipe, bottomNavigationRecipe } from './bottom-navigation';
 import { type ButtonRecipe, buttonRecipe } from './button';
 import { type CardRecipe, cardRecipe } from './card';
 import { type CheckboxRecipe, checkboxRecipe } from './checkbox';
@@ -23,6 +24,7 @@ import { type ListItemRecipe, listItemRecipe } from './list-item';
 import { type RadioGroupRecipe, radioGroupRecipe } from './radio-group';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
 import { type SheetRecipe, sheetRecipe } from './sheet';
+import { type SliderRecipe, sliderRecipe } from './slider';
 import { type SwitchRecipe, switchRecipe } from './switch';
 import { type TabsRecipe, tabsRecipe } from './tabs';
 import { type TextareaRecipe, textareaRecipe } from './textarea';
@@ -32,6 +34,7 @@ import { type TypographyRecipe, typographyRecipe } from './typography';
 export const componentRecipes = {
   avatar: avatarRecipe,
   badge: badgeRecipe,
+  bottomNavigation: bottomNavigationRecipe,
   button: buttonRecipe,
   card: cardRecipe,
   checkbox: checkboxRecipe,
@@ -42,6 +45,7 @@ export const componentRecipes = {
   radioGroup: radioGroupRecipe,
   separator: separatorRecipe,
   sheet: sheetRecipe,
+  slider: sliderRecipe,
   switch: switchRecipe,
   tabs: tabsRecipe,
   textarea: textareaRecipe,
@@ -54,6 +58,7 @@ export type ComponentRecipes = typeof componentRecipes;
 export type {
   AvatarRecipe,
   BadgeRecipe,
+  BottomNavigationRecipe,
   ButtonRecipe,
   CardRecipe,
   CheckboxRecipe,
@@ -64,6 +69,7 @@ export type {
   RadioGroupRecipe,
   SeparatorRecipe,
   SheetRecipe,
+  SliderRecipe,
   SwitchRecipe,
   TabsRecipe,
   TextareaRecipe,
@@ -74,6 +80,7 @@ export type {
 export {
   avatarRecipe,
   badgeRecipe,
+  bottomNavigationRecipe,
   buttonRecipe,
   cardRecipe,
   checkboxRecipe,
@@ -84,6 +91,7 @@ export {
   radioGroupRecipe,
   separatorRecipe,
   sheetRecipe,
+  sliderRecipe,
   switchRecipe,
   tabsRecipe,
   textareaRecipe,

@@ -4,7 +4,9 @@ import type { TextProps as RNTextProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Text as PrimitiveText } from '../primitives';
 
-export const textVariants = cva('text-foreground', {
+const textDefaults = 'text-foreground text-sm leading-5 font-normal text-left';
+
+export const textVariants = cva('', {
   variants: {
     size: {
       xs: 'text-xs leading-4',
@@ -36,12 +38,6 @@ export const textVariants = cva('text-foreground', {
       right: 'text-right',
     },
   },
-  defaultVariants: {
-    size: 'md',
-    tone: 'default',
-    weight: 'regular',
-    align: 'left',
-  },
 });
 
 export interface TextProps extends RNTextProps, VariantProps<typeof textVariants> {}
@@ -49,7 +45,7 @@ export interface TextProps extends RNTextProps, VariantProps<typeof textVariants
 export const Text = React.forwardRef<React.ElementRef<typeof PrimitiveText>, TextProps>(
   ({ className, size, tone, weight, align, ...props }, _ref) => (
     <PrimitiveText
-      className={cn(textVariants({ size, tone, weight, align }), className)}
+      className={cn(textDefaults, className, textVariants({ size, tone, weight, align }))}
       {...props}
     />
   )
