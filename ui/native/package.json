@@ -12,7 +12,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "verify": "tsx scripts/verify-primitives.ts",
-    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/ui/native/src/ui --mode=strict"
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/ui/native --mode=strict"
   },
   "peerDependencies": {
     "react": "^19.0.0",

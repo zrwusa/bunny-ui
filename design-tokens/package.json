@@ -20,7 +20,8 @@
     "codegen:check": "tsx scripts/codegen.ts --check",
     "verify": "tsx scripts/verify.ts",
     "lint:no-raw-color": "tsx scripts/lint-no-raw-color.ts",
-    "lint:layout": "tsx scripts/lint-layout-utilities.ts"
+    "lint:layout": "tsx scripts/lint-layout-utilities.ts",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/design-tokens --mode=strict"
   },
   "devDependencies": {
     "@vfh/config": "workspace:*",
