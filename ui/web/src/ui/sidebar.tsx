@@ -116,7 +116,7 @@ function Sidebar({
     >
       <div
         className={cn(
-          'relative h-svh transition-[width] duration-200 ease-linear',
+          'relative h-svh transition-all duration-200 ease-linear',
           collapsible === 'offcanvas'
             ? open
               ? 'w-(--sidebar-width)'
@@ -128,7 +128,7 @@ function Sidebar({
       />
       <div
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh transition-[left,right,width] duration-200 ease-linear md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh transition-all duration-200 ease-linear md:flex',
           side === 'left' ? 'left-0' : 'right-0',
           collapsible === 'offcanvas'
             ? open

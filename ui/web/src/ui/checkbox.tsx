@@ -50,7 +50,7 @@ export function Checkbox({
         <svg
           viewBox="0 0 16 16"
           aria-hidden="true"
-          className={cn('fill-none stroke-current stroke-[3]', c.iconSize)}
+          className={cn('fill-none stroke-3 stroke-current', c.iconSize)}
         >
           <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
