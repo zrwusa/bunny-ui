@@ -243,7 +243,7 @@ export function ContextMenuShortcut({
 }: { children: ReactNode; className?: string }) {
   return (
     <Text
-      className={cn('ml-auto text-xs uppercase tracking-[1.5px] text-muted-foreground', className)}
+      className={cn('ml-auto text-xs uppercase tracking-widest text-muted-foreground', className)}
     >
       {children}
     </Text>
