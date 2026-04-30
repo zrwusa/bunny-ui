@@ -1,7 +1,7 @@
 import { Text, View, cn } from '@bunny-ui/ui-native';
-import type { ViewProps } from 'react-native';
+import type { PatternViewAllowedProps } from '../internal/props';
 
-export interface OnboardingHeaderProps extends ViewProps {
+export interface OnboardingHeaderProps extends PatternViewAllowedProps {
   title: string;
   tone?: 'primary' | 'surface';
 }

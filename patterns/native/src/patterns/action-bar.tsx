@@ -1,8 +1,8 @@
 import { Button, type ButtonProps, View } from '@bunny-ui/ui-native';
 import { cn } from '@bunny-ui/ui-native';
-import type { ViewProps } from 'react-native';
+import type { PatternViewAllowedProps } from '../internal/props';
 
-export interface ActionBarProps extends ViewProps {}
+export interface ActionBarProps extends PatternViewAllowedProps {}
 export interface PillActionProps extends ButtonProps {}
 
 export function ActionBar({ className, ...props }: ActionBarProps) {

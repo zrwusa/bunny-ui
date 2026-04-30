@@ -1,7 +1,7 @@
 import { Button, View, cn } from '@bunny-ui/ui-native';
-import type { ViewProps } from 'react-native';
+import type { PatternViewAllowedProps } from '../internal/props';
 
-export interface ContinueFooterProps extends ViewProps {
+export interface ContinueFooterProps extends PatternViewAllowedProps {
   disabled?: boolean;
   onPress: () => void;
   label: string;

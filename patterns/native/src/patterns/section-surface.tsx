@@ -1,10 +1,9 @@
 import { View, cn } from '@bunny-ui/ui-native';
-import type { PropsWithChildren } from 'react';
-import type { ViewProps } from 'react-native';
+import type { PatternViewAllowedProps } from '../internal/props';
 
-export interface SectionSurfaceProps extends PropsWithChildren<ViewProps> {}
-export interface SectionSurfaceHeaderProps extends PropsWithChildren<ViewProps> {}
-export interface SectionSurfaceContentProps extends PropsWithChildren<ViewProps> {}
+export interface SectionSurfaceProps extends PatternViewAllowedProps {}
+export interface SectionSurfaceHeaderProps extends PatternViewAllowedProps {}
+export interface SectionSurfaceContentProps extends PatternViewAllowedProps {}
 
 function SectionSurfaceRoot({ children, className, ...props }: SectionSurfaceProps) {
   return (

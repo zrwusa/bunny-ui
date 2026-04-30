@@ -1,8 +1,8 @@
 import { Text, View, cn } from '@bunny-ui/ui-native';
 import type React from 'react';
-import type { ViewProps } from 'react-native';
+import type { PatternViewAllowedProps } from '../internal/props';
 
-export interface ProfileSectionProps extends ViewProps {
+export interface ProfileSectionProps extends PatternViewAllowedProps {
   title: string;
   rightAction?: React.ReactNode;
   children: React.ReactNode;
