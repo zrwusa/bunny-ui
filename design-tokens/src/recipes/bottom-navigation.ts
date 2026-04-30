@@ -14,6 +14,7 @@ export const bottomNavigationRecipe = {
   activeIndicatorTopOffset: -8,
   paddingTop: 8,
   safeAreaPaddingFloor: 12,
+  scrollContentInset: 120,
   iconSize: 22,
   iconBottomMargin: 3,
   itemMinWidth: 76,
