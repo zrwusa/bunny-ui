@@ -1,5 +1,5 @@
 /**
- * @bunny-ui/patterns-web — reusable application patterns composed from
+ * @bunny-ui/web-patterns — reusable application patterns composed from
  * @bunny-ui/web host primitives and governed components. Sub-folders match
  * the taxonomy in `docs/architecture/ui-system-architecture/`:
  *

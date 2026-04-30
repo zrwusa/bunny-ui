@@ -1,5 +1,5 @@
 {
-  "name": "@bunny-ui/patterns-web",
+  "name": "@bunny-ui/web-patterns",
   "version": "0.0.1",
   "private": true,
   "main": "./src/index.ts",
