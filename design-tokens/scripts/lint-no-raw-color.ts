@@ -276,8 +276,8 @@ function resolveTargets(args: string[]): string[] {
     return [
       'apps/bunny-ui-web-demo',
       'apps/bunny-ui-native-demo',
-      'packages/bunny-ui/product-ui/web',
-      'packages/bunny-ui/product-ui/native',
+      'packages/bunny-ui/patterns/web',
+      'packages/bunny-ui/patterns/native',
     ].map((p) => resolve(REPO_ROOT, p));
   }
   return args.map((p) => resolve(REPO_ROOT, p));

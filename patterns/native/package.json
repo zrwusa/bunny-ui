@@ -1,5 +1,5 @@
 {
-  "name": "@bunny-ui/product-ui-web",
+  "name": "@bunny-ui/patterns-native",
   "version": "0.0.1",
   "private": true,
   "main": "./src/index.ts",
@@ -8,13 +8,15 @@
   "scripts": { "typecheck": "tsc --noEmit" },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-native": "^0.81.0"
   },
   "dependencies": {
-    "@bunny-ui/ui-web": "workspace:*"
+    "@bunny-ui/design-tokens": "workspace:*",
+    "@bunny-ui/ui-native": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.6",
+    "nativewind": "5.0.0-preview.3",
     "@vfh/config": "workspace:*",
     "typescript": "^5.7.2"
   }
