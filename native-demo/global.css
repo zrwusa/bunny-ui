@@ -3,14 +3,14 @@
 @import "tailwindcss/utilities.css";
 
 @import "nativewind/theme";
-@import "../../packages/bunny-ui/design-tokens/src/native-theme.css";
+@import "../design-tokens/src/native-theme.css";
 
-@source "../../packages/bunny-ui/native/src/**/*.{ts,tsx}";
+@source "../native/src/**/*.{ts,tsx}";
 /*
  * Governed Tailwind class strings live in recipe files as literals.
  * NativeWind's scanner — like Tailwind's — doesn't follow imports, so we
  * point it at the recipe directory directly. See the matching @source in the
  * web demo.
  */
-@source "../../packages/bunny-ui/design-tokens/src/recipes/**/*.{ts,tsx}";
+@source "../design-tokens/src/recipes/**/*.{ts,tsx}";
 @source "./App.tsx";
