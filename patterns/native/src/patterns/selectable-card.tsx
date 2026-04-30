@@ -8,8 +8,14 @@ export interface SelectableCardProps extends PressableProps {
   selected?: boolean;
   disabled?: boolean;
 }
-export interface SelectableCardTextProps extends TextProps {
+type SelectableCardTextAllowedProps = Pick<
+  TextProps,
+  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
+>;
+
+export interface SelectableCardTextProps extends SelectableCardTextAllowedProps {
   children?: ReactNode;
+  className?: string;
 }
 export interface SelectableCardBadgeProps extends BadgeProps {}
 

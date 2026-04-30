@@ -3,9 +3,15 @@ import { cn } from '@bunny-ui/ui-native';
 import type { ReactNode } from 'react';
 import type { TextProps, ViewProps } from 'react-native';
 
+type SummaryCardTextAllowedProps = Pick<
+  TextProps,
+  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
+>;
+
 export interface SummaryCardProps extends ViewProps {}
-export interface SummaryCardTextProps extends TextProps {
+export interface SummaryCardTextProps extends SummaryCardTextAllowedProps {
   children?: ReactNode;
+  className?: string;
 }
 export interface SummaryCardTagProps extends BadgeProps {}
 

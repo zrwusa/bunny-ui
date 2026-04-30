@@ -3,9 +3,15 @@ import { cn } from '@bunny-ui/ui-native';
 import type { ReactNode } from 'react';
 import type { TextProps, ViewProps } from 'react-native';
 
+type PatternTextAllowedProps = Pick<
+  TextProps,
+  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
+>;
+
 export interface MetricCardProps extends ViewProps {}
-export interface MetricCardTextProps extends TextProps {
+export interface MetricCardTextProps extends PatternTextAllowedProps {
   children?: ReactNode;
+  className?: string;
 }
 export interface MetricCardTrendProps extends BadgeProps {}
 
