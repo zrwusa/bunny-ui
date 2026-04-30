@@ -185,12 +185,15 @@ export function assertGovernedProps(tag: string, props: GovernedProps): void {
     }
   }
 
-  if (style != null && typeof style === 'object' && !Array.isArray(style)) {
-    for (const key of Object.keys(style as Record<string, unknown>)) {
-      if (FORBIDDEN_STYLE_KEYS.has(key)) {
-        warnOnce(
-          `<${tag}> received an inline \`style.${key}\` override. Use a NativeWind class so the verifier and theme can govern it.`
-        );
+  const styleEntries = Array.isArray(style) ? style.filter(Boolean) : [style];
+  for (const styleEntry of styleEntries) {
+    if (styleEntry != null && typeof styleEntry === 'object' && !Array.isArray(styleEntry)) {
+      for (const key of Object.keys(styleEntry as Record<string, unknown>)) {
+        if (FORBIDDEN_STYLE_KEYS.has(key)) {
+          warnOnce(
+            `<${tag}> received an inline \`style.${key}\` override. Use a NativeWind class so the verifier and theme can govern it.`
+          );
+        }
       }
     }
   }

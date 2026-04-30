@@ -1,13 +1,19 @@
 import { Text, TouchableOpacity, cn } from '@bunny-ui/ui-native';
 import type React from 'react';
-import type { ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+
+const floatingActionButtonPosition: ViewStyle = {
+  position: 'absolute',
+  right: 24,
+  bottom: 32,
+};
 
 export interface FloatingActionButtonProps {
   icon?: React.ReactNode;
   onPress: () => void;
   visible?: boolean;
   className?: string;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 export function FloatingActionButton({
@@ -22,10 +28,10 @@ export function FloatingActionButton({
   return (
     <TouchableOpacity
       className={cn(
-        'absolute bottom-8 right-6 h-14 w-14 items-center justify-center rounded-full border border-primary-foreground bg-primary shadow-3',
+        'h-14 w-14 items-center justify-center rounded-full border border-primary-foreground bg-primary shadow-3',
         className
       )}
-      style={style}
+      style={[floatingActionButtonPosition, style]}
       onPress={onPress}
       activeOpacity={0.85}
     >
