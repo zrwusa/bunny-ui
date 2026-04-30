@@ -9,7 +9,6 @@ interface ToggleProps {
   children: ReactNode;
   disabled?: boolean;
   className?: string;
-  textClassName?: string;
 }
 
 export function Toggle({
@@ -18,7 +17,6 @@ export function Toggle({
   children,
   disabled = false,
   className,
-  textClassName,
 }: ToggleProps) {
   return (
     <TogglePrimitive.Root
@@ -32,10 +30,7 @@ export function Toggle({
         className
       )}
     >
-      <Text
-        className={cn(pressed ? 'text-primary-foreground' : 'text-foreground', textClassName)}
-        weight="medium"
-      >
+      <Text className={pressed ? 'text-primary-foreground' : 'text-foreground'} weight="medium">
         {children}
       </Text>
     </TogglePrimitive.Root>

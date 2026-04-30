@@ -77,13 +77,12 @@ AccordionItem.displayName = 'AccordionItem';
 export interface AccordionTriggerProps
   extends Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, 'children'> {
   children?: React.ReactNode;
-  chevronClassName?: string;
 }
 
 export const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   AccordionTriggerProps
->(({ children, className, chevronClassName, ...props }, ref) => {
+>(({ children, className, ...props }, ref) => {
   const { isExpanded } = AccordionPrimitive.useItemContext();
 
   return (
@@ -94,7 +93,7 @@ export const AccordionTrigger = React.forwardRef<
         {...props}
       >
         <View className="flex-1 flex-row items-center gap-2">{children}</View>
-        <Text className={cn('shrink-0', chevronClassName)} size="xs" tone="muted">
+        <Text className="shrink-0" size="xs" tone="muted">
           {isExpanded ? '▲' : '▼'}
         </Text>
       </AccordionPrimitive.Trigger>

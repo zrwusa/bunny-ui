@@ -40,7 +40,6 @@ interface ToggleGroupItemProps {
   children: ReactNode;
   disabled?: boolean;
   className?: string;
-  textClassName?: string;
 }
 
 export function ToggleGroupItem({
@@ -48,7 +47,6 @@ export function ToggleGroupItem({
   children,
   disabled = false,
   className,
-  textClassName,
 }: ToggleGroupItemProps) {
   const rootContext = ToggleGroupPrimitive.useRootContext();
   const pressed = ToggleGroupPrimitive.utils.getIsSelected(rootContext.value, value);
@@ -64,10 +62,7 @@ export function ToggleGroupItem({
         className
       )}
     >
-      <Text
-        className={cn(pressed ? 'text-primary-foreground' : 'text-foreground', textClassName)}
-        weight="medium"
-      >
+      <Text className={pressed ? 'text-primary-foreground' : 'text-foreground'} weight="medium">
         {children}
       </Text>
     </ToggleGroupPrimitive.Item>

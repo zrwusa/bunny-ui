@@ -50,22 +50,14 @@ const badgeTextVariants = cva(['font-body font-medium', c.text].join(' '), {
 
 export interface BadgeProps extends ViewProps, VariantProps<typeof badgeVariants> {
   children?: ReactNode;
-  textClassName?: string;
   textProps?: TextProps;
 }
 
-export function Badge({
-  className,
-  textClassName,
-  textProps,
-  variant,
-  children,
-  ...props
-}: BadgeProps) {
+export function Badge({ className, textProps, variant, children, ...props }: BadgeProps) {
   return (
     <View className={cn(badgeVariants({ variant }), className)} {...props}>
       {typeof children === 'string' ? (
-        <Text className={cn(badgeTextVariants({ variant }), textClassName)} {...textProps}>
+        <Text className={badgeTextVariants({ variant })} {...textProps}>
           {children}
         </Text>
       ) : (
