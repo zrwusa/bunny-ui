@@ -1,29 +1,13 @@
 import { componentRecipes } from '@bunny-ui/design-tokens';
 import { Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
 import * as React from 'react';
-import type {
-  GestureResponderEvent,
-  TextProps as RNTextProps,
-  TouchableOpacityProps,
-  ViewProps,
-} from 'react-native';
+import type { GestureResponderEvent, TouchableOpacityProps } from 'react-native';
+import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../internal/props';
 
 const { navigationHeader } = componentRecipes;
 
-type RootViewProps = React.ComponentProps<typeof View>;
-
-type SharedSlotProps = Pick<
-  ViewProps,
-  'accessibilityLabel' | 'accessibilityRole' | 'accessible' | 'testID'
-> & {
-  children?: React.ReactNode;
-  className?: string;
-};
-
-export interface NavigationHeaderProps extends RootViewProps {
+export interface NavigationHeaderProps extends PatternViewAllowedProps {
   insetTop?: number;
-  /** Reserved for safe-area composition and rare platform integration. */
-  style?: ViewProps['style'];
 }
 
 export interface NavigationHeaderComponent
@@ -52,7 +36,7 @@ const NavigationHeader = React.forwardRef<React.ElementRef<typeof View>, Navigat
 );
 NavigationHeader.displayName = 'NavigationHeader';
 
-export interface NavigationHeaderSlotProps extends SharedSlotProps {}
+export interface NavigationHeaderSlotProps extends PatternViewAllowedProps {}
 
 const NavigationHeaderLeading = React.forwardRef<
   React.ElementRef<typeof View>,
@@ -70,14 +54,7 @@ const NavigationHeaderContent = React.forwardRef<
 ));
 NavigationHeaderContent.displayName = 'NavigationHeader.Content';
 
-export interface NavigationHeaderTextProps
-  extends Pick<
-    RNTextProps,
-    'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
-  > {
-  children?: React.ReactNode;
-  className?: string;
-}
+export interface NavigationHeaderTextProps extends PatternTextAllowedProps {}
 
 const NavigationHeaderTitle = React.forwardRef<
   React.ElementRef<typeof Text>,
