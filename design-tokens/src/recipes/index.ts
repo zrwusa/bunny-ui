@@ -57,6 +57,10 @@ export const componentRecipes = {
 
 export type ComponentRecipes = typeof componentRecipes;
 
+/** Back-compat alias while consumers migrate from componentClasses to componentRecipes. */
+export const componentClasses = componentRecipes;
+export type ComponentClasses = typeof componentClasses;
+
 export type {
   AvatarRecipe,
   BadgeRecipe,

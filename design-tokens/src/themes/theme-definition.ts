@@ -66,8 +66,8 @@ import { type TabsRecipe, tabsRecipe } from '../recipes/tabs';
 import { type TextareaRecipe, textareaRecipe } from '../recipes/textarea';
 import { type ToastRecipe, toastRecipe } from '../recipes/toast';
 import { type TypographyRecipe, typographyRecipe } from '../recipes/typography';
-import type { ColorRole } from '../semantic';
-import { type ComponentSemantics, componentSemantics } from '../semantic/component-semantics';
+import type { ColorRole } from '../roles';
+import { type ComponentSemantics, componentSemantics } from '../semantics/component-semantics';
 import { type Density, type Mode, densityValues, modeNames } from './dimensions';
 // NOTE: import the resolved-themes module via a relative *file* path rather
 // than the barrel. The barrel re-exports `themeDefinitions` from this file,
@@ -102,7 +102,10 @@ export interface NonColorFoundations {
   readonly spacing: typeof spacing;
   readonly radius: typeof radii;
   readonly shadow: typeof elevation;
-  readonly motion: { readonly duration: typeof duration; readonly easing: typeof easing };
+  readonly motion: {
+    readonly duration: typeof duration;
+    readonly easing: typeof easing;
+  };
   /** Brand-owned non-color overrides layered over the base token scales. */
   readonly styleProfile: BrandStyleProfile;
   /** No `borderWidth` scale yet — mirrors spec §5 with `borderWidth?` optional. */

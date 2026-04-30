@@ -496,9 +496,25 @@ export const componentContracts: ComponentContracts = Object.freeze({
    * resolves to these tokens.
    */
   typography: Object.freeze({
-    h1: Object.freeze({ fontSize: '4xl', fontWeight: 'extrabold', tracking: 'tight' }),
-    h2: Object.freeze({ fontSize: '3xl', fontWeight: 'semibold', tracking: 'tight' }),
-    h3: Object.freeze({ fontSize: '2xl', fontWeight: 'semibold', tracking: 'tight' }),
-    h4: Object.freeze({ fontSize: 'xl', fontWeight: 'semibold', tracking: 'tight' }),
+    h1: Object.freeze({
+      fontSize: '4xl',
+      fontWeight: 'extrabold',
+      tracking: 'tight',
+    }),
+    h2: Object.freeze({
+      fontSize: '3xl',
+      fontWeight: 'semibold',
+      tracking: 'tight',
+    }),
+    h3: Object.freeze({
+      fontSize: '2xl',
+      fontWeight: 'semibold',
+      tracking: 'tight',
+    }),
+    h4: Object.freeze({
+      fontSize: 'xl',
+      fontWeight: 'semibold',
+      tracking: 'tight',
+    }),
   }),
 });

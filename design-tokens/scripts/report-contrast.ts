@@ -6,7 +6,7 @@
  */
 
 import { brandNames } from '../src/raw/palettes';
-import { largeContrastPairs, strictContrastPairs } from '../src/semantic';
+import { largeContrastPairs, strictContrastPairs } from '../src/roles';
 import { modeNames, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 

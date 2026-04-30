@@ -40,8 +40,8 @@ import {
   lineHeights,
 } from '../src/raw/typography';
 import { zIndex } from '../src/raw/z-index';
-import type { BaseRole } from '../src/semantic';
-import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/semantic';
+import type { BaseRole } from '../src/roles';
+import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/roles';
 import { type Density, type ModeName, densityValues, modeNames, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio, oklchToRgb } from './contrast';
 

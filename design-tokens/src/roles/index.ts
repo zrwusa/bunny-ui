@@ -148,18 +148,3 @@ export const largeContrastPairs = [['muted', 'muted-foreground']] as const satis
 
 /** Union — kept for any code that wants to iterate all gated pairs. */
 export const contrastPairs = [...strictContrastPairs, ...largeContrastPairs];
-export { semanticColorPairs, softInkForegroundRoles } from './color-pairs';
-export type { SemanticColorPair } from './color-pairs';
-
-/**
- * Component contracts live in semantic modules; class recipes live in
- * `../recipes` and are exported from the package root. The two stay in sync
- * because `scripts/verify.ts` cross-checks them.
- */
-export * from './scale-bridge';
-export { componentContracts } from './component-contracts';
-export type { ComponentContracts } from './component-contracts';
-export { componentClasses } from './component-classes';
-export type { ComponentClasses } from './component-classes';
-export { componentSemantics } from './component-semantics';
-export type { ComponentSemantics } from './component-semantics';

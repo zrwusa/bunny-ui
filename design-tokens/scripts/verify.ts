@@ -13,12 +13,6 @@
  * Exits non-zero on failure.
  */
 
-import { nativeThemes } from '../src/native-theme';
-import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
-import { densityStyleProfiles } from '../src/raw/density-style-profiles';
-import { brandNames, brandPalettes } from '../src/raw/palettes';
-import { fontFamilies } from '../src/raw/typography';
-import { componentRecipes as componentClasses } from '../src/recipes';
 import {
   classToDurationKey,
   classToEasingKey,
@@ -29,14 +23,16 @@ import {
   classToPx,
   classToRadiusKey,
   classToTrackingKey,
-  colorRoles,
   componentContracts,
-  largeContrastPairs,
-  semanticColorPairs,
-  softInkForegroundRoles,
-  strictContrastPairs,
-} from '../src/semantic';
-import { componentSemantics } from '../src/semantic/component-semantics';
+} from '../src/contracts';
+import { nativeThemes } from '../src/native-theme';
+import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
+import { densityStyleProfiles } from '../src/raw/density-style-profiles';
+import { brandNames, brandPalettes } from '../src/raw/palettes';
+import { fontFamilies } from '../src/raw/typography';
+import { componentRecipes as componentClasses } from '../src/recipes';
+import { colorRoles, largeContrastPairs, strictContrastPairs } from '../src/roles';
+import { componentSemantics, semanticColorPairs, softInkForegroundRoles } from '../src/semantics';
 import { densityValues, modeNames, themeDefinitions, themes } from '../src/themes';
 import { WCAG_AA_LARGE, WCAG_AA_NORMAL, contrastRatio } from './contrast';
 
@@ -1018,7 +1014,9 @@ for (const brand of brandNames) {
     if (ratio < PRIMARY_SURFACE_EXPRESSIVE_MIN) {
       fail(
         `brandRoleStrategy.${brand}.${mode}.primaryContrast`,
-        `${ratio.toFixed(2)}:1 < ${PRIMARY_SURFACE_EXPRESSIVE_MIN}:1 for strategy-defined expressive primary pair`
+        `${ratio.toFixed(
+          2
+        )}:1 < ${PRIMARY_SURFACE_EXPRESSIVE_MIN}:1 for strategy-defined expressive primary pair`
       );
     }
 
@@ -1027,7 +1025,9 @@ for (const brand of brandNames) {
     if (accentOnBackgroundRatio < WCAG_AA_NORMAL) {
       fail(
         `brandRoleStrategy.${brand}.${mode}.primaryAccentBackgroundContrast`,
-        `${accentOnBackgroundRatio.toFixed(2)}:1 < ${WCAG_AA_NORMAL}:1 for primary-accent on background`
+        `${accentOnBackgroundRatio.toFixed(
+          2
+        )}:1 < ${WCAG_AA_NORMAL}:1 for primary-accent on background`
       );
     }
     if (accentOnCardRatio < WCAG_AA_NORMAL) {
@@ -1077,7 +1077,9 @@ for (const brand of brandNames) {
       if (ratio < threshold) {
         fail(
           `contrast.${brand}.${mode}.${bg}/${fg}`,
-          `${ratio.toFixed(2)}:1 < ${threshold}:1 (${expressivePrimaryPair ? 'expressive primary surface' : 'WCAG AA normal'})`
+          `${ratio.toFixed(2)}:1 < ${threshold}:1 (${
+            expressivePrimaryPair ? 'expressive primary surface' : 'WCAG AA normal'
+          })`
         );
       }
     }

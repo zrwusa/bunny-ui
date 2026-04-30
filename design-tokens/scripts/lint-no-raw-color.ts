@@ -93,7 +93,9 @@ const COLOR_PREFIXES = [
 ];
 
 const PALETTE_PATTERN = new RegExp(
-  `\\b(${COLOR_PREFIXES.join('|')})-(${PALETTE_NAMES.join('|')})-(?:50|100|200|300|400|500|600|700|800|900|950)\\b`,
+  `\\b(${COLOR_PREFIXES.join('|')})-(${PALETTE_NAMES.join(
+    '|'
+  )})-(?:50|100|200|300|400|500|600|700|800|900|950)\\b`,
   'g'
 );
 

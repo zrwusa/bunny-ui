@@ -1,4 +1,4 @@
-import type { BaseRole } from './index';
+import type { BaseRole } from '../roles';
 
 /**
  * Approved semantic foreground/background pairings.

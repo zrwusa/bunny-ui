@@ -22,7 +22,7 @@ import {
   dangerPalette,
   intentPalettes,
 } from '../raw/palettes';
-import { type ColorRole, colorRoles } from '../semantic';
+import { type ColorRole, colorRoles } from '../roles';
 import { type ModeName, modeNames } from './dimensions';
 
 export type ThemeColors = Record<ColorRole, string>;
@@ -231,7 +231,10 @@ function primaryStrategyRefs(
     primary: { scale: 'brand', step: strategy.surfaceStep },
     'primary-foreground': { scale: 'neutral', step: strategy.foregroundStep },
     'primary-accent': { scale: 'brand', step: strategy.accentStep },
-    'brand-chrome-foreground': { scale: 'neutral', step: strategy.chromeForegroundStep },
+    'brand-chrome-foreground': {
+      scale: 'neutral',
+      step: strategy.chromeForegroundStep,
+    },
     'primary-hover': { scale: 'brand', step: strategy.hoverStep },
     'primary-active': { scale: 'brand', step: strategy.activeStep },
     'primary-disabled': { scale: 'brand', step: strategy.disabledStep },

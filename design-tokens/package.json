@@ -7,12 +7,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./raw": "./src/raw/index.ts",
-    "./semantic": "./src/semantic/index.ts",
     "./themes": "./src/themes/index.ts",
     "./native-theme": "./src/native-theme.ts",
     "./native-theme.css": "./src/native-theme.css",
     "./tailwind-preset": "./src/tailwind-preset.ts",
-    "./theme.css": "./src/theme.css"
+    "./theme.css": "./src/theme.css",
+    "./roles": "./src/roles/index.ts",
+    "./semantics": "./src/semantics/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./generated": "./src/generated/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
