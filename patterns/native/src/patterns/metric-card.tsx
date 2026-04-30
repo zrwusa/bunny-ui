@@ -1,24 +1,15 @@
 import { Badge, type BadgeProps, Card, Text, View } from '@bunny-ui/ui-native';
 import { cn } from '@bunny-ui/ui-native';
-import type { ReactNode } from 'react';
-import type { TextProps, ViewProps } from 'react-native';
+import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../internal/props';
 
-type PatternTextAllowedProps = Pick<
-  TextProps,
-  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
->;
-
-export interface MetricCardProps extends ViewProps {}
-export interface MetricCardTextProps extends PatternTextAllowedProps {
-  children?: ReactNode;
-  className?: string;
-}
+export interface MetricCardProps extends PatternViewAllowedProps {}
+export interface MetricCardTextProps extends PatternTextAllowedProps {}
 export interface MetricCardTrendProps extends BadgeProps {}
 
 function Root({ className, ...props }: MetricCardProps) {
   return <Card className={cn('gap-3', className)} {...props} />;
 }
-function Header({ className, ...props }: ViewProps) {
+function Header({ className, ...props }: PatternViewAllowedProps) {
   return (
     <View className={cn('flex-row items-start justify-between gap-3', className)} {...props} />
   );

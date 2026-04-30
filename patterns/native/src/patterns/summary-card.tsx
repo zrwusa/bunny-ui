@@ -1,24 +1,15 @@
 import { Badge, type BadgeProps, Card, Text, View } from '@bunny-ui/ui-native';
 import { cn } from '@bunny-ui/ui-native';
-import type { ReactNode } from 'react';
-import type { TextProps, ViewProps } from 'react-native';
+import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../internal/props';
 
-type SummaryCardTextAllowedProps = Pick<
-  TextProps,
-  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
->;
-
-export interface SummaryCardProps extends ViewProps {}
-export interface SummaryCardTextProps extends SummaryCardTextAllowedProps {
-  children?: ReactNode;
-  className?: string;
-}
+export interface SummaryCardProps extends PatternViewAllowedProps {}
+export interface SummaryCardTextProps extends PatternTextAllowedProps {}
 export interface SummaryCardTagProps extends BadgeProps {}
 
 function Root({ className, ...props }: SummaryCardProps) {
   return <Card className={cn('gap-4', className)} {...props} />;
 }
-function Header({ className, ...props }: ViewProps) {
+function Header({ className, ...props }: PatternViewAllowedProps) {
   return <View className={cn('gap-2', className)} {...props} />;
 }
 function Title({ className, ...props }: SummaryCardTextProps) {
@@ -32,10 +23,10 @@ function Title({ className, ...props }: SummaryCardTextProps) {
 function Description({ className, ...props }: SummaryCardTextProps) {
   return <Text className={cn('font-body text-sm text-muted-foreground', className)} {...props} />;
 }
-function Section({ className, ...props }: ViewProps) {
+function Section({ className, ...props }: PatternViewAllowedProps) {
   return <View className={cn('gap-2', className)} {...props} />;
 }
-function Tags({ className, ...props }: ViewProps) {
+function Tags({ className, ...props }: PatternViewAllowedProps) {
   return <View className={cn('flex-row flex-wrap gap-2', className)} {...props} />;
 }
 function Tag({ variant = 'secondary', ...props }: SummaryCardTagProps) {

@@ -1,22 +1,16 @@
 import { Badge, type BadgeProps, Card, Pressable, Text, View } from '@bunny-ui/ui-native';
 import { cn } from '@bunny-ui/ui-native';
-import type { ReactNode } from 'react';
-import type { PressableProps, TextProps, ViewProps } from 'react-native';
+import type {
+  PatternPressableAllowedProps,
+  PatternTextAllowedProps,
+  PatternViewAllowedProps,
+} from '../internal/props';
 
-export interface SelectableCardProps extends PressableProps {
-  children?: ReactNode;
+export interface SelectableCardProps extends PatternPressableAllowedProps {
   selected?: boolean;
   disabled?: boolean;
 }
-type SelectableCardTextAllowedProps = Pick<
-  TextProps,
-  'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
->;
-
-export interface SelectableCardTextProps extends SelectableCardTextAllowedProps {
-  children?: ReactNode;
-  className?: string;
-}
+export interface SelectableCardTextProps extends PatternTextAllowedProps {}
 export interface SelectableCardBadgeProps extends BadgeProps {}
 
 function Root({ className, selected = false, disabled = false, ...props }: SelectableCardProps) {
@@ -45,7 +39,7 @@ function Root({ className, selected = false, disabled = false, ...props }: Selec
     </Pressable>
   );
 }
-function Header({ className, ...props }: ViewProps) {
+function Header({ className, ...props }: PatternViewAllowedProps) {
   return (
     <View className={cn('flex-row items-start justify-between gap-3', className)} {...props} />
   );
@@ -64,7 +58,7 @@ function Description({ className, ...props }: SelectableCardTextProps) {
 function BadgeSlot({ variant = 'secondary', ...props }: SelectableCardBadgeProps) {
   return <Badge variant={variant} {...props} />;
 }
-function Indicator({ className, ...props }: ViewProps) {
+function Indicator({ className, ...props }: PatternViewAllowedProps) {
   return (
     <View aria-hidden className={cn('size-3 rounded-full bg-current', className)} {...props} />
   );
