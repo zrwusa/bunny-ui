@@ -109,10 +109,6 @@ export interface ButtonProps
   asChild?: boolean;
   className?: string;
   fullWidth?: boolean;
-  /** Override classes on the internal label Text. */
-  labelClassName?: string;
-  /** Back-compat alias for legacy @vfh/ui-native Button. */
-  textClassName?: string;
 }
 
 function renderButtonChildren(children: ReactNode, labelClass: string) {
@@ -145,8 +141,6 @@ function renderButtonChildren(children: ReactNode, labelClass: string) {
 
 export function Button({
   className,
-  labelClassName,
-  textClassName,
   variant,
   size,
   fullWidth = false,
@@ -156,7 +150,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Pressable : Pressable;
-  const labelClass = cn(buttonLabelVariants({ variant, size }), labelClassName, textClassName);
+  const labelClass = cn(buttonLabelVariants({ variant, size }));
   const rendered = renderButtonChildren(children, labelClass);
 
   return (
