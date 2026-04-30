@@ -125,9 +125,9 @@ const SKIP_DIRS = new Set([
 /** Files whose business is *defining* the palette — the rule does not apply. */
 const ALLOW_PATHS = [
   'packages/bunny-ui/design-tokens/',
-  'packages/bunny-ui/ui/web/scripts/verify-primitives.ts',
-  'packages/bunny-ui/ui/web/scripts/verify-primitive-render.ts',
-  'packages/bunny-ui/ui/native/scripts/verify-primitives.ts',
+  'packages/bunny-ui/web/scripts/verify-primitives.ts',
+  'packages/bunny-ui/web/scripts/verify-primitive-render.ts',
+  'packages/bunny-ui/native/scripts/verify-primitives.ts',
 ];
 
 interface Violation {
@@ -276,8 +276,8 @@ function resolveTargets(args: string[]): string[] {
     return [
       'apps/bunny-ui-web-demo',
       'apps/bunny-ui-native-demo',
-      'packages/bunny-ui/patterns/web',
-      'packages/bunny-ui/patterns/native',
+      'packages/bunny-ui/web-patterns',
+      'packages/bunny-ui/native-patterns',
     ].map((p) => resolve(REPO_ROOT, p));
   }
   return args.map((p) => resolve(REPO_ROOT, p));

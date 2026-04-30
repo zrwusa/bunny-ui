@@ -31,8 +31,8 @@ const SKIP_DIRS = new Set([
 
 const ALLOW_PATHS = [
   'packages/bunny-ui/design-tokens/',
-  'packages/bunny-ui/ui/web/',
-  'packages/bunny-ui/ui/native/',
+  'packages/bunny-ui/web/',
+  'packages/bunny-ui/native/',
 ];
 
 const LAYOUT_PREFIXES = [
@@ -242,8 +242,8 @@ function resolveTargets(args: string[]): string[] {
     return [
       'apps/bunny-ui-web-demo',
       'apps/bunny-ui-native-demo',
-      'packages/bunny-ui/patterns/web',
-      'packages/bunny-ui/patterns/native',
+      'packages/bunny-ui/web-patterns',
+      'packages/bunny-ui/native-patterns',
     ].map((p) => resolve(REPO_ROOT, p));
   }
   return args.map((p) => resolve(REPO_ROOT, p));
