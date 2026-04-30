@@ -1,14 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type ReactNode, createContext, useContext, useMemo, useState } from 'react';
-import {
-  Pressable,
-  type PressableProps,
-  Text,
-  type TextProps,
-  View,
-  type ViewProps,
-} from 'react-native';
+import type { PressableProps, TextProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.tabs;
 

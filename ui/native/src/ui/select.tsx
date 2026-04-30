@@ -1,7 +1,7 @@
 import * as SelectPrimitive from '@rn-primitives/select';
 import * as React from 'react';
-import { Pressable, TouchableOpacity, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, TouchableOpacity, View } from '../primitives';
 import { Text } from './text';
 
 const Select = SelectPrimitive.Root;

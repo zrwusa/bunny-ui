@@ -1,7 +1,7 @@
 import * as CollapsiblePrimitive from '@rn-primitives/collapsible';
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Text, View } from '../primitives';
 
 interface CollapsibleProps {
   children: ReactNode;

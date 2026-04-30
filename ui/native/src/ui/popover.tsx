@@ -1,7 +1,7 @@
 import * as PopoverPrimitive from '@rn-primitives/popover';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 
 interface PopoverProps {
   children: ReactNode;

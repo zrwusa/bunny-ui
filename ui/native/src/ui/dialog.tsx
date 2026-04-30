@@ -2,8 +2,9 @@ import { componentClasses } from '@bunny-ui/design-tokens';
 import * as DialogPrimitive from '@rn-primitives/dialog';
 import { PortalHost } from '@rn-primitives/portal';
 import type { ComponentProps, ReactNode } from 'react';
-import { Pressable, Text, View, type ViewProps } from 'react-native';
+import type { ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.dialog;
 

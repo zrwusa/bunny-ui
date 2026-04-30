@@ -1,7 +1,7 @@
 import * as ContextMenuPrimitive from '@rn-primitives/context-menu';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 import { Text } from './text';
 
 interface ContextMenuProps {

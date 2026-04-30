@@ -1,8 +1,9 @@
 import { elevation } from '@bunny-ui/design-tokens';
 import * as AccordionPrimitive from '@rn-primitives/accordion';
 import * as React from 'react';
-import { StyleSheet, View, type ViewProps } from 'react-native';
+import { StyleSheet, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { View } from '../primitives';
 import { Text } from './text';
 
 const DEFAULT_ITEM_VALUE = 'default';

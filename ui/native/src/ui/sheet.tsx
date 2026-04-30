@@ -1,7 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type ReactNode, createContext, useContext, useState } from 'react';
-import { Modal, Text, type TextProps, View, type ViewProps } from 'react-native';
+import { Modal, type TextProps, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { Text, View } from '../primitives';
 import { Button, type ButtonProps } from './button';
 
 const c = componentClasses.sheet;

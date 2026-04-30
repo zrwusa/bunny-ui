@@ -1,8 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { useState } from 'react';
-import { type PressableProps, Text, View, type ViewProps } from 'react-native';
+import type { PressableProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
-import { Pressable } from '../primitives';
+import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.checkbox;
 

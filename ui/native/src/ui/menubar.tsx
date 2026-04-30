@@ -1,8 +1,8 @@
 import * as MenubarPrimitive from '@rn-primitives/menubar';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 import { Text } from './text';
 
 interface MenubarProps {

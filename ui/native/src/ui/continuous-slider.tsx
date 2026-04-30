@@ -5,8 +5,9 @@ import {
   elevation,
 } from '@bunny-ui/design-tokens';
 import * as React from 'react';
-import { TouchableOpacity, View, type ViewProps } from 'react-native';
+import { TouchableOpacity, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { View } from '../primitives';
 import { Text } from './text';
 
 export interface SliderMark {

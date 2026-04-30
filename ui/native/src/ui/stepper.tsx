@@ -1,5 +1,6 @@
-import { TouchableOpacity, View, type ViewProps } from 'react-native';
+import { TouchableOpacity, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { View } from '../primitives';
 import { Text } from './text';
 
 export interface StepperProps extends ViewProps {

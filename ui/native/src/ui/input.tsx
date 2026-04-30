@@ -1,7 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
-import { TextInput, type TextInputProps, View, type ViewProps } from 'react-native';
+import type { TextInputProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { TextInput, View } from '../primitives';
 import { useTheme } from '../theme';
 
 const c = componentClasses.input;

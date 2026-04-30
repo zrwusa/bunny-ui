@@ -1,7 +1,7 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import type { ViewProps } from 'react-native';
-import { View } from 'react-native';
 import { cn } from '../internal/cn';
+import { View } from '../primitives';
 
 const c = componentClasses.separator;
 

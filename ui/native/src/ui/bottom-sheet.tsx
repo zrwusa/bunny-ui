@@ -1,6 +1,7 @@
 import * as React from 'react';
-import { Animated, Dimensions, Modal, Pressable, View, type ViewProps } from 'react-native';
+import { Animated, Dimensions, Modal, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 import { useTheme } from '../theme';
 import { Text, type TextProps } from './text';
 

@@ -1,7 +1,7 @@
 import * as TooltipPrimitive from '@rn-primitives/tooltip';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 
 interface TooltipProps {
   children: ReactNode;

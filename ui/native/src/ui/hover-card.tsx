@@ -1,7 +1,7 @@
 import * as HoverCardPrimitive from '@rn-primitives/hover-card';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
 import { cn } from '../internal/cn';
+import { Pressable, View } from '../primitives';
 
 interface HoverCardProps {
   children: ReactNode;

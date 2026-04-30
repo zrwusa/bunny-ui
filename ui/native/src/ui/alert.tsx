@@ -1,7 +1,8 @@
 import { type VariantProps, cva } from 'class-variance-authority';
 import * as React from 'react';
-import { View, type ViewProps } from 'react-native';
+import type { ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
+import { View } from '../primitives';
 import { Text, type TextProps } from './text';
 
 const alertVariants = cva('w-full rounded-2xl border px-4 py-3', {

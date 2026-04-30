@@ -1,8 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import type { ReactNode } from 'react';
-import { type PressableProps, Text, type TextProps, View, type ViewProps } from 'react-native';
+import type { PressableProps, TextProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
-import { Pressable } from '../primitives';
+import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.listItem;
 
