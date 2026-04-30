@@ -4,7 +4,7 @@
  *
  * Why this layer exists
  * ---------------------
- * `docs/architecture/ui-system-architecture/design-tokens-and-theme-architecture.md` §5
+ * `docs/architecture/ui-system-architecture/contracts/token-theme-layers.md` §5
  * specifies that "every official theme must be formalized as a governed input
  * definition" with explicit `meta`, `foundations`, `semantics`, and `recipes`
  * fields. The verifier asserts every brand provides each.

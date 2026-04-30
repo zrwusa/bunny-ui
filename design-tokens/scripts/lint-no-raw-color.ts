@@ -2,7 +2,7 @@
  * `no-raw-tailwind-color` — authoring-time gate for app and product-ui code.
  *
  * The dev-mode `assertGovernedProps` scanner (see
- * `runtime-enforcement.md`) catches violations at render time, but only on
+ * `contracts/runtime-governance.md`) catches violations at render time, but only on
  * code paths a developer actually executes. This script is the static
  * complement: it walks every `.ts`/`.tsx` file under a target tree and
  * flags raw Tailwind palette classes and hex / rgb / hsl color literals

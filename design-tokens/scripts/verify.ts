@@ -825,7 +825,7 @@ for (const tag of headingTags) {
 
 // 9. **ThemeDefinition completeness.** Every brand must produce a typed
 // ThemeDefinition with meta + foundations + semantics + recipes. The
-// architecture spec (`design-tokens-and-theme-architecture.md` §5) requires
+// architecture spec (`contracts/token-theme-layers.md` §5) requires
 // each brand to formalize these explicitly — the verifier asserts the shape
 // at runtime so a brand can't silently ship a half-built definition.
 const REQUIRED_RECIPE_KEYS = [

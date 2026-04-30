@@ -1,7 +1,7 @@
 /**
  * Theme dimensions — Layer 3 of the contract stack.
  *
- * Per `docs/architecture/ui-system-architecture/design-tokens-and-theme-architecture.md` §3.3,
+ * Per `docs/architecture/ui-system-architecture/contracts/token-theme-layers.md` §3.3,
  * approved theme dimensions are:
  *
  *   - `brand`     required

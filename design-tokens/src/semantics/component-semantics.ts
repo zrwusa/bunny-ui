@@ -1,7 +1,7 @@
 /**
  * Component semantic tokens — Layer 4 of the contract stack.
  *
- * Per `docs/architecture/ui-system-architecture/design-tokens-and-theme-architecture.md` §3.4,
+ * Per `docs/architecture/ui-system-architecture/contracts/token-theme-layers.md` §3.4,
  * global semantics alone are not enough for full re-skinning. Theme-critical
  * components need dedicated semantic surfaces such as `button.primary.bg` /
  * `button.primary.fg` / `dialog.overlay.bg`, so a brand can change a button's
