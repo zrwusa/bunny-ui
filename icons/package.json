@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./native": "./src/native/index.tsx",
-    "./web": "./src/web/index.ts"
+    "./web": "./src/web/index.ts",
+    "./native/health-icons": "./src/native/health-icons.tsx",
+    "./native/stippled-circle": "./src/native/stippled-circle.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -17,7 +19,9 @@
     "react-native": "^0.81.0"
   },
   "dependencies": {
-    "@expo/vector-icons": "^15.1.1"
+    "@expo/vector-icons": "^15.1.1",
+    "@bunny-ui/design-tokens": "workspace:*",
+    "react-native-svg": "15.12.1"
   },
   "devDependencies": {
     "@types/react": "^19.0.6",
