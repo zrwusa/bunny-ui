@@ -25,7 +25,12 @@ export function OnboardingHeader({
       style={style}
       {...props}
     >
-      <Text align="center" size="xl" weight="semibold" tone={inverse ? 'inverse' : 'default'}>
+      <Text
+        className="text-center"
+        size="xl"
+        weight="semibold"
+        tone={inverse ? 'inverse' : 'default'}
+      >
         {title}
       </Text>
     </View>

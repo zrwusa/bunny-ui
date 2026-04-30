@@ -60,8 +60,7 @@ const NavigationHeaderTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <Text
     ref={ref}
-    className={cn(navigationHeader.title, className)}
-    align="center"
+    className={cn(navigationHeader.title, 'text-center', className)}
     size="lg"
     weight="semibold"
     {...props}
@@ -80,8 +79,7 @@ const NavigationHeaderSubtitle = React.forwardRef<
   return (
     <Text
       ref={ref}
-      className={cn(navigationHeader.subtitle, className)}
-      align="center"
+      className={cn(navigationHeader.subtitle, 'text-center', className)}
       size="xs"
       {...props}
     >

@@ -75,6 +75,8 @@ export {
   type TabsContentProps,
 } from './ui/tabs';
 export { Text, textVariants, type TextProps } from './ui/text';
+export { Heading, type HeadingLevel, type HeadingProps } from './ui/heading';
+export { Screen, type ScreenProps } from './ui/screen';
 export { Textarea, textareaVariants, type TextareaProps } from './ui/textarea';
 export {
   Toast,
@@ -94,9 +96,6 @@ export {
   Image,
   Modal,
   KeyboardAvoidingView,
-  Heading,
-  type HeadingProps,
-  Screen,
 } from './primitives';
 
 // Legacy parity exports governed by bunny-ui wrappers.

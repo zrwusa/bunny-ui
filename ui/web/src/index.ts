@@ -87,6 +87,8 @@ export {
   type TabsTriggerProps,
   type TabsContentProps,
 } from './ui/tabs';
+export { Heading, type HeadingLevel, type HeadingProps } from './ui/heading';
+export { Page, type PageProps } from './ui/page';
 export { Textarea, textareaVariants, type TextareaProps } from './ui/textarea';
 export {
   Toast,
@@ -103,9 +105,6 @@ export {
   Div,
   Span,
   P,
-  Heading,
-  type HeadingProps,
-  Page,
   Header,
   Footer,
   Main,

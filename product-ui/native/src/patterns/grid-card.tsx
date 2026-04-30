@@ -37,11 +37,11 @@ export function GridCard({
         <CardContent className="min-h-32 items-center justify-center gap-2 p-3">
           {badge ? <View className="absolute right-3 top-3 z-10">{badge}</View> : null}
           {icon ? <View className="min-h-12 items-center justify-center">{icon}</View> : null}
-          <Text align="center" size="sm" weight="semibold">
+          <Text className="text-center" size="sm" weight="semibold">
             {title}
           </Text>
           {description ? (
-            <Text align="center" size="sm" tone="secondary">
+            <Text className="text-center" size="sm" tone="secondary">
               {description}
             </Text>
           ) : null}

@@ -113,11 +113,10 @@ export interface BottomSheetTitleProps extends TextProps {}
 export const BottomSheetTitle = React.forwardRef<
   React.ElementRef<typeof Text>,
   BottomSheetTitleProps
->(({ className, align = 'center', size = 'lg', weight = 'semibold', ...props }, ref) => (
+>(({ className, size = 'lg', weight = 'semibold', ...props }, ref) => (
   <Text
     ref={ref}
-    className={cn('px-4', className)}
-    align={align}
+    className={cn('px-4 text-center', className)}
     size={size}
     weight={weight}
     {...props}
@@ -129,8 +128,8 @@ export interface BottomSheetDescriptionProps extends TextProps {}
 export const BottomSheetDescription = React.forwardRef<
   React.ElementRef<typeof Text>,
   BottomSheetDescriptionProps
->(({ className, align = 'center', tone = 'secondary', ...props }, ref) => (
-  <Text ref={ref} className={cn('px-4', className)} align={align} tone={tone} {...props} />
+>(({ className, tone = 'secondary', ...props }, ref) => (
+  <Text ref={ref} className={cn('px-4 text-center', className)} tone={tone} {...props} />
 ));
 BottomSheetDescription.displayName = 'BottomSheetDescription';
 

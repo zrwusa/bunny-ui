@@ -13,8 +13,9 @@
  * Run via `pnpm --filter @bunny-ui/ui-web verify` (chained after
  * verify-primitives.ts).
  */
-import { Div, Heading, P, Span } from '../src/primitives';
+import { Div, P, Span } from '../src/primitives';
 import { __resetGovernedPropsMemory } from '../src/primitives';
+import { Heading } from '../src/ui/heading';
 
 interface RenderCase {
   name: string;
