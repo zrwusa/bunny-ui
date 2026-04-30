@@ -1,59 +1,112 @@
+import { componentRecipes } from '@bunny-ui/design-tokens';
 import { Text, View, cn } from '@bunny-ui/ui-native';
-import type React from 'react';
-import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
+import * as React from 'react';
+import type { TextProps, ViewProps } from 'react-native';
 
-export interface ProductHeaderProps extends ViewProps {
-  title: string;
-  subtitle?: string;
-  leftSlot?: React.ReactNode;
-  rightSlot?: React.ReactNode;
-  topInset?: number;
-  style?: StyleProp<ViewStyle>;
-  titleClassName?: string;
-  subtitleClassName?: string;
+const { navigationHeader } = componentRecipes;
+
+export interface NavigationHeaderProps extends ViewProps {
+  insetTop?: number;
 }
 
-export function ProductHeader({
-  title,
-  subtitle,
-  leftSlot,
-  rightSlot,
-  topInset,
-  className,
-  style,
-  titleClassName,
-  subtitleClassName,
-  ...props
-}: ProductHeaderProps) {
-  return (
+export interface NavigationHeaderComponent
+  extends React.ForwardRefExoticComponent<
+    NavigationHeaderProps & React.RefAttributes<React.ElementRef<typeof View>>
+  > {
+  Leading: typeof NavigationHeaderLeading;
+  Content: typeof NavigationHeaderContent;
+  Title: typeof NavigationHeaderTitle;
+  Subtitle: typeof NavigationHeaderSubtitle;
+  Trailing: typeof NavigationHeaderTrailing;
+}
+
+const NavigationHeader = React.forwardRef<React.ElementRef<typeof View>, NavigationHeaderProps>(
+  ({ children, className, insetTop, style, ...props }, ref) => (
     <View
-      className={cn('bg-primary shadow-2', className)}
-      style={[topInset == null ? undefined : { paddingTop: topInset }, style]}
+      ref={ref}
+      className={cn(navigationHeader.root, className)}
+      style={[insetTop == null ? undefined : { paddingTop: insetTop }, style]}
       {...props}
     >
-      <View className="min-h-14 flex-row items-center justify-between px-6 py-2">
-        {leftSlot ?? <View className="h-10 w-10" />}
-        <View className="flex-1 items-center justify-center px-2">
-          <Text
-            className={cn('text-primary-foreground', titleClassName)}
-            align="center"
-            size="lg"
-            weight="semibold"
-          >
-            {title}
-          </Text>
-          {subtitle ? (
-            <Text
-              className={cn('text-primary-foreground', subtitleClassName)}
-              align="center"
-              size="xs"
-            >
-              {subtitle}
-            </Text>
-          ) : null}
-        </View>
-        {rightSlot ?? <View className="h-10 w-10" />}
-      </View>
+      <View className={navigationHeader.bar}>{children}</View>
     </View>
+  )
+);
+NavigationHeader.displayName = 'NavigationHeader';
+
+export interface NavigationHeaderSlotProps extends ViewProps {}
+
+const NavigationHeaderLeading = React.forwardRef<
+  React.ElementRef<typeof View>,
+  NavigationHeaderSlotProps
+>(({ className, ...props }, ref) => (
+  <View ref={ref} className={cn(navigationHeader.slot, className)} {...props} />
+));
+NavigationHeaderLeading.displayName = 'NavigationHeader.Leading';
+
+const NavigationHeaderContent = React.forwardRef<
+  React.ElementRef<typeof View>,
+  NavigationHeaderSlotProps
+>(({ className, ...props }, ref) => (
+  <View ref={ref} className={cn(navigationHeader.content, className)} {...props} />
+));
+NavigationHeaderContent.displayName = 'NavigationHeader.Content';
+
+export interface NavigationHeaderTextProps extends TextProps {}
+
+const NavigationHeaderTitle = React.forwardRef<
+  React.ElementRef<typeof Text>,
+  NavigationHeaderTextProps
+>(({ className, ...props }, ref) => (
+  <Text
+    ref={ref}
+    className={cn(navigationHeader.title, className)}
+    align="center"
+    size="lg"
+    weight="semibold"
+    {...props}
+  />
+));
+NavigationHeaderTitle.displayName = 'NavigationHeader.Title';
+
+const NavigationHeaderSubtitle = React.forwardRef<
+  React.ElementRef<typeof Text>,
+  NavigationHeaderTextProps
+>(({ children, className, ...props }, ref) => {
+  if (children == null) {
+    return null;
+  }
+
+  return (
+    <Text
+      ref={ref}
+      className={cn(navigationHeader.subtitle, className)}
+      align="center"
+      size="xs"
+      {...props}
+    >
+      {children}
+    </Text>
   );
-}
+});
+NavigationHeaderSubtitle.displayName = 'NavigationHeader.Subtitle';
+
+const NavigationHeaderTrailing = React.forwardRef<
+  React.ElementRef<typeof View>,
+  NavigationHeaderSlotProps
+>(({ className, ...props }, ref) => (
+  <View ref={ref} className={cn(navigationHeader.slot, className)} {...props} />
+));
+NavigationHeaderTrailing.displayName = 'NavigationHeader.Trailing';
+
+Object.assign(NavigationHeader, {
+  Leading: NavigationHeaderLeading,
+  Content: NavigationHeaderContent,
+  Title: NavigationHeaderTitle,
+  Subtitle: NavigationHeaderSubtitle,
+  Trailing: NavigationHeaderTrailing,
+});
+
+const NavigationHeaderWithParts = NavigationHeader as NavigationHeaderComponent;
+
+export { NavigationHeaderWithParts as NavigationHeader };

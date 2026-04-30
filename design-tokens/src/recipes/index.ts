@@ -21,6 +21,7 @@ import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
 import { type InputRecipe, inputRecipe } from './input';
 import { type ListItemRecipe, listItemRecipe } from './list-item';
+import { type NavigationHeaderRecipe, navigationHeaderRecipe } from './navigation-header';
 import { type RadioGroupRecipe, radioGroupRecipe } from './radio-group';
 import { type SeparatorRecipe, separatorRecipe } from './separator';
 import { type SheetRecipe, sheetRecipe } from './sheet';
@@ -42,6 +43,7 @@ export const componentRecipes = {
   field: fieldRecipe,
   input: inputRecipe,
   listItem: listItemRecipe,
+  navigationHeader: navigationHeaderRecipe,
   radioGroup: radioGroupRecipe,
   separator: separatorRecipe,
   sheet: sheetRecipe,
@@ -66,6 +68,7 @@ export type {
   FieldRecipe,
   InputRecipe,
   ListItemRecipe,
+  NavigationHeaderRecipe,
   RadioGroupRecipe,
   SeparatorRecipe,
   SheetRecipe,
@@ -88,6 +91,7 @@ export {
   fieldRecipe,
   inputRecipe,
   listItemRecipe,
+  navigationHeaderRecipe,
   radioGroupRecipe,
   separatorRecipe,
   sheetRecipe,
