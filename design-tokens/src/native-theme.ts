@@ -1,5 +1,5 @@
 /**
- * Runtime theme object consumed via `useTheme()` in @bunny-ui/ui-native.
+ * Runtime theme object consumed via `useTheme()` in @bunny-ui/native.
  *
  * Primary styling is className (NativeWind). This object exists as an escape hatch
  * for scenarios where class styling cannot reach:

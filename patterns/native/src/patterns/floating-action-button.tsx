@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, cn } from '@bunny-ui/ui-native';
+import { Text, TouchableOpacity, cn } from '@bunny-ui/native';
 import type React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 

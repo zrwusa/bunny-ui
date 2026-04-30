@@ -10,7 +10,7 @@
  * We capture `console.warn` and assert the expected warnings appear. No
  * react-dom dependency required.
  *
- * Run via `pnpm --filter @bunny-ui/ui-web verify` (chained after
+ * Run via `pnpm --filter @bunny-ui/web verify` (chained after
  * verify-primitives.ts).
  */
 import { Div, P, Span } from '../src/primitives';

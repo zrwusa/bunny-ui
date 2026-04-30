@@ -1,5 +1,5 @@
-import { Button, type ButtonProps, Div } from '@bunny-ui/ui-web';
-import { cn } from '@bunny-ui/ui-web';
+import { Button, type ButtonProps, Div } from '@bunny-ui/web';
+import { cn } from '@bunny-ui/web';
 import type { ComponentProps } from 'react';
 
 export interface ActionBarProps extends ComponentProps<typeof Div> {}

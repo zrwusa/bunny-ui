@@ -1,4 +1,4 @@
-import { Card, CardContent, Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
+import { Card, CardContent, Text, TouchableOpacity, View, cn } from '@bunny-ui/native';
 import type React from 'react';
 import type { ViewStyle } from 'react-native';
 

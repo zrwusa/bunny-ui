@@ -21,7 +21,7 @@ import {
 /**
  * Web ThemeProvider — owns (brand, mode) state, syncs to <html> attributes.
  *
- * Parallel to @bunny-ui/ui-native's ThemeProvider with the same public API
+ * Parallel to @bunny-ui/native's ThemeProvider with the same public API
  * but pure-DOM internals (no React Native dependency). CSS variable
  * resolution happens via the theme.css selectors:
  *

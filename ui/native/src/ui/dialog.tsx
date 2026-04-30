@@ -9,7 +9,7 @@ import { Pressable, Text, View } from '../primitives';
 const c = componentClasses.dialog;
 
 /**
- * Dialog — native counterpart of `@bunny-ui/ui-web`'s Dialog.
+ * Dialog — native counterpart of `@bunny-ui/web`'s Dialog.
  *
  * Same surface tokens (overlay = `bg-foreground/50`, content = `bg-popover`)
  * and same geometry source (`componentClasses.dialog`). The close affordance

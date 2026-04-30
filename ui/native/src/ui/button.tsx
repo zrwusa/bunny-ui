@@ -9,7 +9,7 @@ import { Pressable, Text, View } from '../primitives';
 const c = componentClasses.button;
 
 /**
- * Visual contract for Button — native counterpart of `@bunny-ui/ui-web`'s Button.
+ * Visual contract for Button — native counterpart of `@bunny-ui/web`'s Button.
  *
  * Geometry pulled from `componentClasses.button`, the same map the web Button
  * reads. Because both platforms reference one source, scaling tokens (e.g.

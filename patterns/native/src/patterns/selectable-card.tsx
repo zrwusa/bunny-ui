@@ -1,5 +1,5 @@
-import { Badge, type BadgeProps, Card, Pressable, Text, View } from '@bunny-ui/ui-native';
-import { cn } from '@bunny-ui/ui-native';
+import { Badge, type BadgeProps, Card, Pressable, Text, View } from '@bunny-ui/native';
+import { cn } from '@bunny-ui/native';
 import type {
   PatternPressableAllowedProps,
   PatternTextAllowedProps,

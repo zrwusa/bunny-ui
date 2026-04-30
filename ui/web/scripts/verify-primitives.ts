@@ -3,7 +3,7 @@
  *
  * Strategy: feed `assertGovernedProps` a known-bad / known-good corpus,
  * capture `console.warn`, and assert each case produces the expected count
- * (and substrings) of warnings. Run via `pnpm --filter @bunny-ui/ui-web verify`.
+ * (and substrings) of warnings. Run via `pnpm --filter @bunny-ui/web verify`.
  *
  * We import directly from `assert-governed-props.ts` rather than the
  * primitives barrel — the barrel transitively imports React, and we have no

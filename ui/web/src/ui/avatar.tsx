@@ -13,7 +13,7 @@ const c = componentClasses.avatar;
  * exactly one place (the contract) and the rest of the system follows.
  *
  * Fallback text size is auto-linked to the avatar size via Context — same
- * API as `@bunny-ui/ui-native`'s Avatar.
+ * API as `@bunny-ui/native`'s Avatar.
  */
 const avatarVariants = cva(
   ['relative flex shrink-0 overflow-hidden bg-muted', c.radius].join(' '),

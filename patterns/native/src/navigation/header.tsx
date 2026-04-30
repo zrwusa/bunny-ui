@@ -1,5 +1,5 @@
 import { componentRecipes } from '@bunny-ui/design-tokens';
-import { Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
+import { Text, TouchableOpacity, View, cn } from '@bunny-ui/native';
 import * as React from 'react';
 import type { GestureResponderEvent, TouchableOpacityProps } from 'react-native';
 import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../internal/props';

@@ -1,11 +1,11 @@
 /**
  * bunny-ui-native host primitive gateway — drop-in replacements for the
  * most-used React Native host components. Switching the import source from
- * `'react-native'` to `'@bunny-ui/ui-native'` gains style governance and
+ * `'react-native'` to `'@bunny-ui/native'` gains style governance and
  * nothing else.
  *
  *   import { View, Text } from 'react-native';            // ungoverned
- *   import { View, Text } from '@bunny-ui/ui-native';     // governed host gateway
+ *   import { View, Text } from '@bunny-ui/native';     // governed host gateway
  *
  * Each host primitive does three things and only three things:
  *   1. Dev-mode governance scan — flags arbitrary-value classes, hex colors,

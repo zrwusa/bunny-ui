@@ -8,7 +8,7 @@ import { useTheme } from '../theme';
 const c = componentClasses.input;
 
 /**
- * Native Input — counterpart to `@bunny-ui/ui-web`'s Input.
+ * Native Input — counterpart to `@bunny-ui/web`'s Input.
  *
  * TextInput needs a resolved placeholder colour prop, so that single value is
  * read from the active native theme. Everything else stays class-driven and

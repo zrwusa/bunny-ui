@@ -1,4 +1,4 @@
-import { Button, View, cn } from '@bunny-ui/ui-native';
+import { Button, View, cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface ContinueFooterProps extends PatternViewAllowedProps {

@@ -16,7 +16,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@bunny-ui/ui-web": "workspace:*"
+    "@bunny-ui/web": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.6",

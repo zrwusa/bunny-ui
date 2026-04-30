@@ -1,5 +1,5 @@
-import { Badge, type BadgeProps, Card, Div, P, Span } from '@bunny-ui/ui-web';
-import { cn } from '@bunny-ui/ui-web';
+import { Badge, type BadgeProps, Card, Div, P, Span } from '@bunny-ui/web';
+import { cn } from '@bunny-ui/web';
 import type { ComponentProps, ReactNode } from 'react';
 
 export interface SummaryCardProps extends ComponentProps<typeof Card> {}

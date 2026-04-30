@@ -1,5 +1,5 @@
-import { Button, type ButtonProps, View } from '@bunny-ui/ui-native';
-import { cn } from '@bunny-ui/ui-native';
+import { Button, type ButtonProps, View } from '@bunny-ui/native';
+import { cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface ActionBarProps extends PatternViewAllowedProps {}

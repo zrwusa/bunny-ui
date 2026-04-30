@@ -1,6 +1,6 @@
 /**
  * @bunny-ui/patterns-native — reusable application patterns composed from
- * @bunny-ui/ui-native host primitives and governed components. Same taxonomy
+ * @bunny-ui/native host primitives and governed components. Same taxonomy
  * as patterns-web (see that file for sub-folder semantics).
  */
 export * from './patterns';

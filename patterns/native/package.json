@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@bunny-ui/design-tokens": "workspace:*",
-    "@bunny-ui/ui-native": "workspace:*"
+    "@bunny-ui/native": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.6",

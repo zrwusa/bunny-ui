@@ -1,4 +1,4 @@
-import { View, cn } from '@bunny-ui/ui-native';
+import { View, cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface SectionSurfaceProps extends PatternViewAllowedProps {}

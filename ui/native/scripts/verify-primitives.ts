@@ -7,7 +7,7 @@
  * Tailwind's lexer); the inline-style denylist diverges to RN keys
  * (`paddingHorizontal`, `shadowColor`, `elevation`, …).
  *
- * Run via `pnpm --filter @bunny-ui/ui-native verify`.
+ * Run via `pnpm --filter @bunny-ui/native verify`.
  */
 import {
   __resetGovernedPropsMemory,

@@ -1,5 +1,5 @@
-import { Input } from '@bunny-ui/ui-native';
-import type { InputProps } from '@bunny-ui/ui-native';
+import { Input } from '@bunny-ui/native';
+import type { InputProps } from '@bunny-ui/native';
 
 export interface FormFieldProps extends InputProps {
   error?: string;

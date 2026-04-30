@@ -8,7 +8,7 @@ import { Image, Text, View } from '../primitives';
 const c = componentClasses.avatar;
 
 /**
- * Avatar — native counterpart of `@bunny-ui/ui-web`'s Avatar.
+ * Avatar — native counterpart of `@bunny-ui/web`'s Avatar.
  *
  * Sizes, radius, and fallback text sizes come from `componentClasses.avatar`,
  * the same map the web Avatar reads. Editing avatar geometry is a one-line

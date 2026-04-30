@@ -1,6 +1,6 @@
 /**
  * @bunny-ui/patterns-web — reusable application patterns composed from
- * @bunny-ui/ui-web host primitives and governed components. Sub-folders match
+ * @bunny-ui/web host primitives and governed components. Sub-folders match
  * the taxonomy in `docs/architecture/ui-system-architecture/`:
  *
  *   patterns/    — generic application patterns (HeroBanner, FeatureTile, …)

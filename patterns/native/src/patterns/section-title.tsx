@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
+import { Text, TouchableOpacity, View, cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface SectionTitleProps extends PatternViewAllowedProps {

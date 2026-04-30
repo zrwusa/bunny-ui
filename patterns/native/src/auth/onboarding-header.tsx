@@ -1,4 +1,4 @@
-import { Text, View, cn } from '@bunny-ui/ui-native';
+import { Text, View, cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface OnboardingHeaderProps extends PatternViewAllowedProps {

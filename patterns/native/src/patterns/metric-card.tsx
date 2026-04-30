@@ -1,5 +1,5 @@
-import { Badge, type BadgeProps, Card, Text, View } from '@bunny-ui/ui-native';
-import { cn } from '@bunny-ui/ui-native';
+import { Badge, type BadgeProps, Card, Text, View } from '@bunny-ui/native';
+import { cn } from '@bunny-ui/native';
 import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../internal/props';
 
 export interface MetricCardProps extends PatternViewAllowedProps {}
