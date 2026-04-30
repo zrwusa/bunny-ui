@@ -109,19 +109,10 @@ export interface AvatarFallbackProps extends ViewProps {
   children?: ReactNode;
   /** Back-compat label alias. */
   label?: string;
-  /** Override text style class when children is a string. */
-  textClassName?: string;
   textProps?: TextProps;
 }
 
-function AvatarFallback({
-  className,
-  textClassName,
-  textProps,
-  children,
-  label,
-  ...props
-}: AvatarFallbackProps) {
+function AvatarFallback({ className, textProps, children, label, ...props }: AvatarFallbackProps) {
   const { status, size } = useAvatarContext('Fallback');
   if (status === 'loaded') return null;
   return (
@@ -130,7 +121,7 @@ function AvatarFallback({
       {...props}
     >
       {typeof (children ?? label) === 'string' ? (
-        <Text className={cn(avatarFallbackTextVariants({ size }), textClassName)} {...textProps}>
+        <Text className={avatarFallbackTextVariants({ size })} {...textProps}>
           {children ?? label}
         </Text>
       ) : (

@@ -32,14 +32,13 @@ SelectTrigger.displayName = 'SelectTrigger';
 
 interface SelectContentProps extends SelectPrimitive.ContentProps {
   className?: string;
-  overlayClassName?: string;
 }
 
 const SelectContent = React.forwardRef<SelectPrimitive.ContentRef, SelectContentProps>(
-  ({ className, overlayClassName, children, sideOffset = 8, ...props }, ref) => (
+  ({ className, children, sideOffset = 8, ...props }, ref) => (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Overlay asChild closeOnPress>
-        <Pressable className={cn('absolute inset-0', overlayClassName)} />
+        <Pressable className="absolute inset-0" />
       </SelectPrimitive.Overlay>
       <SelectPrimitive.Content
         ref={ref}
@@ -78,23 +77,21 @@ SelectLabel.displayName = 'SelectLabel';
 
 interface SelectItemProps extends Omit<SelectPrimitive.ItemProps, 'children'> {
   className?: string;
-  indicatorClassName?: string;
-  textClassName?: string;
   children?: React.ReactNode;
 }
 
 const SelectItem = React.forwardRef<SelectPrimitive.ItemRef, SelectItemProps>(
-  ({ className, indicatorClassName, textClassName, children, ...props }, ref) => (
+  ({ className, children, ...props }, ref) => (
     <SelectPrimitive.Item ref={ref} asChild closeOnPress {...props}>
       <TouchableOpacity className={cn('relative rounded-lg px-3 py-3', className)}>
         <View className="absolute left-3 top-0 bottom-0 justify-center">
           <SelectPrimitive.ItemIndicator asChild forceMount>
-            <Text className={indicatorClassName} size="sm" tone="primary">
+            <Text size="sm" tone="primary">
               ✓
             </Text>
           </SelectPrimitive.ItemIndicator>
         </View>
-        <Text className={cn('pl-5', textClassName)} size="sm">
+        <Text className="pl-5" size="sm">
           {children as React.ReactNode}
         </Text>
       </TouchableOpacity>

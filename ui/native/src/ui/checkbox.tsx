@@ -56,21 +56,24 @@ export function Checkbox({
 export interface CheckboxFieldProps extends CheckboxProps {
   label: string;
   description?: string;
-  containerClassName?: string;
   containerProps?: ViewProps;
 }
 
 export function CheckboxField({
   label,
   description,
-  containerClassName,
   containerProps,
   checked,
   className,
   ...props
 }: CheckboxFieldProps) {
+  const { className: containerClassName, ...resolvedContainerProps } = containerProps ?? {};
+
   return (
-    <View className={cn('flex-row items-start gap-3', containerClassName)} {...containerProps}>
+    <View
+      className={cn('flex-row items-start gap-3', containerClassName)}
+      {...resolvedContainerProps}
+    >
       <Checkbox checked={checked} className={className} {...props} />
       <View className="flex-1 gap-0.5">
         <Text className="font-body font-medium text-foreground">{label}</Text>

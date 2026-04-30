@@ -67,14 +67,12 @@ function TabsList({ className, ...props }: ViewProps) {
 export interface TabsTriggerProps extends Omit<PressableProps, 'children'> {
   value: string;
   children?: ReactNode;
-  textClassName?: string;
   textProps?: TextProps;
 }
 
 function TabsTrigger({
   value,
   className,
-  textClassName,
   textProps,
   children,
   onPress,
@@ -108,8 +106,7 @@ function TabsTrigger({
           className={cn(
             'font-body font-medium',
             active ? 'text-foreground' : 'text-muted-foreground',
-            c.triggerText,
-            textClassName
+            c.triggerText
           )}
           {...textProps}
         >
