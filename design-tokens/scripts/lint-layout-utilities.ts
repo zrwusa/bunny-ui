@@ -240,8 +240,8 @@ function scanFile(absPath: string): Violation[] {
 function resolveTargets(args: string[]): string[] {
   if (args.length === 0) {
     return [
-      'apps/bunny-ui-web-demo',
-      'apps/bunny-ui-native-demo',
+      'packages/bunny-ui/web-demo',
+      'packages/bunny-ui/native-demo',
       'packages/bunny-ui/web-patterns',
       'packages/bunny-ui/native-patterns',
     ].map((p) => resolve(REPO_ROOT, p));

@@ -274,8 +274,8 @@ function resolveTargets(args: string[]): string[] {
     // Default targets — apps + product-ui surfaces. design-tokens is
     // self-defining and excluded via ALLOW_PATHS.
     return [
-      'apps/bunny-ui-web-demo',
-      'apps/bunny-ui-native-demo',
+      'packages/bunny-ui/web-demo',
+      'packages/bunny-ui/native-demo',
       'packages/bunny-ui/web-patterns',
       'packages/bunny-ui/native-patterns',
     ].map((p) => resolve(REPO_ROOT, p));
