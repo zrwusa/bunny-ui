@@ -39,10 +39,6 @@ export interface ThemeContextValue {
   setBrand: (brand: BrandName) => void;
   setMode: (mode: ModeName) => void;
   setDensity: (density: Density) => void;
-  /** @deprecated Use `mode`. */
-  themeName: ModeName;
-  /** @deprecated Use `setMode`. */
-  setTheme: (mode: ModeName) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -52,19 +48,16 @@ export interface ThemeProviderProps {
   defaultBrand?: BrandName;
   defaultMode?: ModeName;
   defaultDensity?: Density;
-  /** @deprecated Use `defaultMode`. */
-  defaultTheme?: ModeName;
 }
 
 export function ThemeProvider({
   children,
   defaultBrand = 'default',
-  defaultMode,
+  defaultMode = 'light',
   defaultDensity = 'comfortable',
-  defaultTheme,
 }: ThemeProviderProps) {
   const [brand, setBrandState] = useState<BrandName>(defaultBrand);
-  const [mode, setModeState] = useState<ModeName>(defaultMode ?? defaultTheme ?? 'light');
+  const [mode, setModeState] = useState<ModeName>(defaultMode);
   const [density, setDensityState] = useState<Density>(defaultDensity);
 
   useEffect(() => {
@@ -96,8 +89,6 @@ export function ThemeProvider({
       setBrand,
       setMode,
       setDensity,
-      themeName: mode,
-      setTheme: setMode,
     }),
     [brand, density, mode, setBrand, setDensity, setMode]
   );
@@ -134,7 +125,6 @@ export function ThemeScope({ children, brand, mode, density, className }: ThemeS
       brand: scopedBrand,
       mode: scopedMode,
       density: scopedDensity,
-      themeName: scopedMode,
     }),
     [parent, scopedBrand, scopedDensity, scopedMode]
   );
@@ -167,10 +157,6 @@ export function useTheme(): ThemeContextValue {
     );
   }
   return ctx;
-}
-
-export function useThemeName(): ModeName {
-  return useTheme().mode;
 }
 
 export function useBrand(): BrandName {

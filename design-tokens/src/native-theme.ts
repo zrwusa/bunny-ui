@@ -33,8 +33,6 @@ type TokenMap<T extends Record<string, string>> = Readonly<Record<keyof T, strin
 export interface NativeTheme {
   brand: BrandName;
   mode: ModeName;
-  /** Legacy alias — older code uses `theme.name` meaning light/dark. */
-  name: ModeName;
   colors: ThemeColors;
   fontFamilies: (typeof fontFamilies)[BrandName];
   radii: TokenMap<typeof radii>;
@@ -99,7 +97,6 @@ function buildCell(brand: BrandName, mode: ModeName): NativeTheme {
   return {
     brand,
     mode,
-    name: mode,
     colors: toNativeColors(themes[brand][mode].colors),
     fontFamilies: fontFamilies[brand],
     radii: { ...radii, ...(profile.radius ?? {}) },
@@ -127,12 +124,3 @@ export const nativeThemes: Record<BrandName, Record<ModeName, NativeTheme>> = Ob
     >,
   ])
 ) as Record<BrandName, Record<ModeName, NativeTheme>>;
-
-/**
- * Flat (mode-only) lookup preserved for back-compat with existing ThemeProvider code
- * that keys by mode alone. Returns the `default` brand.
- */
-export const nativeThemesByMode: Record<ModeName, NativeTheme> = {
-  light: nativeThemes.default.light,
-  dark: nativeThemes.default.dark,
-};

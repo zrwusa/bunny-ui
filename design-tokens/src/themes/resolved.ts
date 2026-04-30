@@ -267,7 +267,3 @@ export const themes: Record<
     ) as Record<ModeName, { colors: ThemeColors }>,
   ])
 ) as Record<BrandName, Record<ModeName, { colors: ThemeColors }>>;
-
-/** Back-compat legacy exports — ui-native currently imports `lightTheme`/`darkTheme`. */
-export const lightTheme: ThemeColors = themes.default.light.colors;
-export const darkTheme: ThemeColors = themes.default.dark.colors;

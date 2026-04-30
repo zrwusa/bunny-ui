@@ -22,8 +22,6 @@ export interface IconProps extends Omit<NativeIconProps, 'color' | 'size'> {
   size?: IconSize | number;
   /** Semantic icon color role. Use `inherit` when the surrounding text/icon context owns color. */
   tone?: IconTone;
-  /** @deprecated Temporary escape hatch while app icons migrate to semantic tones. */
-  color?: string;
 }
 
 function resolveIconSize(size: IconProps['size']) {
@@ -34,12 +32,12 @@ function resolveIconSize(size: IconProps['size']) {
   return typeof size === 'number' ? size : iconSizes[size];
 }
 
-export function Icon({ color, size, tone = 'muted-foreground', ...props }: IconProps) {
+export function Icon({ size, tone = 'muted-foreground', ...props }: IconProps) {
   const {
     theme: { colors },
   } = useTheme();
 
-  const resolvedColor = color ?? (tone === 'inherit' ? undefined : colors[tone]);
+  const resolvedColor = tone === 'inherit' ? undefined : colors[tone];
 
   return <NativeIcon color={resolvedColor} size={resolveIconSize(size)} {...props} />;
 }

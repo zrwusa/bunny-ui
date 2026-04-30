@@ -3,7 +3,6 @@ export {
   ThemeProvider,
   ThemeScope,
   useTheme,
-  useThemeName,
   useThemeReady,
   useBrand,
   brandNames,
@@ -138,8 +137,8 @@ export {
   ContextMenuTrigger,
 } from './ui/context-menu';
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
-export { ContinuousSlider, Slider } from './ui/continuous-slider';
-export type { ContinuousSliderProps, SliderMark, SliderRootProps } from './ui/continuous-slider';
+export { Slider } from './ui/continuous-slider';
+export type { SliderMark, SliderRootProps } from './ui/continuous-slider';
 export {
   DropdownMenu,
   DropdownMenuCheckboxItem,

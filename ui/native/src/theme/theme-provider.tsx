@@ -3,7 +3,6 @@ import {
   type Density,
   type ModeName,
   type NativeTheme,
-  type ThemeName,
   brandNames,
   brandStyleProfiles,
   densityStyleProfiles,
@@ -57,10 +56,6 @@ export interface ThemeContextValue {
   setDensity: (density: Density) => void;
   /** Resolved theme for (brand, mode) — escape hatch for non-className styling. */
   theme: NativeTheme;
-  /** @deprecated Use `mode`. Kept for back-compat with existing demo code. */
-  themeName: ThemeName;
-  /** @deprecated Use `setMode`. Kept for back-compat. */
-  setTheme: (mode: ThemeName) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -69,16 +64,10 @@ export interface ThemeProviderProps {
   children: ReactNode;
   /** Initial brand. Defaults to 'default'. */
   defaultBrand?: BrandName;
-  /** Back-compat alias for legacy theme family. */
-  family?: string;
   /** Initial mode. Defaults to 'light'. */
   defaultMode?: ModeName;
-  /** Back-compat alias for defaultMode. */
-  mode?: string;
   /** Initial density. Defaults to 'comfortable'. */
   defaultDensity?: Density;
-  /** @deprecated Use `defaultMode`. */
-  defaultTheme?: ThemeName;
 }
 
 /** Minimal DOM-shape — RN's lib.dom-less `Document` lacks the fields we need. */
@@ -170,21 +159,12 @@ function buildVarMap(
 export function ThemeProvider({
   children,
   defaultBrand = 'default',
-  family,
-  defaultMode,
-  mode: modeProp,
+  defaultMode = 'light',
   defaultDensity = 'comfortable',
-  defaultTheme,
 }: ThemeProviderProps) {
-  const initialBrand = brandNames.includes(family as BrandName)
-    ? (family as BrandName)
-    : defaultBrand;
-  const initialMode =
-    modeProp === 'dark' || modeProp === 'light'
-      ? modeProp
-      : (defaultMode ?? defaultTheme ?? 'light');
+  const initialBrand = brandNames.includes(defaultBrand) ? defaultBrand : 'default';
   const [brand, setBrandState] = useState<BrandName>(initialBrand);
-  const [mode, setModeState] = useState<ModeName>(initialMode);
+  const [mode, setModeState] = useState<ModeName>(defaultMode);
   const [density, setDensityState] = useState<Density>(defaultDensity);
 
   // Sync DOM (web / RNW) — class + attribute on <html>.
@@ -227,8 +207,6 @@ export function ThemeProvider({
       density,
       setDensity,
       theme: nativeThemes[brand][mode],
-      themeName: mode,
-      setTheme: setMode,
     }),
     [brand, density, mode, setBrand, setDensity, setMode]
   );
@@ -278,7 +256,6 @@ export function ThemeScope({ children, brand, mode, density }: ThemeScopeProps) 
       mode: scopedMode,
       density: scopedDensity,
       theme: nativeThemes[scopedBrand][scopedMode],
-      themeName: scopedMode,
     }),
     [parent, scopedBrand, scopedDensity, scopedMode]
   );
@@ -301,11 +278,6 @@ export function useTheme(): ThemeContextValue {
     );
   }
   return ctx;
-}
-
-/** Lightweight helper when only the mode is needed. */
-export function useThemeName(): ModeName {
-  return useTheme().mode;
 }
 
 /** Brand-only accessor. */

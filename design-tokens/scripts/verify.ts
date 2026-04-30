@@ -13,11 +13,12 @@
  * Exits non-zero on failure.
  */
 
-import { nativeThemes, nativeThemesByMode } from '../src/native-theme';
+import { nativeThemes } from '../src/native-theme';
 import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
 import { densityStyleProfiles } from '../src/raw/density-style-profiles';
 import { brandNames, brandPalettes } from '../src/raw/palettes';
 import { fontFamilies } from '../src/raw/typography';
+import { componentRecipes as componentClasses } from '../src/recipes';
 import {
   classToDurationKey,
   classToEasingKey,
@@ -29,7 +30,6 @@ import {
   classToRadiusKey,
   classToTrackingKey,
   colorRoles,
-  componentClasses,
   componentContracts,
   largeContrastPairs,
   semanticColorPairs,
@@ -293,18 +293,7 @@ for (const brand of brandNames) {
   }
 }
 
-// 5. nativeThemesByMode (back-compat) resolves to default brand.
-for (const mode of modeNames) {
-  const cell = nativeThemesByMode[mode];
-  if (!cell) {
-    fail('nativeThemesByMode index', `missing nativeThemesByMode.${mode}`);
-    continue;
-  }
-  expectEq(`nativeThemesByMode.${mode}.brand`, cell.brand, 'default');
-  expectEq(`nativeThemesByMode.${mode}.mode`, cell.mode, mode);
-}
-
-// 6. fontFamilies has an entry per brand.
+// 5. fontFamilies has an entry per brand.
 for (const brand of brandNames) {
   const ff = fontFamilies[brand];
   if (!ff) {
@@ -316,7 +305,7 @@ for (const brand of brandNames) {
   expectNonEmptyString(`fontFamilies.${brand}.mono`, ff.mono);
 }
 
-// 7. componentContracts shape — the *numeric* source of truth.
+// 6. componentContracts shape — the *numeric* source of truth.
 const buttonSizes = ['sm', 'md', 'lg'] as const;
 for (const size of buttonSizes) {
   const h = componentContracts.button.height[size];

@@ -61,21 +61,15 @@ function useAvatarContext(component: string): AvatarContextValue {
 
 export interface AvatarRootProps extends ViewProps, VariantProps<typeof avatarVariants> {
   children?: ReactNode;
-  /** Back-compat convenience source URI. Prefer <Avatar.Image>. */
-  source?: string;
-  /** Back-compat fallback name. Prefer <Avatar.Fallback>. */
-  name?: string;
 }
 export type AvatarProps = AvatarRootProps;
 
-function AvatarRoot({ className, size = 'md', children, source, name, ...props }: AvatarRootProps) {
+function AvatarRoot({ className, size = 'md', children, ...props }: AvatarRootProps) {
   const [status, setStatus] = useState<AvatarImageStatus>('idle');
   return (
     <AvatarContext.Provider value={{ status, setStatus, size: size ?? 'md' }}>
       <View className={cn(avatarVariants({ size }), className)} {...props}>
-        {source ? <AvatarImage source={{ uri: source }} /> : null}
-        {children ??
-          (name ? <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback> : null)}
+        {children}
       </View>
     </AvatarContext.Provider>
   );
@@ -107,12 +101,10 @@ function AvatarImage({ className, onLoad, onError, ...props }: AvatarImageProps)
 
 export interface AvatarFallbackProps extends ViewProps {
   children?: ReactNode;
-  /** Back-compat label alias. */
-  label?: string;
   textProps?: TextProps;
 }
 
-function AvatarFallback({ className, textProps, children, label, ...props }: AvatarFallbackProps) {
+function AvatarFallback({ className, textProps, children, ...props }: AvatarFallbackProps) {
   const { status, size } = useAvatarContext('Fallback');
   if (status === 'loaded') return null;
   return (
@@ -120,9 +112,9 @@ function AvatarFallback({ className, textProps, children, label, ...props }: Ava
       className={cn('h-full w-full items-center justify-center bg-muted', className)}
       {...props}
     >
-      {typeof (children ?? label) === 'string' ? (
+      {typeof children === 'string' ? (
         <Text className={avatarFallbackTextVariants({ size })} {...textProps}>
-          {children ?? label}
+          {children}
         </Text>
       ) : (
         children

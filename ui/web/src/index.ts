@@ -3,7 +3,6 @@ export {
   ThemeProvider,
   ThemeScope,
   useTheme,
-  useThemeName,
   useThemeReady,
   useBrand,
   getResolvedColors,

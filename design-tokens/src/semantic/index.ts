@@ -152,16 +152,9 @@ export { semanticColorPairs, softInkForegroundRoles } from './color-pairs';
 export type { SemanticColorPair } from './color-pairs';
 
 /**
- * Component contracts and classes live in dedicated modules — see those
- * files for the why. Re-exported here so the public surface stays a single
- * import: `from '@bunny-ui/design-tokens'`.
- *
- *   `scale-bridge`        — px↔key conversion, `SpacingPx` type guard,
- *                            class→px parser used by the verifier
- *   `component-contracts` — typed px / key values (the contract)
- *   `component-classes`   — literal Tailwind class strings (the realisation)
- *
- * The two stay in sync because `scripts/verify.ts` cross-checks them.
+ * Component contracts live in semantic modules; class recipes live in
+ * `../recipes` and are exported from the package root. The two stay in sync
+ * because `scripts/verify.ts` cross-checks them.
  */
 export * from './scale-bridge';
 export { componentContracts } from './component-contracts';
