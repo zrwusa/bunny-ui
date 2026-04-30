@@ -10,7 +10,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "verify": "tsx scripts/verify-primitives.ts && tsx scripts/verify-primitive-render.ts"
+    "verify": "tsx scripts/verify-primitives.ts && tsx scripts/verify-primitive-render.ts",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/ui/web/src/ui --mode=strict"
   },
   "peerDependencies": {
     "react": "^19.0.0",

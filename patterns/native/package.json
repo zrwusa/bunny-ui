@@ -4,8 +4,13 @@
   "private": true,
   "main": "./src/index.ts",
   "types": "./src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/patterns/native --mode=strict"
+  },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-native": "^0.81.0"
