@@ -1,12 +1,29 @@
 import { componentRecipes } from '@bunny-ui/design-tokens';
-import { Text, View, cn } from '@bunny-ui/ui-native';
+import { Text, TouchableOpacity, View, cn } from '@bunny-ui/ui-native';
 import * as React from 'react';
-import type { TextProps, ViewProps } from 'react-native';
+import type {
+  GestureResponderEvent,
+  TextProps as RNTextProps,
+  TouchableOpacityProps,
+  ViewProps,
+} from 'react-native';
 
 const { navigationHeader } = componentRecipes;
 
-export interface NavigationHeaderProps extends ViewProps {
+type RootViewProps = React.ComponentProps<typeof View>;
+
+type SharedSlotProps = Pick<
+  ViewProps,
+  'accessibilityLabel' | 'accessibilityRole' | 'accessible' | 'testID'
+> & {
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export interface NavigationHeaderProps extends RootViewProps {
   insetTop?: number;
+  /** Reserved for safe-area composition and rare platform integration. */
+  style?: ViewProps['style'];
 }
 
 export interface NavigationHeaderComponent
@@ -18,6 +35,7 @@ export interface NavigationHeaderComponent
   Title: typeof NavigationHeaderTitle;
   Subtitle: typeof NavigationHeaderSubtitle;
   Trailing: typeof NavigationHeaderTrailing;
+  Action: typeof NavigationHeaderAction;
 }
 
 const NavigationHeader = React.forwardRef<React.ElementRef<typeof View>, NavigationHeaderProps>(
@@ -34,7 +52,7 @@ const NavigationHeader = React.forwardRef<React.ElementRef<typeof View>, Navigat
 );
 NavigationHeader.displayName = 'NavigationHeader';
 
-export interface NavigationHeaderSlotProps extends ViewProps {}
+export interface NavigationHeaderSlotProps extends SharedSlotProps {}
 
 const NavigationHeaderLeading = React.forwardRef<
   React.ElementRef<typeof View>,
@@ -52,7 +70,14 @@ const NavigationHeaderContent = React.forwardRef<
 ));
 NavigationHeaderContent.displayName = 'NavigationHeader.Content';
 
-export interface NavigationHeaderTextProps extends TextProps {}
+export interface NavigationHeaderTextProps
+  extends Pick<
+    RNTextProps,
+    'accessibilityLabel' | 'accessible' | 'ellipsizeMode' | 'numberOfLines' | 'testID'
+  > {
+  children?: React.ReactNode;
+  className?: string;
+}
 
 const NavigationHeaderTitle = React.forwardRef<
   React.ElementRef<typeof Text>,
@@ -97,12 +122,41 @@ const NavigationHeaderTrailing = React.forwardRef<
 ));
 NavigationHeaderTrailing.displayName = 'NavigationHeader.Trailing';
 
+export interface NavigationHeaderActionProps
+  extends Pick<
+    TouchableOpacityProps,
+    | 'accessibilityHint'
+    | 'accessibilityLabel'
+    | 'accessibilityRole'
+    | 'activeOpacity'
+    | 'disabled'
+    | 'testID'
+  > {
+  children?: React.ReactNode;
+  className?: string;
+  onPress?: (event: GestureResponderEvent) => void;
+}
+
+const NavigationHeaderAction = React.forwardRef<
+  React.ElementRef<typeof TouchableOpacity>,
+  NavigationHeaderActionProps
+>(({ className, accessibilityRole = 'button', ...props }, ref) => (
+  <TouchableOpacity
+    ref={ref}
+    accessibilityRole={accessibilityRole}
+    className={cn(navigationHeader.action, className)}
+    {...props}
+  />
+));
+NavigationHeaderAction.displayName = 'NavigationHeader.Action';
+
 Object.assign(NavigationHeader, {
   Leading: NavigationHeaderLeading,
   Content: NavigationHeaderContent,
   Title: NavigationHeaderTitle,
   Subtitle: NavigationHeaderSubtitle,
   Trailing: NavigationHeaderTrailing,
+  Action: NavigationHeaderAction,
 });
 
 const NavigationHeaderWithParts = NavigationHeader as NavigationHeaderComponent;
