@@ -77,7 +77,7 @@ export const BottomSheetContent = React.forwardRef<
   React.ElementRef<typeof View>,
   BottomSheetContentProps
 >(({ className, ...props }, ref) => (
-  <View ref={ref} className={cn('rounded-t-[28px] bg-card pb-8', className)} {...props} />
+  <View ref={ref} className={cn('rounded-t-3xl bg-card pb-8', className)} {...props} />
 ));
 BottomSheetContent.displayName = 'BottomSheetContent';
 
