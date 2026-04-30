@@ -18,14 +18,12 @@ export const ProgressIndicator = React.forwardRef<
 ProgressIndicator.displayName = 'ProgressIndicator';
 
 export interface ProgressProps
-  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, 'children'> {
-  indicatorClassName?: string;
-}
+  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, 'children'> {}
 
 export const Progress = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
   ProgressProps
->(({ value = 0, max = 100, className, indicatorClassName, ...props }, ref) => {
+>(({ value = 0, max = 100, className, ...props }, ref) => {
   const clampedValue = Math.min(Math.max(value ?? 0, 0), max);
   const percent = max === 0 ? 0 : Math.round((clampedValue / max) * 100);
   const primitiveMax = Math.max(Math.round(max), 0);
@@ -39,7 +37,7 @@ export const Progress = React.forwardRef<
       className={cn('relative h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >
-      <ProgressIndicator className={indicatorClassName} style={{ width: `${percent}%` }} />
+      <ProgressIndicator style={{ width: `${percent}%` }} />
     </ProgressPrimitive.Root>
   );
 });
