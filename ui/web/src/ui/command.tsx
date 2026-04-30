@@ -26,8 +26,6 @@ Command.displayName = CommandPrimitive.displayName;
 interface CommandDialogProps extends React.ComponentProps<typeof Dialog> {
   title?: React.ReactNode;
   description?: React.ReactNode;
-  contentClassName?: string;
-  commandClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -35,18 +33,16 @@ function CommandDialog({
   children,
   title = 'Command Palette',
   description = 'Search for a command to run...',
-  contentClassName,
-  commandClassName,
   ...props
 }: CommandDialogProps) {
   return (
     <Dialog {...props}>
-      <DialogContent className={cn('overflow-hidden p-0 shadow-lg', contentClassName)}>
+      <DialogContent className="overflow-hidden p-0 shadow-lg">
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <Command className={commandClassName}>{children}</Command>
+        <Command>{children}</Command>
       </DialogContent>
     </Dialog>
   );

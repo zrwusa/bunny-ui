@@ -17,7 +17,6 @@ export interface DatePickerProps {
   formatString?: string;
   disabled?: boolean;
   className?: string;
-  buttonClassName?: string;
   calendarProps?: Omit<CalendarProps, 'mode' | 'selected' | 'onSelect'>;
 }
 
@@ -29,7 +28,6 @@ function DatePicker({
   formatString = 'PPP',
   disabled,
   className,
-  buttonClassName,
   calendarProps,
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
@@ -57,8 +55,7 @@ function DatePicker({
             variant="outline"
             className={cn(
               'w-full justify-start text-left font-normal',
-              !selectedDate && 'text-muted-foreground',
-              buttonClassName
+              !selectedDate && 'text-muted-foreground'
             )}
             disabled={disabled}
           >

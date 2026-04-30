@@ -8,14 +8,12 @@ export interface InputOTPProps
   maxLength?: number;
   value?: string;
   onChange?: (value: string) => void;
-  containerClassName?: string;
 }
 
 const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
   (
     {
       className,
-      containerClassName,
       maxLength = 6,
       value,
       onChange,
@@ -34,7 +32,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
     const slots = Array.from({ length: maxLength }, (_, index) => value?.[index] ?? '');
 
     return (
-      <div className={cn('relative', containerClassName)}>
+      <div className="relative">
         <input
           ref={inputRef}
           className={cn('sr-only', className)}

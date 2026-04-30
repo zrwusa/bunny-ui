@@ -31,7 +31,6 @@ export interface ComboboxProps {
   searchPlaceholder?: string;
   emptyText?: string;
   className?: string;
-  contentClassName?: string;
   disabled?: boolean;
 }
 
@@ -44,7 +43,6 @@ function Combobox({
   searchPlaceholder = 'Search...',
   emptyText = 'No option found.',
   className,
-  contentClassName,
   disabled,
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false);
@@ -82,10 +80,7 @@ function Combobox({
           <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent
-        className={cn('w-(--radix-popover-trigger-width) p-0', contentClassName)}
-        align="start"
-      >
+      <PopoverContent className="w-(--radix-popover-trigger-width) p-0" align="start">
         <Command>
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
