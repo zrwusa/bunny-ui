@@ -4,8 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
-  AlertDescription,
-  AlertTitle,
   Avatar,
   Badge,
   type BrandName,
@@ -673,14 +671,14 @@ function DemoShell() {
         >
           <Div className="grid gap-4 sm:grid-cols-2">
             <Alert>
-              <AlertTitle>Governed alert</AlertTitle>
-              <AlertDescription>
+              <Alert.Title>Governed alert</Alert.Title>
+              <Alert.Description>
                 Alert surfaces use semantic background, border, and text roles.
-              </AlertDescription>
+              </Alert.Description>
             </Alert>
             <Alert variant="destructive">
-              <AlertTitle>Destructive alert</AlertTitle>
-              <AlertDescription>No raw palette classes required.</AlertDescription>
+              <Alert.Title>Destructive alert</Alert.Title>
+              <Alert.Description>No raw palette classes required.</Alert.Description>
             </Alert>
           </Div>
           <Accordion type="single" collapsible defaultValue="tokens">

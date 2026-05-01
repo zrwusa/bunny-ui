@@ -34,24 +34,26 @@ export interface AlertDescriptionProps
   extends Omit<TextProps, 'style'>,
     VariantProps<typeof alertVariants> {}
 
-export const Alert = React.forwardRef<React.ElementRef<typeof View>, AlertProps>(
+const AlertRoot = React.forwardRef<React.ElementRef<typeof View>, AlertProps>(
   ({ className, variant, ...props }, ref) => (
     <View
       ref={ref}
+      data-slot="alert"
       accessibilityRole="alert"
       className={cn(alertVariants({ variant }), className)}
       {...props}
     />
   )
 );
-Alert.displayName = 'Alert';
+AlertRoot.displayName = 'Alert';
 
-export const AlertTitle = React.forwardRef<React.ElementRef<typeof Text>, AlertTitleProps>(
+const AlertTitle = React.forwardRef<React.ElementRef<typeof Text>, AlertTitleProps>(
   ({ className, variant = 'default', weight = 'semibold', ...props }, ref) => {
     const resolvedVariant = variant ?? 'default';
     return (
       <Text
         ref={ref}
+        data-slot="alert-title"
         className={cn('mb-1', className)}
         size="md"
         weight={weight}
@@ -63,21 +65,29 @@ export const AlertTitle = React.forwardRef<React.ElementRef<typeof Text>, AlertT
 );
 AlertTitle.displayName = 'AlertTitle';
 
-export const AlertDescription = React.forwardRef<
-  React.ElementRef<typeof Text>,
-  AlertDescriptionProps
->(({ className, variant = 'default', tone, ...props }, ref) => {
-  const resolvedVariant = variant ?? 'default';
-  return (
-    <Text
-      ref={ref}
-      className={className}
-      size="sm"
-      tone={
-        tone ?? (resolvedVariant === 'default' ? 'secondary' : titleToneByVariant[resolvedVariant])
-      }
-      {...props}
-    />
-  );
-});
+const AlertDescription = React.forwardRef<React.ElementRef<typeof Text>, AlertDescriptionProps>(
+  ({ className, variant = 'default', tone, ...props }, ref) => {
+    const resolvedVariant = variant ?? 'default';
+    return (
+      <Text
+        ref={ref}
+        data-slot="alert-description"
+        className={className}
+        size="sm"
+        tone={
+          tone ??
+          (resolvedVariant === 'default' ? 'secondary' : titleToneByVariant[resolvedVariant])
+        }
+        {...props}
+      />
+    );
+  }
+);
 AlertDescription.displayName = 'AlertDescription';
+
+export const Alert = Object.assign(AlertRoot, {
+  Title: AlertTitle,
+  Description: AlertDescription,
+});
+
+export { AlertTitle, AlertDescription };

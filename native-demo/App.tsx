@@ -2,8 +2,6 @@ import './global.css';
 import {
   Accordion,
   Alert,
-  AlertDescription,
-  AlertTitle,
   Avatar,
   Badge,
   type BrandName,
@@ -655,14 +653,14 @@ function DemoScreen() {
       <DemoCard title="Disclosure and feedback primitives">
         <View className="gap-4">
           <Alert>
-            <AlertTitle>Governed alert</AlertTitle>
-            <AlertDescription>Semantic surface, border, and text roles.</AlertDescription>
+            <Alert.Title>Governed alert</Alert.Title>
+            <Alert.Description>Semantic surface, border, and text roles.</Alert.Description>
           </Alert>
           <Alert variant="destructive">
-            <AlertTitle variant="destructive">Destructive alert</AlertTitle>
-            <AlertDescription variant="destructive">
+            <Alert.Title variant="destructive">Destructive alert</Alert.Title>
+            <Alert.Description variant="destructive">
               No raw palette classes required.
-            </AlertDescription>
+            </Alert.Description>
           </Alert>
           <Accordion defaultOpen>
             <Accordion.Trigger>

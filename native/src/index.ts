@@ -142,7 +142,14 @@ export {
 
 // Legacy parity exports governed by bunny-ui wrappers.
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './ui/accordion';
-export { Alert, AlertTitle, AlertDescription } from './ui/alert';
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  type AlertDescriptionProps,
+  type AlertProps,
+  type AlertTitleProps,
+} from './ui/alert';
 export {
   AlertDialog,
   AlertDialogAction,
