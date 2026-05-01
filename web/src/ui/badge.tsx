@@ -33,7 +33,9 @@ const badgeVariants = cva(
   }
 );
 
-export interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
+export interface BadgeProps
+  extends Omit<ComponentProps<'span'>, 'style'>,
+    VariantProps<typeof badgeVariants> {
   asChild?: boolean;
 }
 

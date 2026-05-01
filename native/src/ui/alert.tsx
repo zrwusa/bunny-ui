@@ -26,9 +26,13 @@ const titleToneByVariant = {
   warning: 'warning',
 } as const;
 
-export interface AlertProps extends ViewProps, VariantProps<typeof alertVariants> {}
-export interface AlertTitleProps extends TextProps, VariantProps<typeof alertVariants> {}
-export interface AlertDescriptionProps extends TextProps, VariantProps<typeof alertVariants> {}
+export interface AlertProps extends Omit<ViewProps, 'style'>, VariantProps<typeof alertVariants> {}
+export interface AlertTitleProps
+  extends Omit<TextProps, 'style'>,
+    VariantProps<typeof alertVariants> {}
+export interface AlertDescriptionProps
+  extends Omit<TextProps, 'style'>,
+    VariantProps<typeof alertVariants> {}
 
 export const Alert = React.forwardRef<React.ElementRef<typeof View>, AlertProps>(
   ({ className, variant, ...props }, ref) => (

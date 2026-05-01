@@ -16,15 +16,18 @@ const rootClass = [
   c.border,
 ].join(' ');
 
-export interface ListItemRootProps extends ViewProps {
+type ListItemViewProps = Omit<ViewProps, 'style'>;
+type ListItemButtonProps = Omit<PressableProps, 'style'>;
+
+export interface ListItemRootProps extends ListItemViewProps {
   children?: ReactNode;
 }
 
-export interface ListItemPressableProps extends PressableProps {
+export interface ListItemPressableProps extends ListItemButtonProps {
   children?: ReactNode;
 }
 
-export interface ListItemTextProps extends TextProps {
+export interface ListItemTextProps extends Omit<TextProps, 'style'> {
   children?: ReactNode;
 }
 
@@ -36,11 +39,11 @@ function ListItemButton({ className, ...props }: ListItemPressableProps) {
   return <Pressable className={cn(rootClass, 'active:bg-accent-active', className)} {...props} />;
 }
 
-function ListItemLeading({ className, ...props }: ViewProps) {
+function ListItemLeading({ className, ...props }: ListItemViewProps) {
   return <View className={cn('shrink-0', className)} {...props} />;
 }
 
-function ListItemContent({ className, ...props }: ViewProps) {
+function ListItemContent({ className, ...props }: ListItemViewProps) {
   return <View className={cn('min-w-0 flex-1', c.contentGap, className)} {...props} />;
 }
 
@@ -62,7 +65,7 @@ function ListItemDescription({ className, ...props }: ListItemTextProps) {
   );
 }
 
-function ListItemTrailing({ className, ...props }: ViewProps) {
+function ListItemTrailing({ className, ...props }: ListItemViewProps) {
   return <View className={cn('shrink-0', className)} {...props} />;
 }
 

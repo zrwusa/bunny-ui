@@ -17,13 +17,16 @@ const rootClass = [
   c.border,
 ].join(' ');
 
-export interface ListItemRootProps extends ComponentPropsWithoutRef<'div'> {
+type ListItemRootElementProps = Omit<ComponentPropsWithoutRef<'div'>, 'style'>;
+type ListItemSpanProps = Omit<ComponentProps<'span'>, 'style'>;
+
+export interface ListItemRootProps extends ListItemRootElementProps {
   asChild?: boolean;
   interactive?: boolean;
 }
 
-export interface ListItemTextProps extends ComponentProps<'span'> {}
-export interface ListItemSlotProps extends ComponentProps<'span'> {}
+export interface ListItemTextProps extends ListItemSpanProps {}
+export interface ListItemSlotProps extends ListItemSpanProps {}
 
 function ListItemRoot({
   className,
@@ -51,7 +54,7 @@ function ListItemLeading({ className, ...props }: ListItemSlotProps) {
   return <span data-slot="list-item-leading" className={cn('shrink-0', className)} {...props} />;
 }
 
-function ListItemContent({ className, ...props }: ComponentProps<'span'>) {
+function ListItemContent({ className, ...props }: ListItemSpanProps) {
   return (
     <span
       data-slot="list-item-content"

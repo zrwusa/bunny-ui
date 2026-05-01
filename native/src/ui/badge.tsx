@@ -48,9 +48,9 @@ const badgeTextVariants = cva(['font-body font-medium', c.text].join(' '), {
   defaultVariants: { variant: 'default' },
 });
 
-export interface BadgeProps extends ViewProps, VariantProps<typeof badgeVariants> {
+export interface BadgeProps extends Omit<ViewProps, 'style'>, VariantProps<typeof badgeVariants> {
   children?: ReactNode;
-  textProps?: TextProps;
+  textProps?: Omit<TextProps, 'style'>;
 }
 
 export function Badge({ className, textProps, variant, children, ...props }: BadgeProps) {
