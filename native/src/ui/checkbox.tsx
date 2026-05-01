@@ -1,14 +1,12 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { useState } from 'react';
-import type { PressableProps, ViewProps } from 'react-native';
+import type { PressableProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.checkbox;
 
 type CheckboxPressableProps = Omit<PressableProps, 'style'>;
-type CheckboxContainerProps = Omit<ViewProps, 'style'>;
-
 export interface CheckboxProps extends CheckboxPressableProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -59,24 +57,17 @@ export function Checkbox({
 export interface CheckboxFieldProps extends CheckboxProps {
   label: string;
   description?: string;
-  containerProps?: CheckboxContainerProps;
 }
 
 export function CheckboxField({
   label,
   description,
-  containerProps,
   checked,
   className,
   ...props
 }: CheckboxFieldProps) {
-  const { className: containerClassName, ...resolvedContainerProps } = containerProps ?? {};
-
   return (
-    <View
-      className={cn('flex-row items-start gap-3', containerClassName)}
-      {...resolvedContainerProps}
-    >
+    <View className="flex-row items-start gap-3">
       <Checkbox checked={checked} className={className} {...props} />
       <View className="flex-1 gap-0.5">
         <Text className="font-body font-medium text-foreground">{label}</Text>
