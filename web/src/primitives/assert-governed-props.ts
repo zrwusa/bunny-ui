@@ -6,7 +6,7 @@
  * Switching `<div>` → `<Div>` (and friends) is the moment we want to *close*
  * the four common Tailwind escape hatches:
  *
- *   W1  arbitrary VALUE classes              `w-[33px]`, `bg-[#abc]`, `[transform:…]`
+ *   W1  arbitrary VALUE classes              e.g. width arbitrary values or bare property utilities
  *   W2  hex colors anywhere in a value       `bg-[#abc]`, `text-[#fff]/50`
  *   W3  inline `style` on governed CSS keys  `style={{ color: '#abc' }}`
  *   W4  raw Tailwind palette names           `text-red-500`, `bg-blue-300`
@@ -20,7 +20,7 @@
  *   • CSS-variable assignments:         `[--ring:var(--brand)]` — legitimate
  *     scoped theming. Allowed even if it carries a hex.
  *   • Non-governed inline style:        `style={{ position: 'absolute' }}`,
- *     `style={{ transform: '…' }}` — only governed keys (color/spacing/
+ *     transform/position styles — only governed keys (color/spacing/
  *     typography/radius/border-width/shadow/z-index) are flagged.
  *
  * Production behaviour
@@ -138,9 +138,8 @@ function stripVariants(token: string): string {
 }
 
 /**
- * `[--var:…]` is a CSS-variable assignment. Tailwind treats this as a
- * theming primitive (you scope a token override to a subtree), so we must
- * not confuse it with an arbitrary-value utility.
+ * CSS-variable assignment utilities are theming primitives (you scope a token
+ * override to a subtree), so we must not confuse them with arbitrary-value utilities.
  */
 function isCssVariableAssignment(utility: string): boolean {
   return /^\[--[\w-]+:/.test(utility);
@@ -148,11 +147,11 @@ function isCssVariableAssignment(utility: string): boolean {
 
 /**
  * Detects arbitrary VALUE shapes after variant stripping:
- *   `w-[33px]`            ← prefix-`-[…]`
- *   `bg-primary/[0.5]`    ← prefix-`/[…]`  (arbitrary opacity modifier)
- *   `[mask-image:url(…)]` ← bare `[…]` with no utility prefix
+ * - utility prefix followed by a bracketed arbitrary value
+ * - utility prefix followed by a bracketed arbitrary opacity modifier
+ * - bare bracketed property utilities with no utility prefix
  *
- * Excludes `[--var:value]` (CSS-variable assignment).
+ * Excludes CSS-variable assignment utilities.
  */
 function hasArbitraryValue(utility: string): boolean {
   if (isCssVariableAssignment(utility)) return false;

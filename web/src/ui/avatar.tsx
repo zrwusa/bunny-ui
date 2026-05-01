@@ -1,3 +1,5 @@
+'use client';
+
 import { componentClasses } from '@bunny-ui/design-tokens';
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import { type VariantProps, cva } from 'class-variance-authority';

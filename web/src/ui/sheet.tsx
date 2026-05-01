@@ -1,3 +1,5 @@
+'use client';
+
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type ComponentProps, type ReactNode, createContext, useContext, useState } from 'react';
 import { cn } from '../internal/cn';
