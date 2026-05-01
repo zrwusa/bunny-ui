@@ -43,7 +43,12 @@ export {
   CardDescription,
   CardContent,
   cardVariants,
+  type CardContentProps,
+  type CardDescriptionProps,
+  type CardFooterProps,
+  type CardHeaderProps,
   type CardRootProps,
+  type CardTitleProps,
 } from './ui/card';
 export { Checkbox, type CheckboxProps } from './ui/checkbox';
 export {
@@ -61,13 +66,22 @@ export {
 export {
   Field,
   FieldContent,
+  FieldControl,
   FieldLabel,
   FieldDescription,
+  FieldHelper,
   FieldError,
   FieldSet,
   FieldLegend,
+  type FieldContentProps,
+  type FieldControlProps,
+  type FieldDescriptionProps,
+  type FieldErrorProps,
+  type FieldHelperProps,
   type FieldLabelProps,
+  type FieldLegendProps,
   type FieldRootProps,
+  type FieldSetProps,
 } from './ui/field';
 export { Input, inputVariants, type InputProps } from './ui/input';
 export { ListItem, type ListItemProps } from './ui/list-item';

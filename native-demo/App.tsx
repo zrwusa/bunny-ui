@@ -549,21 +549,29 @@ function DemoScreen() {
         <View className="gap-3">
           <Field>
             <Field.Label required>Default</Field.Label>
-            <Input placeholder="you@example.com" />
-            <Field.Description>Use your work email address.</Field.Description>
+            <Field.Control>
+              <Input placeholder="you@example.com" />
+            </Field.Control>
+            <Field.Helper>Use your work email address.</Field.Helper>
           </Field>
           <Field>
             <Field.Label>Focused target</Field.Label>
-            <Input placeholder="Focus me" />
+            <Field.Control>
+              <Input placeholder="Focus me" />
+            </Field.Control>
           </Field>
           <Field invalid>
             <Field.Label>Invalid</Field.Label>
-            <Input invalid placeholder="missing@example.com" />
+            <Field.Control>
+              <Input invalid placeholder="missing@example.com" />
+            </Field.Control>
             <Field.Error>Email is required.</Field.Error>
           </Field>
           <Field>
             <Field.Label>Disabled</Field.Label>
-            <Input disabled value="Read only" />
+            <Field.Control>
+              <Input disabled value="Read only" />
+            </Field.Control>
           </Field>
           <View className="gap-2">
             <Input size="sm" placeholder="Small" />
@@ -577,8 +585,10 @@ function DemoScreen() {
         <View className="gap-3">
           <Field>
             <Field.Label>Default</Field.Label>
-            <Textarea placeholder="Tell us about your project" />
-            <Field.Description>Short project context for the team.</Field.Description>
+            <Field.Control>
+              <Textarea placeholder="Tell us about your project" />
+            </Field.Control>
+            <Field.Helper>Short project context for the team.</Field.Helper>
           </Field>
           <Field invalid>
             <Field.Label>Invalid</Field.Label>

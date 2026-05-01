@@ -67,7 +67,13 @@ function FieldLabel({
   );
 }
 
-function FieldDescription({ className, ref, ...props }: FieldParagraphProps) {
+export interface FieldDescriptionProps extends FieldParagraphProps {}
+export interface FieldHelperProps extends FieldParagraphProps {}
+export interface FieldErrorProps extends FieldParagraphProps {}
+export interface FieldControlProps extends FieldDivProps {}
+export interface FieldContentProps extends FieldDivProps {}
+
+function FieldDescription({ className, ref, ...props }: FieldDescriptionProps) {
   return (
     <p
       ref={ref}
@@ -78,7 +84,18 @@ function FieldDescription({ className, ref, ...props }: FieldParagraphProps) {
   );
 }
 
-function FieldError({ className, ref, ...props }: FieldParagraphProps) {
+function FieldHelper({ className, ref, ...props }: FieldHelperProps) {
+  return (
+    <p
+      ref={ref}
+      data-slot="field-helper"
+      className={cn('text-muted-foreground', c.helperText, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldError({ className, ref, ...props }: FieldErrorProps) {
   return (
     <p
       ref={ref}
@@ -89,7 +106,18 @@ function FieldError({ className, ref, ...props }: FieldParagraphProps) {
   );
 }
 
-function FieldContent({ className, ref, ...props }: FieldDivProps) {
+function FieldControl({ className, ref, ...props }: FieldControlProps) {
+  return (
+    <div
+      ref={ref}
+      data-slot="field-control"
+      className={cn('flex flex-col', c.gap, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldContent({ className, ref, ...props }: FieldContentProps) {
   return (
     <div
       ref={ref}
@@ -100,7 +128,10 @@ function FieldContent({ className, ref, ...props }: FieldDivProps) {
   );
 }
 
-function FieldSet({ className, ref, ...props }: FieldSetElementProps) {
+export interface FieldSetProps extends FieldSetElementProps {}
+export interface FieldLegendProps extends FieldLegendElementProps {}
+
+function FieldSet({ className, ref, ...props }: FieldSetProps) {
   return (
     <fieldset
       ref={ref}
@@ -111,7 +142,7 @@ function FieldSet({ className, ref, ...props }: FieldSetElementProps) {
   );
 }
 
-function FieldLegend({ className, ref, ...props }: FieldLegendElementProps) {
+function FieldLegend({ className, ref, ...props }: FieldLegendProps) {
   return (
     <legend
       ref={ref}
@@ -124,11 +155,22 @@ function FieldLegend({ className, ref, ...props }: FieldLegendElementProps) {
 
 export const Field = Object.assign(FieldRoot, {
   Label: FieldLabel,
+  Control: FieldControl,
   Description: FieldDescription,
+  Helper: FieldHelper,
   Error: FieldError,
   Content: FieldContent,
   Set: FieldSet,
   Legend: FieldLegend,
 });
 
-export { FieldContent, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend };
+export {
+  FieldContent,
+  FieldControl,
+  FieldLabel,
+  FieldDescription,
+  FieldHelper,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+};

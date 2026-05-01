@@ -33,34 +33,54 @@ const cardVariants = cva(
 export interface CardRootProps extends CardViewProps, VariantProps<typeof cardVariants> {
   children?: ReactNode;
 }
+export interface CardHeaderProps extends CardViewProps {}
+export interface CardTitleProps extends CardTextProps {}
+export interface CardDescriptionProps extends CardTextProps {}
+export interface CardContentProps extends CardViewProps {}
+export interface CardFooterProps extends CardViewProps {}
 
 function CardRoot({ className, size, ...props }: CardRootProps) {
-  return <View className={cn(cardVariants({ size }), className)} {...props} />;
+  return <View data-slot="card" className={cn(cardVariants({ size }), className)} {...props} />;
 }
 
-function CardHeader({ className, ...props }: CardViewProps) {
-  return <View className={cn('flex-col', c.headerGap, className)} {...props} />;
+function CardHeader({ className, ...props }: CardHeaderProps) {
+  return (
+    <View data-slot="card-header" className={cn('flex-col', c.headerGap, className)} {...props} />
+  );
 }
 
-function CardTitle({ className, ...props }: CardTextProps) {
+function CardTitle({ className, ...props }: CardTitleProps) {
   return (
     <Text
+      data-slot="card-title"
       className={cn('font-heading font-semibold text-base text-foreground', className)}
       {...props}
     />
   );
 }
 
-function CardDescription({ className, ...props }: CardTextProps) {
-  return <Text className={cn('font-body text-sm text-muted-foreground', className)} {...props} />;
+function CardDescription({ className, ...props }: CardDescriptionProps) {
+  return (
+    <Text
+      data-slot="card-description"
+      className={cn('font-body text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  );
 }
 
-function CardContent({ className, ...props }: CardViewProps) {
-  return <View className={cn('flex-col', c.gap, className)} {...props} />;
+function CardContent({ className, ...props }: CardContentProps) {
+  return <View data-slot="card-content" className={cn('flex-col', c.gap, className)} {...props} />;
 }
 
-function CardFooter({ className, ...props }: CardViewProps) {
-  return <View className={cn('flex-row items-center', c.footerGap, className)} {...props} />;
+function CardFooter({ className, ...props }: CardFooterProps) {
+  return (
+    <View
+      data-slot="card-footer"
+      className={cn('flex-row items-center', c.footerGap, className)}
+      {...props}
+    />
+  );
 }
 
 export const Card = Object.assign(CardRoot, {

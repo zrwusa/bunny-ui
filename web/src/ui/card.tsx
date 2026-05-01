@@ -36,6 +36,11 @@ const cardVariants = cva(
 );
 
 export interface CardRootProps extends CardDivProps, VariantProps<typeof cardVariants> {}
+export interface CardHeaderProps extends CardDivProps {}
+export interface CardTitleProps extends CardHeadingProps {}
+export interface CardDescriptionProps extends CardParagraphProps {}
+export interface CardContentProps extends CardDivProps {}
+export interface CardFooterProps extends CardDivProps {}
 
 function CardRoot({ className, size, ref, ...props }: CardRootProps) {
   return (
@@ -43,7 +48,7 @@ function CardRoot({ className, size, ref, ...props }: CardRootProps) {
   );
 }
 
-function CardHeader({ className, ref, ...props }: CardDivProps) {
+function CardHeader({ className, ref, ...props }: CardHeaderProps) {
   return (
     <div
       ref={ref}
@@ -54,7 +59,7 @@ function CardHeader({ className, ref, ...props }: CardDivProps) {
   );
 }
 
-function CardTitle({ className, ref, ...props }: CardHeadingProps) {
+function CardTitle({ className, ref, ...props }: CardTitleProps) {
   return (
     <h3
       ref={ref}
@@ -65,7 +70,7 @@ function CardTitle({ className, ref, ...props }: CardHeadingProps) {
   );
 }
 
-function CardDescription({ className, ref, ...props }: CardParagraphProps) {
+function CardDescription({ className, ref, ...props }: CardDescriptionProps) {
   return (
     <p
       ref={ref}
@@ -76,7 +81,7 @@ function CardDescription({ className, ref, ...props }: CardParagraphProps) {
   );
 }
 
-function CardContent({ className, ref, ...props }: CardDivProps) {
+function CardContent({ className, ref, ...props }: CardContentProps) {
   return (
     <div
       ref={ref}
@@ -87,7 +92,7 @@ function CardContent({ className, ref, ...props }: CardDivProps) {
   );
 }
 
-function CardFooter({ className, ref, ...props }: CardDivProps) {
+function CardFooter({ className, ref, ...props }: CardFooterProps) {
   return (
     <div
       ref={ref}

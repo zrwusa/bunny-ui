@@ -56,13 +56,13 @@ function FormFieldLabel(props: FormFieldLabelProps) {
   return <Field.Label {...props} />;
 }
 function FormFieldControl(props: FormFieldControlProps) {
-  return <Field.Content {...props} />;
+  return <Field.Control {...props} />;
 }
 function FormFieldDescription(props: FormFieldDescriptionProps) {
   return <Field.Description {...props} />;
 }
 function FormFieldHelper(props: FormFieldHelperProps) {
-  return <Field.Description {...props} />;
+  return <Field.Helper {...props} />;
 }
 function FormFieldError(props: FormFieldErrorProps) {
   return <Field.Error {...props} />;

@@ -553,26 +553,39 @@ function DemoShell() {
               <Field.Label htmlFor="email-default" required>
                 Default
               </Field.Label>
-              <Input id="email-default" placeholder="you@example.com" />
-              <Field.Description>Use your work email address.</Field.Description>
+              <Field.Control>
+                <Input id="email-default" placeholder="you@example.com" />
+              </Field.Control>
+              <Field.Helper>Use your work email address.</Field.Helper>
             </Field>
             <Field>
               <Field.Label htmlFor="email-focus">Focused target</Field.Label>
-              <Input id="email-focus" placeholder="Focus me" />
+              <Field.Control>
+                <Input id="email-focus" placeholder="Focus me" />
+              </Field.Control>
             </Field>
             <Field invalid>
               <Field.Label htmlFor="email-invalid">Invalid</Field.Label>
-              <Input id="email-invalid" invalid placeholder="missing@example.com" defaultValue="" />
+              <Field.Control>
+                <Input
+                  id="email-invalid"
+                  invalid
+                  placeholder="missing@example.com"
+                  defaultValue=""
+                />
+              </Field.Control>
               <Field.Error>Email is required.</Field.Error>
             </Field>
             <Field>
               <Field.Label htmlFor="email-disabled">Disabled</Field.Label>
-              <Input
-                id="email-disabled"
-                disabled
-                placeholder="Locked value"
-                defaultValue="Read only"
-              />
+              <Field.Control>
+                <Input
+                  id="email-disabled"
+                  disabled
+                  placeholder="Locked value"
+                  defaultValue="Read only"
+                />
+              </Field.Control>
             </Field>
           </Div>
           <Div className="flex flex-wrap items-center gap-3">
@@ -586,8 +599,10 @@ function DemoShell() {
           <Div className="grid gap-4 sm:grid-cols-2">
             <Field>
               <Field.Label htmlFor="bio-default">Default</Field.Label>
-              <Textarea id="bio-default" placeholder="Tell us about your project" />
-              <Field.Description>Short project context for the team.</Field.Description>
+              <Field.Control>
+                <Textarea id="bio-default" placeholder="Tell us about your project" />
+              </Field.Control>
+              <Field.Helper>Short project context for the team.</Field.Helper>
             </Field>
             <Field invalid>
               <Field.Label htmlFor="bio-invalid">Invalid</Field.Label>

@@ -21,6 +21,7 @@ export interface FieldRootProps extends FieldViewProps {
 function FieldRoot({ className, invalid, ...props }: FieldRootProps) {
   return (
     <View
+      data-slot="field"
       data-invalid={invalid ? '' : undefined}
       className={cn('flex-col', c.gap, className)}
       {...props}
@@ -43,6 +44,7 @@ function FieldLabel({
 }: FieldLabelProps) {
   return (
     <Text
+      data-slot="field-label"
       className={cn('font-body font-medium text-foreground', c.labelText, className)}
       {...props}
     >
@@ -52,27 +54,61 @@ function FieldLabel({
   );
 }
 
-function FieldDescription({ className, ...props }: FieldTextProps) {
+export interface FieldDescriptionProps extends FieldTextProps {}
+export interface FieldHelperProps extends FieldTextProps {}
+export interface FieldErrorProps extends FieldTextProps {}
+export interface FieldControlProps extends FieldViewProps {}
+export interface FieldContentProps extends FieldViewProps {}
+
+function FieldDescription({ className, ...props }: FieldDescriptionProps) {
   return (
-    <Text className={cn('font-body text-muted-foreground', c.helperText, className)} {...props} />
+    <Text
+      data-slot="field-description"
+      className={cn('font-body text-muted-foreground', c.helperText, className)}
+      {...props}
+    />
   );
 }
 
-function FieldError({ className, ...props }: FieldTextProps) {
-  return <Text className={cn('font-body text-destructive', c.helperText, className)} {...props} />;
-}
-
-function FieldContent({ className, ...props }: FieldViewProps) {
-  return <View className={cn('flex-col', c.gap, className)} {...props} />;
-}
-
-function FieldSet({ className, ...props }: FieldViewProps) {
-  return <View className={cn('flex-col', c.gap, className)} {...props} />;
-}
-
-function FieldLegend({ className, ...props }: FieldTextProps) {
+function FieldHelper({ className, ...props }: FieldHelperProps) {
   return (
     <Text
+      data-slot="field-helper"
+      className={cn('font-body text-muted-foreground', c.helperText, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldError({ className, ...props }: FieldErrorProps) {
+  return (
+    <Text
+      data-slot="field-error"
+      className={cn('font-body text-destructive', c.helperText, className)}
+      {...props}
+    />
+  );
+}
+
+function FieldControl({ className, ...props }: FieldControlProps) {
+  return <View data-slot="field-control" className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+function FieldContent({ className, ...props }: FieldContentProps) {
+  return <View data-slot="field-content" className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+export interface FieldSetProps extends FieldViewProps {}
+export interface FieldLegendProps extends FieldTextProps {}
+
+function FieldSet({ className, ...props }: FieldSetProps) {
+  return <View data-slot="field-set" className={cn('flex-col', c.gap, className)} {...props} />;
+}
+
+function FieldLegend({ className, ...props }: FieldLegendProps) {
+  return (
+    <Text
+      data-slot="field-legend"
       className={cn('font-body font-medium text-foreground', c.labelText, className)}
       {...props}
     />
@@ -81,11 +117,22 @@ function FieldLegend({ className, ...props }: FieldTextProps) {
 
 export const Field = Object.assign(FieldRoot, {
   Label: FieldLabel,
+  Control: FieldControl,
   Description: FieldDescription,
+  Helper: FieldHelper,
   Error: FieldError,
   Content: FieldContent,
   Set: FieldSet,
   Legend: FieldLegend,
 });
 
-export { FieldContent, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend };
+export {
+  FieldContent,
+  FieldControl,
+  FieldLabel,
+  FieldDescription,
+  FieldHelper,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+};
