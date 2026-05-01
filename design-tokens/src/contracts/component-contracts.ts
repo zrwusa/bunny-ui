@@ -158,6 +158,14 @@ interface DialogContract {
   readonly overlayAlpha: number;
 }
 
+interface FloatingActionButtonContract {
+  /** Square edge length for the floating action hit target. */
+  readonly size: SpacingPx;
+  readonly radius: RadiusKey;
+  readonly borderWidth: 1;
+  readonly elevation: ElevationKey;
+}
+
 interface FieldContract {
   /** Vertical gap between label, control, helper, and error. */
   readonly gap: SpacingPx;
@@ -335,6 +343,7 @@ export interface ComponentContracts {
   readonly checkbox: CheckboxContract;
   readonly dialog: DialogContract;
   readonly field: FieldContract;
+  readonly floatingActionButton: FloatingActionButtonContract;
   readonly input: InputContract;
   readonly listItem: ListItemContract;
   readonly radioGroup: RadioGroupContract;
@@ -410,6 +419,12 @@ export const componentContracts: ComponentContracts = Object.freeze({
     labelGap: 4,
     labelTextSize: 'sm',
     helperTextSize: 'xs',
+  }),
+  floatingActionButton: Object.freeze({
+    size: 56,
+    radius: 'full',
+    borderWidth: 1,
+    elevation: 3,
   }),
   input: Object.freeze({
     height: Object.freeze({ sm: 32, md: 40, lg: 48 }),

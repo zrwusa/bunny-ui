@@ -611,7 +611,30 @@ expectClassRadius(
   componentContracts.input.radius
 );
 
-// 8h. Separator.
+// 8h. FloatingActionButton.
+expectClassPx(
+  'componentClasses.floatingActionButton.size',
+  componentClasses.floatingActionButton.size,
+  componentContracts.floatingActionButton.size,
+  ['h', 'w']
+);
+expectClassRadius(
+  'componentClasses.floatingActionButton.radius',
+  componentClasses.floatingActionButton.radius,
+  componentContracts.floatingActionButton.radius
+);
+expectClassBorder(
+  'componentClasses.floatingActionButton.border',
+  componentClasses.floatingActionButton.border,
+  componentContracts.floatingActionButton.borderWidth
+);
+expectClassElevation(
+  'componentClasses.floatingActionButton.shadow',
+  componentClasses.floatingActionButton.shadow,
+  componentContracts.floatingActionButton.elevation
+);
+
+// 8i. Separator.
 expectClassPx(
   'componentClasses.separator.thickness',
   componentClasses.separator.thickness,
@@ -625,7 +648,7 @@ expectClassPx(
   ['w']
 );
 
-// 8i. Tabs.
+// 8j. Tabs.
 
 expectClassPx(
   'componentClasses.switch.width',
@@ -708,7 +731,7 @@ expectClassPx(
   ['gap']
 );
 
-// 8j. Textarea.
+// 8k. Textarea.
 for (const size of buttonSizes) {
   expectClassPx(
     `componentClasses.textarea.minHeight.${size}`,
@@ -778,7 +801,7 @@ expectClassElevation(
   componentContracts.toast.elevation
 );
 
-// 8k. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
+// 8l. Typography. The class strings are *compounds* (`scroll-m-20 text-4xl
 // font-extrabold tracking-tight text-balance`); we only police the
 // governable subset (font-size, font-weight, tracking). Extras like
 // `scroll-m-N`, `text-balance`, `border-b`, `pb-N`, `[&:not(:first-child)]:mt-6`

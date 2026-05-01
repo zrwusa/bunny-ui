@@ -90,6 +90,7 @@ export const SPACING_PX = {
   8: 32,
   10: 40,
   12: 48,
+  14: 56,
   16: 64,
   20: 80,
 } as const satisfies Record<SpacingKey, number>;
@@ -153,9 +154,26 @@ export const PX_TO_SPACING_KEY: Readonly<Record<number, SpacingKey>> = (() => {
  *
  * Concrete values (kept in sync with `SPACING_PX` by the
  * `_AssertSpacingPxCovered` check below):
- *   0 | 1 | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64 | 80
+ *   0 | 1 | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64 | 80
  */
-export type SpacingPx = 0 | 1 | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64 | 80;
+export type SpacingPx =
+  | 0
+  | 1
+  | 2
+  | 4
+  | 6
+  | 8
+  | 10
+  | 12
+  | 16
+  | 20
+  | 24
+  | 32
+  | 40
+  | 48
+  | 56
+  | 64
+  | 80;
 
 // Compile-time check: every value in SPACING_PX is a member of SpacingPx, and
 // every member of SpacingPx is reachable from SPACING_PX. If you add a new
