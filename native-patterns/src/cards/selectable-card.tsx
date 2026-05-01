@@ -17,7 +17,7 @@ export interface SelectableCardProps extends PatternPressableAllowedProps {
 export interface SelectableCardHeaderProps extends PatternViewAllowedProps {}
 export interface SelectableCardTextProps extends PatternTextAllowedProps {}
 export interface SelectableCardContentProps extends PatternViewAllowedProps {}
-export interface SelectableCardBadgeProps extends Omit<BadgeProps, 'style' | 'textProps'> {}
+export interface SelectableCardBadgeProps extends Omit<BadgeProps, 'style'> {}
 
 function SelectableCardRoot({
   className,

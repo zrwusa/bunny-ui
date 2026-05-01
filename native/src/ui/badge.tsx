@@ -1,7 +1,7 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
 import type { ReactNode } from 'react';
-import type { TextProps, ViewProps } from 'react-native';
+import type { ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Text, View } from '../primitives';
 
@@ -50,16 +50,13 @@ const badgeTextVariants = cva(['font-body font-medium', c.text].join(' '), {
 
 export interface BadgeProps extends Omit<ViewProps, 'style'>, VariantProps<typeof badgeVariants> {
   children?: ReactNode;
-  textProps?: Omit<TextProps, 'style'>;
 }
 
-export function Badge({ className, textProps, variant, children, ...props }: BadgeProps) {
+export function Badge({ className, variant, children, ...props }: BadgeProps) {
   return (
     <View className={cn(badgeVariants({ variant }), className)} {...props}>
       {typeof children === 'string' ? (
-        <Text className={badgeTextVariants({ variant })} {...textProps}>
-          {children}
-        </Text>
+        <Text className={badgeTextVariants({ variant })}>{children}</Text>
       ) : (
         children
       )}

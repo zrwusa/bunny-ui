@@ -1,7 +1,7 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { type ReactNode, createContext, useContext, useState } from 'react';
-import type { ImageProps, TextProps, ViewProps } from 'react-native';
+import type { ImageProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Image, Text, View } from '../primitives';
 
@@ -60,8 +60,6 @@ function useAvatarContext(component: string): AvatarContextValue {
 }
 
 type AvatarViewProps = Omit<ViewProps, 'style'>;
-type AvatarTextProps = Omit<TextProps, 'style'>;
-
 export interface AvatarRootProps extends AvatarViewProps, VariantProps<typeof avatarVariants> {
   children?: ReactNode;
 }
@@ -104,10 +102,9 @@ function AvatarImage({ className, onLoad, onError, ...props }: AvatarImageProps)
 
 export interface AvatarFallbackProps extends AvatarViewProps {
   children?: ReactNode;
-  textProps?: AvatarTextProps;
 }
 
-function AvatarFallback({ className, textProps, children, ...props }: AvatarFallbackProps) {
+function AvatarFallback({ className, children, ...props }: AvatarFallbackProps) {
   const { status, size } = useAvatarContext('Fallback');
   if (status === 'loaded') return null;
   return (
@@ -116,9 +113,7 @@ function AvatarFallback({ className, textProps, children, ...props }: AvatarFall
       {...props}
     >
       {typeof children === 'string' ? (
-        <Text className={avatarFallbackTextVariants({ size })} {...textProps}>
-          {children}
-        </Text>
+        <Text className={avatarFallbackTextVariants({ size })}>{children}</Text>
       ) : (
         children
       )}

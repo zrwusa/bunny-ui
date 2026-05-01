@@ -13,7 +13,7 @@ export interface SummaryCardHeaderProps extends PatternViewAllowedProps {}
 export interface SummaryCardTextProps extends PatternTextAllowedProps {}
 export interface SummaryCardSectionProps extends PatternViewAllowedProps {}
 export interface SummaryCardActionsProps extends PatternViewAllowedProps {}
-export interface SummaryCardTagProps extends Omit<BadgeProps, 'style' | 'textProps'> {}
+export interface SummaryCardTagProps extends Omit<BadgeProps, 'style'> {}
 
 function SummaryCardRoot({
   title,

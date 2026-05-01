@@ -11,7 +11,7 @@ export interface MetricCardProps extends PatternViewAllowedProps {
 }
 export interface MetricCardHeaderProps extends PatternViewAllowedProps {}
 export interface MetricCardTextProps extends PatternTextAllowedProps {}
-export interface MetricCardTrendProps extends Omit<BadgeProps, 'style' | 'textProps'> {}
+export interface MetricCardTrendProps extends Omit<BadgeProps, 'style'> {}
 
 function MetricCardRoot({
   label,

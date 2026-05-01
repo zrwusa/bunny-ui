@@ -1,6 +1,6 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { type ReactNode, createContext, useContext, useMemo, useState } from 'react';
-import type { PressableProps, TextProps, ViewProps } from 'react-native';
+import type { PressableProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Pressable, Text, View } from '../primitives';
 
@@ -23,8 +23,6 @@ function useTabsContext(component: string): TabsContextValue {
 
 type TabsViewProps = Omit<ViewProps, 'style'>;
 type TabsPressableProps = Omit<PressableProps, 'style'>;
-type TabsTextProps = Omit<TextProps, 'style'>;
-
 export interface TabsRootProps extends Omit<TabsViewProps, 'defaultValue'> {
   value?: string;
   defaultValue: string;
@@ -71,17 +69,9 @@ function TabsList({ className, ...props }: TabsViewProps) {
 export interface TabsTriggerProps extends Omit<TabsPressableProps, 'children'> {
   value: string;
   children?: ReactNode;
-  textProps?: TabsTextProps;
 }
 
-function TabsTrigger({
-  value,
-  className,
-  textProps,
-  children,
-  onPress,
-  ...props
-}: TabsTriggerProps) {
+function TabsTrigger({ value, className, children, onPress, ...props }: TabsTriggerProps) {
   const tabs = useTabsContext('Trigger');
   const active = tabs.value === value;
   return (
@@ -112,7 +102,6 @@ function TabsTrigger({
             active ? 'text-foreground' : 'text-muted-foreground',
             c.triggerText
           )}
-          {...textProps}
         >
           {children}
         </Text>
