@@ -1,19 +1,20 @@
 /**
  * @bunny-ui/web-patterns — reusable application patterns composed from
- * @bunny-ui/web host primitives and governed components. Sub-folders match
- * the taxonomy in `docs/architecture/ui-system-architecture/`:
+ * @bunny-ui/web host primitives and governed components.
  *
- *   patterns/    — generic application patterns (HeroBanner, FeatureTile, …)
- *   forms/       — labelled inputs, validation rows
- *   navigation/  — top bars, side nav, breadcrumb, pagination
+ * Top-level folders are responsibility buckets and intentionally mirror
+ * @bunny-ui/native-patterns:
+ *   actions/     — CTA/action groups and floating actions
+ *   cards/       — reusable card composites
+ *   sections/    — page-section structure and surfaces
+ *   forms/       — labelled inputs and validation rows
+ *   navigation/  — headers, bars, and navigation chrome
  *   feedback/    — empty/error states, toast queues, confirmation flows
- *   commerce/    — pricing cards, checkout summary, plan selectors
- *   auth/        — sign-in panels, profile summaries, account frames
- *
- * Pattern folders may contain promoted composites once they meet the pattern
- * governance contract. Empty folders remain reserved for future composites.
+ *   commerce/    — plan, pricing, checkout, and order patterns
+ *   auth/        — sign-in/onboarding/account flow patterns
  */
-export * from './patterns';
+export * from './actions';
+export * from './cards';
 export * from './forms';
 export * from './navigation';
 export * from './feedback';
