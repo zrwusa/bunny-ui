@@ -3,6 +3,7 @@ import * as Slot from '@rn-primitives/slot';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { Children } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
+import type { TextProps, ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { Pressable, Text, View } from '../primitives';
 
@@ -11,16 +12,9 @@ const c = componentClasses.button;
 /**
  * Visual contract for Button — native counterpart of `@bunny-ui/web`'s Button.
  *
- * Geometry pulled from `componentClasses.button`, the same map the web Button
- * reads. Because both platforms reference one source, scaling tokens (e.g.
- * raising `lg` from 48 → 56) is a one-line change that flows through both.
- *
- * Same state axis (default/hover/active/disabled) mapped to the same semantic
- * roles. RN only emits `active:` and `disabled:` at runtime; `web:hover:` is
- * expanded by NativeWind when the target is react-native-web so the same
- * component behaves correctly under Expo Web.
- *
- * Loading is a caller concern (set `disabled` while fetching, render spinner).
+ * Button is the main primitive-package ergonomic exception: common control
+ * adornments such as icon/loading can be passed as props, while the parts API
+ * remains the source of truth for custom composition.
  */
 const buttonVariants = cva(
   [
@@ -82,12 +76,6 @@ const buttonVariants = cva(
   }
 );
 
-/**
- * Label variants — RN Text styling is separate from the Pressable's background,
- * so we can't rely on `active:` on the label. The label picks the foreground
- * role for each variant and stays consistent across states (the background
- * shift is what signals hover/active).
- */
 const buttonLabelVariants = cva('font-medium font-body', {
   variants: {
     variant: {
@@ -109,6 +97,8 @@ const buttonLabelVariants = cva('font-medium font-body', {
   defaultVariants: { variant: 'default', size: 'md' },
 });
 
+export type ButtonIconPlacement = 'start' | 'end';
+
 export interface ButtonProps
   extends Omit<ComponentProps<typeof Pressable>, 'children' | 'style'>,
     VariantProps<typeof buttonVariants> {
@@ -116,6 +106,32 @@ export interface ButtonProps
   asChild?: boolean;
   className?: string;
   fullWidth?: boolean;
+  icon?: ReactNode;
+  iconPlacement?: ButtonIconPlacement;
+  loading?: boolean;
+  loadingLabel?: ReactNode;
+}
+
+export interface ButtonIconProps extends Omit<ViewProps, 'style'> {
+  className?: string;
+}
+export interface ButtonLabelProps extends Omit<TextProps, 'style'> {
+  className?: string;
+}
+export interface ButtonSpinnerProps extends Omit<TextProps, 'style'> {
+  className?: string;
+}
+export interface ButtonBadgeProps extends Omit<ViewProps, 'style'> {
+  className?: string;
+}
+
+function isButtonPart(child: ReactNode) {
+  return (
+    typeof child === 'object' &&
+    child != null &&
+    'type' in child &&
+    [ButtonIcon, ButtonLabel, ButtonSpinner, ButtonBadge].includes(child.type as never)
+  );
 }
 
 function renderButtonChildren(children: ReactNode, labelClass: string) {
@@ -125,9 +141,9 @@ function renderButtonChildren(children: ReactNode, labelClass: string) {
   const flushText = () => {
     if (!textBuffer) return;
     rendered.push(
-      <Text key={`text-${rendered.length}`} className={labelClass}>
+      <ButtonLabel key={`text-${rendered.length}`} className={labelClass}>
         {textBuffer}
-      </Text>
+      </ButtonLabel>
     );
     textBuffer = '';
   };
@@ -146,30 +162,77 @@ function renderButtonChildren(children: ReactNode, labelClass: string) {
   return rendered;
 }
 
-export function Button({
+function ButtonRoot({
   className,
   variant,
   size,
   fullWidth = false,
   asChild = false,
+  icon,
+  iconPlacement = 'start',
+  loading = false,
+  loadingLabel,
+  disabled,
   children,
   ref,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Pressable : Pressable;
   const labelClass = cn(buttonLabelVariants({ variant, size }));
-  const rendered = renderButtonChildren(children, labelClass);
+  const childArray = Children.toArray(children);
+  const hasCustomParts = childArray.some(isButtonPart);
+  const rendered = hasCustomParts ? childArray : renderButtonChildren(children, labelClass);
+  const showStartIcon = icon != null && iconPlacement === 'start' && !loading && !hasCustomParts;
+  const showEndIcon = icon != null && iconPlacement === 'end' && !loading && !hasCustomParts;
 
   return (
     <Comp
       ref={ref as never}
       role="button"
+      accessibilityState={{ disabled: Boolean(disabled || loading), busy: loading }}
+      disabled={disabled || loading}
       className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
       {...props}
     >
-      <View className={cn('flex-row items-center justify-center', c.gap)}>{rendered}</View>
+      <View className={cn('flex-row items-center justify-center', c.gap)}>
+        {showStartIcon ? <ButtonIcon>{icon}</ButtonIcon> : null}
+        {loading && !hasCustomParts ? (
+          <ButtonSpinner className={labelClass}>{loadingLabel ?? '…'}</ButtonSpinner>
+        ) : null}
+        {rendered}
+        {showEndIcon ? <ButtonIcon>{icon}</ButtonIcon> : null}
+      </View>
     </Comp>
   );
 }
+
+function ButtonIcon({ className, ...props }: ButtonIconProps) {
+  return (
+    <View
+      accessibilityElementsHidden
+      className={cn('items-center justify-center', className)}
+      {...props}
+    />
+  );
+}
+
+function ButtonLabel({ className, ...props }: ButtonLabelProps) {
+  return <Text className={className} {...props} />;
+}
+
+function ButtonSpinner({ className, ...props }: ButtonSpinnerProps) {
+  return <Text accessibilityLiveRegion="polite" className={className} {...props} />;
+}
+
+function ButtonBadge({ className, ...props }: ButtonBadgeProps) {
+  return <View className={cn('items-center justify-center', className)} {...props} />;
+}
+
+export const Button = Object.assign(ButtonRoot, {
+  Icon: ButtonIcon,
+  Label: ButtonLabel,
+  Spinner: ButtonSpinner,
+  Badge: ButtonBadge,
+});
 
 export { buttonVariants, buttonLabelVariants };

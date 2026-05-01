@@ -16,7 +16,16 @@ export {
   type ModeName,
 } from './theme';
 export { GlobalErrorBoundary } from './utilities';
-export { Button, buttonVariants, type ButtonProps } from './ui/button';
+export {
+  Button,
+  buttonVariants,
+  type ButtonBadgeProps,
+  type ButtonIconPlacement,
+  type ButtonIconProps,
+  type ButtonLabelProps,
+  type ButtonProps,
+  type ButtonSpinnerProps,
+} from './ui/button';
 export { Badge, badgeVariants, type BadgeProps } from './ui/badge';
 export {
   Avatar,

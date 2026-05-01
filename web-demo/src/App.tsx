@@ -308,6 +308,38 @@ function DemoShell() {
               Destructive disabled
             </Button>
           </Div>
+          <Div className="flex flex-wrap items-center gap-3">
+            <Button icon="+">Icon prop</Button>
+            <Button icon="→" iconPlacement="end" variant="outline">
+              End icon
+            </Button>
+            <Button loading loadingLabel="Saving" variant="secondary">
+              Save changes
+            </Button>
+            <Button variant="ghost">
+              <Button.Icon>★</Button.Icon>
+              <Button.Label>Composed</Button.Label>
+              <Button.Badge>Beta</Button.Badge>
+            </Button>
+          </Div>
+          <Div className="flex flex-wrap items-center gap-3">
+            <Button icon={<Span>＋</Span>}>Icon start</Button>
+            <Button icon={<Span>→</Span>} iconPlacement="end" variant="secondary">
+              Icon end
+            </Button>
+            <Button loading loadingLabel="Saving" variant="outline">
+              Saving
+            </Button>
+            <Button variant="ghost">
+              <Button.Icon>
+                <Span>★</Span>
+              </Button.Icon>
+              <Button.Label>Composed</Button.Label>
+              <Button.Badge>
+                <Badge variant="secondary">New</Badge>
+              </Button.Badge>
+            </Button>
+          </Div>
         </DemoSection>
 
         <DemoSection title="Badge" testId="section-badge">

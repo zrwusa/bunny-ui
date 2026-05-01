@@ -14,7 +14,17 @@ export {
   type Density,
   type ModeName,
 } from './theme';
-export { Button, buttonVariants, buttonLabelVariants, type ButtonProps } from './ui/button';
+export {
+  Button,
+  buttonVariants,
+  buttonLabelVariants,
+  type ButtonBadgeProps,
+  type ButtonIconPlacement,
+  type ButtonIconProps,
+  type ButtonLabelProps,
+  type ButtonProps,
+  type ButtonSpinnerProps,
+} from './ui/button';
 export { Badge, badgeVariants, badgeTextVariants, type BadgeProps } from './ui/badge';
 export {
   Avatar,

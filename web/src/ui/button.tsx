@@ -1,7 +1,8 @@
 import { componentClasses } from '@bunny-ui/design-tokens';
 import { Slot } from '@radix-ui/react-slot';
 import { type VariantProps, cva } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { Children } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../internal/cn';
 
 const c = componentClasses.button;
@@ -16,13 +17,9 @@ const c = componentClasses.button;
  * proves they agree. Editing geometry in this file is impossible: the
  * variants below only reference object fields.
  *
- * Color state axis stays explicit: hover → `-hover` token, active →
- * `-active`, disabled → `-disabled`. Opacity tricks are banned here —
- * they hide brand intent and give inconsistent contrast across the
- * brand × mode matrix.
- *
- * Focus is handled by the shared `ring` token (one color for all variants).
- * Loading is a component concern (caller sets `disabled` + renders spinner).
+ * Button is the main primitive-package ergonomic exception: common control
+ * adornments such as icon/loading can be passed as props, while the parts API
+ * remains the source of truth for custom composition.
  */
 const buttonVariants = cva(
   [
@@ -34,8 +31,6 @@ const buttonVariants = cva(
     'transition-colors duration-fast',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     'disabled:pointer-events-none',
-    // Inline-icon styling: pointer-events + shrink stay literal here (no contract
-    // value to govern), but the *size* comes from the governed `iconChild` class.
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
     c.iconChild,
   ].join(' '),
@@ -96,22 +91,101 @@ const buttonVariants = cva(
   }
 );
 
+export type ButtonIconPlacement = 'start' | 'end';
+
 export interface ButtonProps
   extends Omit<ComponentProps<'button'>, 'style'>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  icon?: ReactNode;
+  iconPlacement?: ButtonIconPlacement;
+  loading?: boolean;
+  loadingLabel?: ReactNode;
+  fullWidth?: boolean;
 }
 
-export function Button({ className, variant, size, asChild = false, ref, ...props }: ButtonProps) {
+export interface ButtonIconProps extends Omit<ComponentProps<'span'>, 'style'> {}
+export interface ButtonLabelProps extends Omit<ComponentProps<'span'>, 'style'> {}
+export interface ButtonSpinnerProps extends Omit<ComponentProps<'span'>, 'style'> {}
+export interface ButtonBadgeProps extends Omit<ComponentProps<'span'>, 'style'> {}
+
+function isButtonPart(child: ReactNode) {
+  return (
+    typeof child === 'object' &&
+    child != null &&
+    'type' in child &&
+    [ButtonIcon, ButtonLabel, ButtonSpinner, ButtonBadge].includes(child.type as never)
+  );
+}
+
+function ButtonRoot({
+  className,
+  variant,
+  size,
+  asChild = false,
+  icon,
+  iconPlacement = 'start',
+  loading = false,
+  loadingLabel,
+  fullWidth = false,
+  disabled,
+  children,
+  ref,
+  ...props
+}: ButtonProps) {
   const Comp = asChild ? Slot : 'button';
+  const childArray = Children.toArray(children);
+  const hasCustomParts = childArray.some(isButtonPart);
+  const showStartIcon = icon != null && iconPlacement === 'start' && !loading && !hasCustomParts;
+  const showEndIcon = icon != null && iconPlacement === 'end' && !loading && !hasCustomParts;
+
   return (
     <Comp
       ref={ref}
       data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
+      {...props}
+    >
+      {showStartIcon ? <ButtonIcon>{icon}</ButtonIcon> : null}
+      {loading && !hasCustomParts ? <ButtonSpinner>{loadingLabel ?? '…'}</ButtonSpinner> : null}
+      {hasCustomParts ? children : children != null ? <ButtonLabel>{children}</ButtonLabel> : null}
+      {showEndIcon ? <ButtonIcon>{icon}</ButtonIcon> : null}
+    </Comp>
+  );
+}
+
+function ButtonIcon({ className, ...props }: ButtonIconProps) {
+  return (
+    <span aria-hidden="true" className={cn('inline-flex items-center', className)} {...props} />
+  );
+}
+
+function ButtonLabel({ className, ...props }: ButtonLabelProps) {
+  return <span className={cn('inline-flex items-center', className)} {...props} />;
+}
+
+function ButtonSpinner({ className, ...props }: ButtonSpinnerProps) {
+  return (
+    <span
+      role="status"
+      aria-live="polite"
+      className={cn('inline-flex items-center', className)}
       {...props}
     />
   );
 }
+
+function ButtonBadge({ className, ...props }: ButtonBadgeProps) {
+  return <span className={cn('inline-flex items-center', className)} {...props} />;
+}
+
+export const Button = Object.assign(ButtonRoot, {
+  Icon: ButtonIcon,
+  Label: ButtonLabel,
+  Spinner: ButtonSpinner,
+  Badge: ButtonBadge,
+});
 
 export { buttonVariants };

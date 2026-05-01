@@ -298,6 +298,46 @@ function DemoScreen() {
             Destructive disabled
           </Button>
         </View>
+        <View className="gap-2">
+          <Button icon={<Text>＋</Text>}>Icon start</Button>
+          <Button icon={<Text>→</Text>} iconPlacement="end" variant="secondary">
+            Icon end
+          </Button>
+          <Button loading loadingLabel="Saving" variant="outline">
+            Saving
+          </Button>
+          <Button variant="ghost">
+            <Button.Icon>
+              <Text>★</Text>
+            </Button.Icon>
+            <Button.Label className="font-medium font-body text-foreground">Composed</Button.Label>
+            <Button.Badge>
+              <Badge variant="secondary">New</Badge>
+            </Button.Badge>
+          </Button>
+        </View>
+        <View className="gap-2">
+          <Button icon={<Text className="text-primary-foreground">+</Text>}>Icon prop</Button>
+          <Button
+            icon={<Text className="text-foreground">→</Text>}
+            iconPlacement="end"
+            variant="outline"
+          >
+            End icon
+          </Button>
+          <Button loading loadingLabel="Saving" variant="secondary">
+            Save changes
+          </Button>
+          <Button variant="ghost">
+            <Button.Icon>
+              <Text className="text-foreground">★</Text>
+            </Button.Icon>
+            <Button.Label className="font-medium font-body text-foreground">Composed</Button.Label>
+            <Button.Badge>
+              <Badge variant="secondary">Beta</Badge>
+            </Button.Badge>
+          </Button>
+        </View>
       </DemoCard>
 
       <DemoCard title="Badge">
