@@ -1,1 +1,9 @@
-export { ActionBar, PillAction, type ActionBarProps, type PillActionProps } from './action-bar';
+export { ActionBar, PillAction } from './action-bar';
+export type {
+  ActionBarActionProps,
+  ActionBarGroupProps,
+  ActionBarMetaProps,
+  ActionBarProps,
+  ActionBarSpacerProps,
+  PillActionProps,
+} from './action-bar';

@@ -1,23 +1,35 @@
 import { Badge, type BadgeProps, Card, Div, P, Span } from '@bunny-ui/web';
 import { cn } from '@bunny-ui/web';
+import type { ReactNode } from 'react';
 import type { PatternElementAllowedProps, PatternInteractiveAllowedProps } from '../internal/props';
 
-export interface SelectableCardProps extends PatternInteractiveAllowedProps {
+export interface SelectableCardProps extends Omit<PatternInteractiveAllowedProps, 'title'> {
   selected?: boolean;
   disabled?: boolean;
+  title?: ReactNode;
+  description?: ReactNode;
+  badge?: ReactNode;
 }
+export interface SelectableCardHeaderProps extends PatternElementAllowedProps {}
 export interface SelectableCardTitleProps extends PatternElementAllowedProps {}
 export interface SelectableCardDescriptionProps extends PatternElementAllowedProps {}
+export interface SelectableCardContentProps extends PatternElementAllowedProps {}
 export interface SelectableCardBadgeProps extends Omit<BadgeProps, 'style'> {}
 
-function Root({
+function SelectableCardRoot({
   className,
   selected = false,
   disabled = false,
   role,
   tabIndex,
+  title,
+  description,
+  badge,
+  children,
   ...props
 }: SelectableCardProps) {
+  const hasComposedHeader = title != null || description != null || badge != null;
+
   return (
     <Card
       role={role ?? 'button'}
@@ -32,13 +44,26 @@ function Root({
         className
       )}
       {...props}
-    />
+    >
+      {hasComposedHeader ? (
+        <SelectableCardHeader>
+          <Div className="flex flex-col gap-1">
+            {title != null ? <SelectableCardTitle>{title}</SelectableCardTitle> : null}
+            {description != null ? (
+              <SelectableCardDescription>{description}</SelectableCardDescription>
+            ) : null}
+          </Div>
+          {badge != null ? <SelectableCardBadge>{badge}</SelectableCardBadge> : null}
+        </SelectableCardHeader>
+      ) : null}
+      {children != null ? <SelectableCardContent>{children}</SelectableCardContent> : null}
+    </Card>
   );
 }
-function Header({ className, ...props }: PatternElementAllowedProps) {
+function SelectableCardHeader({ className, ...props }: SelectableCardHeaderProps) {
   return <Div className={cn('flex items-start justify-between gap-3', className)} {...props} />;
 }
-function Title({ className, ...props }: SelectableCardTitleProps) {
+function SelectableCardTitle({ className, ...props }: SelectableCardTitleProps) {
   return (
     <Span
       className={cn('font-heading text-base font-semibold text-current', className)}
@@ -46,13 +71,16 @@ function Title({ className, ...props }: SelectableCardTitleProps) {
     />
   );
 }
-function Description({ className, ...props }: SelectableCardDescriptionProps) {
+function SelectableCardDescription({ className, ...props }: SelectableCardDescriptionProps) {
   return <P className={cn('text-sm text-muted-foreground', className)} {...props} />;
 }
-function BadgeSlot({ variant = 'secondary', ...props }: SelectableCardBadgeProps) {
+function SelectableCardContent({ className, ...props }: SelectableCardContentProps) {
+  return <Div className={cn('flex flex-col gap-2', className)} {...props} />;
+}
+function SelectableCardBadge({ variant = 'secondary', ...props }: SelectableCardBadgeProps) {
   return <Badge variant={variant} {...props} />;
 }
-function Indicator({ className, ...props }: PatternElementAllowedProps) {
+function SelectableCardIndicator({ className, ...props }: PatternElementAllowedProps) {
   return (
     <Span
       aria-hidden="true"
@@ -62,10 +90,11 @@ function Indicator({ className, ...props }: PatternElementAllowedProps) {
   );
 }
 
-export const SelectableCard = Object.assign(Root, {
-  Header,
-  Title,
-  Description,
-  Badge: BadgeSlot,
-  Indicator,
+export const SelectableCard = Object.assign(SelectableCardRoot, {
+  Header: SelectableCardHeader,
+  Title: SelectableCardTitle,
+  Description: SelectableCardDescription,
+  Content: SelectableCardContent,
+  Badge: SelectableCardBadge,
+  Indicator: SelectableCardIndicator,
 });
