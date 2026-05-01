@@ -7,7 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./native": "./src/native/index.tsx",
-    "./web": "./src/web/index.ts",
+    "./web": "./src/web/index.tsx",
     "./native/health-icons": "./src/native/health-icons.tsx",
     "./native/stippled-circle": "./src/native/stippled-circle.tsx"
   },
@@ -21,6 +21,7 @@
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
     "@bunny-ui/design-tokens": "workspace:*",
+    "lucide-react": "^0.577.0",
     "react-native-svg": "15.12.1"
   },
   "devDependencies": {
