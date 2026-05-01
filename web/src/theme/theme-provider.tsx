@@ -23,7 +23,7 @@ import {
  *
  * Parallel to @bunny-ui/native's ThemeProvider with the same public API
  * but pure-DOM internals (no React Native dependency). CSS variable
- * resolution happens via the theme.css selectors:
+ * resolution happens via the generated theme.css selectors:
  *
  *   :root                   → default light
  *   .dark                   → default dark

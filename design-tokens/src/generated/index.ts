@@ -1,8 +1,10 @@
 /**
  * Generated platform artifact barrel.
  *
- * Keep generated outputs in this folder as the package moves away from
- * hand-authored root-level artifacts. This file intentionally exports nothing
- * until codegen writes first-class generated modules here.
+ * Runtime generated/consumed platform artifacts live here first. Public package
+ * subpaths such as `@bunny-ui/design-tokens/native-theme` and
+ * `@bunny-ui/design-tokens/theme.css` remain compatibility entrypoints that
+ * resolve into this folder.
  */
-export {};
+export * from './native-theme';
+export { tailwindPreset } from './tailwind-preset';

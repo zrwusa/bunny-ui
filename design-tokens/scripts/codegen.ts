@@ -2,8 +2,8 @@
  * @bunny-ui/design-tokens — CSS codegen.
  *
  * Reads the TS token sources (raw/, semantic/, themes/) and emits:
- *   src/theme.css         — web (Tailwind v4, brand×mode via attribute selectors)
- *   src/native-theme.css  — native (NativeWind 5 preview, default brand only)
+ *   src/generated/theme.css         — web (Tailwind v4, brand×mode via attribute selectors)
+ *   src/generated/native-theme.css  — native (NativeWind 5 preview, default brand only)
  *
  * The web CSS carries all 6 brand×mode cells as selector rules:
  *   :root                          → default light
@@ -49,8 +49,8 @@ const PRIMARY_SURFACE_EXPRESSIVE_MIN = 2.0;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = resolve(__dirname, '..');
-const WEB_OUT = join(PKG_ROOT, 'src/theme.css');
-const NATIVE_OUT = join(PKG_ROOT, 'src/native-theme.css');
+const WEB_OUT = join(PKG_ROOT, 'src/generated/theme.css');
+const NATIVE_OUT = join(PKG_ROOT, 'src/generated/native-theme.css');
 
 const HEADER = (target: 'web' | 'native') =>
   `/*

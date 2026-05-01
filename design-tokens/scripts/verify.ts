@@ -25,7 +25,7 @@ import {
   classToTrackingKey,
   componentContracts,
 } from '../src/contracts';
-import { nativeThemes } from '../src/native-theme';
+import { nativeThemes } from '../src/generated/native-theme';
 import { brandRoleStrategies } from '../src/raw/brand-role-strategies';
 import { densityStyleProfiles } from '../src/raw/density-style-profiles';
 import { brandNames, brandPalettes } from '../src/raw/palettes';

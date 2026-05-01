@@ -15,19 +15,19 @@
  * keep using `useTheme()` (which returns the active cell).
  */
 
-import { componentContracts } from './contracts';
-import { brandRoleStrategies } from './raw/brand-role-strategies';
-import { brandStyleProfiles } from './raw/brand-style-profiles';
-import { elevation } from './raw/elevation';
-import { duration, durationMs, easing } from './raw/motion';
-import type { BrandName } from './raw/palettes';
-import { brandNames } from './raw/palettes';
-import { radii } from './raw/radii';
-import { spacing } from './raw/spacing';
-import { fontFamilies, fontSizes, fontWeights, letterSpacing, lineHeights } from './raw/typography';
-import { zIndex } from './raw/z-index';
-import { type ColorRole, colorRoles } from './roles';
-import { type ModeName, type ThemeColors, modeNames, themes } from './themes';
+import { componentContracts } from '../contracts';
+import { brandRoleStrategies } from '../raw/brand-role-strategies';
+import { brandStyleProfiles } from '../raw/brand-style-profiles';
+import { elevation } from '../raw/elevation';
+import { duration, durationMs, easing } from '../raw/motion';
+import type { BrandName } from '../raw/palettes';
+import { brandNames } from '../raw/palettes';
+import { radii } from '../raw/radii';
+import { spacing } from '../raw/spacing';
+import { fontFamilies, fontSizes, fontWeights, letterSpacing, lineHeights } from '../raw/typography';
+import { zIndex } from '../raw/z-index';
+import { type ColorRole, colorRoles } from '../roles';
+import { type ModeName, type ThemeColors, modeNames, themes } from '../themes';
 
 type TokenMap<T extends Record<string, string>> = Readonly<Record<keyof T, string>>;
 

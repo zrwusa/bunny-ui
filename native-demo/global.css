@@ -3,7 +3,7 @@
 @import "tailwindcss/utilities.css";
 
 @import "nativewind/theme";
-@import "../design-tokens/src/native-theme.css";
+@import "../design-tokens/src/generated/native-theme.css";
 
 @source "../native/src/**/*.{ts,tsx}";
 /*

@@ -28,7 +28,7 @@ import { Appearance, Platform } from 'react-native';
  *   Web (HCN / RNW):
  *     · Mode    → `.dark` class on <html>
  *     · Brand   → `data-brand="…"` attribute on <html>
- *     CSS selectors in theme.css / native-theme.css handle the var cascade.
+ *     CSS selectors in theme.css / generated/native-theme.css handle the var cascade.
  *
  *   Native (iOS / Android):
  *     · Mode    → `Appearance.setColorScheme(mode)` so NativeWind's `.dark`
@@ -106,7 +106,7 @@ function getWebRoot(): WebRoot | null {
 /**
  * Build the CSS-var override map for a (brand, mode) cell. Used by
  * VariableContextProvider on native to override the default-brand values
- * compiled into native-theme.css.
+ * compiled into generated/native-theme.css.
  */
 function buildVarMap(
   brand: BrandName,
