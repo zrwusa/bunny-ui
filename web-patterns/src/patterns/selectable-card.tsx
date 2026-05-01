@@ -25,9 +25,9 @@ function Root({
       aria-disabled={disabled}
       tabIndex={disabled ? -1 : (tabIndex ?? 0)}
       className={cn(
-        'cursor-pointer gap-3 transition-colors duration-standard ease-standard',
+        'cursor-pointer gap-3 transition-colors duration-base ease-standard',
         'hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selected && 'border-primary bg-primary-subtle text-primary-subtle-foreground',
+        selected && 'border-primary bg-accent text-accent-foreground',
         disabled && 'cursor-not-allowed border-border bg-muted text-muted-foreground',
         className
       )}

@@ -10,8 +10,8 @@
  *   commerce/    — pricing cards, checkout summary, plan selectors
  *   auth/        — sign-in panels, profile summaries, account frames
  *
- * Currently empty — all sub-folders are reserved for future composites that
- * remain governed by the shared theme contract.
+ * Pattern folders may contain promoted composites once they meet the pattern
+ * governance contract. Empty folders remain reserved for future composites.
  */
 export * from './patterns';
 export * from './forms';

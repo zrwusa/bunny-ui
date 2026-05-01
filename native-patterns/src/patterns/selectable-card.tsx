@@ -21,7 +21,7 @@ function Root({ className, selected = false, disabled = false, ...props }: Selec
       disabled={disabled}
       className={cn(
         'rounded-lg',
-        selected && 'border-primary bg-primary-subtle',
+        selected && 'border-primary bg-accent',
         disabled && 'border-border bg-muted',
         className
       )}
@@ -30,7 +30,7 @@ function Root({ className, selected = false, disabled = false, ...props }: Selec
       <Card
         className={cn(
           'gap-3',
-          selected && 'border-primary bg-primary-subtle',
+          selected && 'border-primary bg-accent',
           disabled && 'border-border bg-muted'
         )}
       >
