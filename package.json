@@ -1,0 +1,19 @@
+{
+  "name": "bunny-ui-workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Bunny UI cross-platform design system packages.",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build",
+    "verify": "pnpm -r --if-present verify",
+    "dev:web": "pnpm --filter @bunny-ui/web-demo dev",
+    "dev:native": "pnpm --filter @bunny-ui/native-demo dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.2"
+  }
+}

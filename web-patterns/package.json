@@ -1,0 +1,31 @@
+{
+  "name": "@bunny-ui/web-patterns",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./patterns": "./src/patterns/index.ts",
+    "./forms": "./src/forms/index.ts",
+    "./navigation": "./src/navigation/index.ts",
+    "./feedback": "./src/feedback/index.ts",
+    "./commerce": "./src/commerce/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/web-patterns --mode=strict"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@bunny-ui/web": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.6",
+    "typescript": "^5.7.2"
+  }
+}

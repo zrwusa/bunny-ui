@@ -1,0 +1,12 @@
+node_modules
+.turbo
+dist
+build
+.expo
+.next
+coverage
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example

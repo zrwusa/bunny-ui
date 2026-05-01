@@ -1,0 +1,59 @@
+/**
+ * Theme dimensions — Layer 3 of the contract stack.
+ *
+ * Per `docs/architecture/ui-system-architecture/contracts/token-theme-layers.md` §3.3,
+ * approved theme dimensions are:
+ *
+ *   - `brand`     required
+ *   - `mode`      required
+ *   - `density`   optional
+ *   - `contrast`  optional
+ *   - `platform`  only when unavoidable (intentionally not exposed yet)
+ *
+ * `density` is consumed through governed token-variable profiles: recipes keep
+ * using approved keys (`p-4`, `gap-2`, `text-sm`), and the active density
+ * changes what those keys resolve to. `contrast` is still declared but not yet
+ * consumed.
+ *
+ * `platform` is intentionally absent. The architecture leaves it as a
+ * last-resort dimension and we have no current case for it. Adding it later
+ * is non-breaking (it's optional).
+ */
+
+import type { brandNames } from '../raw/palettes';
+
+export const modeNames = ['light', 'dark'] as const;
+export type Mode = (typeof modeNames)[number];
+
+/**
+ * `ModeName` — legacy alias for `Mode`. Retained because external callers
+ * still import the name. Prefer `Mode` in new code.
+ */
+export type ModeName = Mode;
+
+export type Brand = (typeof brandNames)[number];
+
+export const densityValues = ['comfortable', 'compact', 'spacious'] as const;
+export type Density = (typeof densityValues)[number];
+
+export const contrastValues = ['standard', 'high'] as const;
+export type Contrast = (typeof contrastValues)[number];
+
+/**
+ * The full coordinate space a runtime theme provider may resolve. `brand` and
+ * `mode` are required because every component-semantic token depends on them.
+ * `density` and `contrast` are optional and defaulted by recipe consumers.
+ */
+export interface ThemeDimensions {
+  readonly brand: Brand;
+  readonly mode: Mode;
+  readonly density?: Density;
+  readonly contrast?: Contrast;
+}
+
+export const defaultDimensions: Required<ThemeDimensions> = Object.freeze({
+  brand: 'default' as const,
+  mode: 'light' as const,
+  density: 'comfortable' as const,
+  contrast: 'standard' as const,
+});

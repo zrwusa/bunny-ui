@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@bunny-ui/design-tokens/theme.css";
+
+@source "../../web/src/**/*.{ts,tsx}";
+/*
+ * Recipe files carry every governed Tailwind utility as literal strings.
+ * Tailwind's content scanner doesn't follow imports, so we point it at the
+ * recipe directory directly. Without this, classes like `size-12` only present
+ * in the design-tokens package wouldn't get emitted.
+ */
+@source "../../design-tokens/src/recipes/**/*.{ts,tsx}";
+@source "../src/**/*.{ts,tsx}";
+
+/* Lightweight animation classes so shadcn-style data-state transitions work without plugin deps. */
+@layer utilities {
+  @keyframes bunny-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes bunny-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes bunny-zoom-in {
+    from {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    to {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes bunny-zoom-out {
+    from {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+  }
+
+  .animate-in {
+    animation-duration: 200ms;
+    animation-fill-mode: both;
+  }
+  .animate-out {
+    animation-duration: 200ms;
+    animation-fill-mode: both;
+  }
+  .fade-in-0 {
+    animation-name: bunny-fade-in;
+  }
+  .fade-out-0 {
+    animation-name: bunny-fade-out;
+  }
+  .zoom-in-95 {
+    animation-name: bunny-zoom-in;
+  }
+  .zoom-out-95 {
+    animation-name: bunny-zoom-out;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
