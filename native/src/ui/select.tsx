@@ -107,7 +107,7 @@ interface SelectSeparatorProps extends SelectPrimitive.SeparatorProps {
 const SelectSeparator = React.forwardRef<SelectPrimitive.SeparatorRef, SelectSeparatorProps>(
   ({ className, ...props }, ref) => (
     <SelectPrimitive.Separator ref={ref} asChild decorative {...props}>
-      <View className={cn('mx-1 my-1 h-px bg-border-light', className)} />
+      <View className={cn('mx-1 my-1 h-px bg-border', className)} />
     </SelectPrimitive.Separator>
   )
 );

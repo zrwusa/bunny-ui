@@ -260,7 +260,7 @@ export function MenubarLabel({ children, inset, className }: MenubarLabelProps) 
 export function MenubarSeparator({ className }: { className?: string }) {
   return (
     <MenubarPrimitive.Separator asChild>
-      <View className={cn('mx-1 my-1 h-px bg-border-light', className)} />
+      <View className={cn('mx-1 my-1 h-px bg-border', className)} />
     </MenubarPrimitive.Separator>
   );
 }

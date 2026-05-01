@@ -232,7 +232,7 @@ export function ContextMenuLabel({ children, inset, className }: ContextMenuLabe
 export function ContextMenuSeparator({ className }: { className?: string }) {
   return (
     <ContextMenuPrimitive.Separator asChild>
-      <View className={cn('mx-1 my-1 h-px bg-border-light', className)} />
+      <View className={cn('mx-1 my-1 h-px bg-border', className)} />
     </ContextMenuPrimitive.Separator>
   );
 }

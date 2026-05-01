@@ -60,7 +60,7 @@ interface CollapsibleContentProps {
 export function CollapsibleContent({ children, className }: CollapsibleContentProps) {
   return (
     <CollapsiblePrimitive.Content className={cn('pt-3', className)}>
-      <View className="rounded-xl border border-border-light bg-card p-4">{children}</View>
+      <View className="rounded-xl border border-border bg-card p-4">{children}</View>
     </CollapsiblePrimitive.Content>
   );
 }

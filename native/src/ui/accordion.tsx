@@ -110,7 +110,7 @@ export const AccordionContent = React.forwardRef<
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className={cn('border-t border-border-light p-4', className)}
+    className={cn('border-t border-border p-4', className)}
     {...props}
   >
     {children}

@@ -108,7 +108,7 @@ function Sidebar({
       data-collapsible={open ? '' : collapsible}
       data-variant={variant}
       className={cn(
-        'group peer hidden text-sidebar-foreground md:block',
+        'group peer hidden text-card-foreground md:block',
         side === 'left' ? 'border-r' : 'order-last border-l',
         className
       )}
@@ -144,7 +144,7 @@ function Sidebar({
         <div
           data-sidebar-inner=""
           className={cn(
-            'flex h-full w-full flex-col bg-sidebar text-sidebar-foreground',
+            'flex h-full w-full flex-col bg-card text-card-foreground',
             variant === 'floating' && 'rounded-xl border bg-background shadow-sm',
             variant === 'inset' && 'rounded-xl border bg-background'
           )}
