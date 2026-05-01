@@ -30,26 +30,42 @@ export interface ListItemPressableProps extends ListItemButtonProps {
 export interface ListItemTextProps extends Omit<TextProps, 'style'> {
   children?: ReactNode;
 }
+export interface ListItemSlotProps extends ListItemViewProps {}
+export interface ListItemContentProps extends ListItemViewProps {}
 
 function ListItemRoot({ className, ...props }: ListItemRootProps) {
-  return <View className={cn(rootClass, className)} {...props} />;
+  return <View data-slot="list-item" className={cn(rootClass, className)} {...props} />;
 }
 
 function ListItemButton({ className, ...props }: ListItemPressableProps) {
-  return <Pressable className={cn(rootClass, 'active:bg-accent-active', className)} {...props} />;
+  return (
+    <Pressable
+      data-slot="list-item"
+      accessibilityRole="button"
+      className={cn(rootClass, 'active:bg-accent-active', className)}
+      {...props}
+    />
+  );
 }
 
-function ListItemLeading({ className, ...props }: ListItemViewProps) {
-  return <View className={cn('shrink-0', className)} {...props} />;
+function ListItemLeading({ className, ...props }: ListItemSlotProps) {
+  return <View data-slot="list-item-leading" className={cn('shrink-0', className)} {...props} />;
 }
 
-function ListItemContent({ className, ...props }: ListItemViewProps) {
-  return <View className={cn('min-w-0 flex-1', c.contentGap, className)} {...props} />;
+function ListItemContent({ className, ...props }: ListItemContentProps) {
+  return (
+    <View
+      data-slot="list-item-content"
+      className={cn('min-w-0 flex-1', c.contentGap, className)}
+      {...props}
+    />
+  );
 }
 
 function ListItemTitle({ className, ...props }: ListItemTextProps) {
   return (
     <Text
+      data-slot="list-item-title"
       className={cn('font-body font-medium text-card-foreground', c.titleText, className)}
       {...props}
     />
@@ -59,14 +75,15 @@ function ListItemTitle({ className, ...props }: ListItemTextProps) {
 function ListItemDescription({ className, ...props }: ListItemTextProps) {
   return (
     <Text
+      data-slot="list-item-description"
       className={cn('font-body text-muted-foreground', c.descriptionText, className)}
       {...props}
     />
   );
 }
 
-function ListItemTrailing({ className, ...props }: ListItemViewProps) {
-  return <View className={cn('shrink-0', className)} {...props} />;
+function ListItemTrailing({ className, ...props }: ListItemSlotProps) {
+  return <View data-slot="list-item-trailing" className={cn('shrink-0', className)} {...props} />;
 }
 
 export const ListItem = Object.assign(ListItemRoot, {
@@ -81,3 +98,4 @@ export const ListItem = Object.assign(ListItemRoot, {
 export type ListItemProps = ListItemRootProps;
 export type ListItemTitleProps = ListItemTextProps;
 export type ListItemDescriptionProps = ListItemTextProps;
+export type ListItemSlotComponentProps = ListItemSlotProps;

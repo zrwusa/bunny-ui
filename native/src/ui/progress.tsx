@@ -5,12 +5,13 @@ import { cn } from '../internal/cn';
 export interface ProgressIndicatorProps
   extends Omit<React.ComponentProps<typeof ProgressPrimitive.Indicator>, 'style'> {}
 
-export const ProgressIndicator = React.forwardRef<
+const ProgressIndicator = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Indicator>,
   ProgressIndicatorProps
 >(({ className, ...props }, ref) => (
   <ProgressPrimitive.Indicator
     ref={ref}
+    data-slot="progress-indicator"
     className={cn('h-full rounded-full bg-primary', className)}
     {...props}
   />
@@ -18,12 +19,14 @@ export const ProgressIndicator = React.forwardRef<
 ProgressIndicator.displayName = 'ProgressIndicator';
 
 export interface ProgressProps
-  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, 'children'> {}
+  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, 'children'> {
+  children?: React.ReactNode;
+}
 
-export const Progress = React.forwardRef<
+const ProgressRoot = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
   ProgressProps
->(({ value = 0, max = 100, className, ...props }, ref) => {
+>(({ value = 0, max = 100, className, children, ...props }, ref) => {
   const clampedValue = Math.min(Math.max(value ?? 0, 0), max);
   const percent = max === 0 ? 0 : Math.round((clampedValue / max) * 100);
   const primitiveMax = Math.max(Math.round(max), 0);
@@ -32,16 +35,26 @@ export const Progress = React.forwardRef<
   return (
     <ProgressPrimitive.Root
       ref={ref}
+      data-slot="progress"
       value={primitiveValue}
       max={primitiveMax}
       className={cn('relative h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >
-      <ProgressPrimitive.Indicator
-        className={cn('h-full rounded-full bg-primary')}
-        style={{ width: `${percent}%` }}
-      />
+      {children ?? (
+        <ProgressPrimitive.Indicator
+          data-slot="progress-indicator"
+          className="h-full rounded-full bg-primary"
+          style={{ width: `${percent}%` }}
+        />
+      )}
     </ProgressPrimitive.Root>
   );
 });
-Progress.displayName = 'Progress';
+ProgressRoot.displayName = 'Progress';
+
+export const Progress = Object.assign(ProgressRoot, {
+  Indicator: ProgressIndicator,
+});
+
+export { ProgressIndicator };

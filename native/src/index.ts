@@ -83,7 +83,14 @@ export {
   type FieldSetProps,
 } from './ui/field';
 export { Input, InputGroup, inputVariants, type InputProps } from './ui/input';
-export { ListItem, type ListItemProps } from './ui/list-item';
+export {
+  ListItem,
+  type ListItemDescriptionProps,
+  type ListItemPressableProps,
+  type ListItemProps,
+  type ListItemSlotComponentProps,
+  type ListItemTitleProps,
+} from './ui/list-item';
 export { RadioGroup, RadioGroupItem, type RadioGroupProps } from './ui/radio-group';
 export { Separator, type SeparatorProps } from './ui/separator';
 export { Sheet, type SheetProps } from './ui/sheet';
@@ -204,7 +211,12 @@ export {
   MenubarTrigger,
 } from './ui/menubar';
 export { Popover, PopoverClose, PopoverContent, PopoverTrigger } from './ui/popover';
-export { Progress, ProgressIndicator } from './ui/progress';
+export {
+  Progress,
+  ProgressIndicator,
+  type ProgressIndicatorProps,
+  type ProgressProps,
+} from './ui/progress';
 export {
   Select,
   SelectContent,
