@@ -36,9 +36,9 @@ export interface IconProps extends Omit<ComponentProps<LucideIcon>, 'ref'> {
 /**
  * Governed web icon entrypoint.
  *
- * Named Lucide exports are kept for migration parity with the frozen
- * `@vfh/icons/web` package. New shared icon usage should prefer this wrapper
- * when the icon can be represented by the Bunny registry.
+ * Named Lucide exports are kept for migration parity with the deleted legacy
+ * icon package. New shared icon usage should prefer this wrapper when the icon
+ * can be represented by the Bunny registry.
  */
 export function Icon({ name, ...props }: IconProps) {
   const Component = webIconMap[name];
