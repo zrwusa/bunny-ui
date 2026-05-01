@@ -23,7 +23,7 @@ const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
-interface CommandDialogProps extends React.ComponentProps<typeof Dialog> {
+interface CommandDialogProps extends Omit<React.ComponentProps<typeof Dialog>, 'style'> {
   title?: React.ReactNode;
   description?: React.ReactNode;
   children?: React.ReactNode;

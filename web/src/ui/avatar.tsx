@@ -47,7 +47,7 @@ type AvatarSize = NonNullable<VariantProps<typeof avatarVariants>['size']>;
 const AvatarSizeContext = createContext<AvatarSize>('md');
 
 export interface AvatarRootProps
-  extends ComponentProps<typeof AvatarPrimitive.Root>,
+  extends Omit<ComponentProps<typeof AvatarPrimitive.Root>, 'style'>,
     VariantProps<typeof avatarVariants> {}
 
 function AvatarRoot({ className, size = 'md', ref, ...props }: AvatarRootProps) {
@@ -65,7 +65,11 @@ function AvatarRoot({ className, size = 'md', ref, ...props }: AvatarRootProps) 
   );
 }
 
-function AvatarImage({ className, ref, ...props }: ComponentProps<typeof AvatarPrimitive.Image>) {
+function AvatarImage({
+  className,
+  ref,
+  ...props
+}: Omit<ComponentProps<typeof AvatarPrimitive.Image>, 'style'>) {
   return (
     <AvatarPrimitive.Image
       ref={ref}
@@ -80,7 +84,7 @@ function AvatarFallback({
   className,
   ref,
   ...props
-}: ComponentProps<typeof AvatarPrimitive.Fallback>) {
+}: Omit<ComponentProps<typeof AvatarPrimitive.Fallback>, 'style'>) {
   const size = useContext(AvatarSizeContext);
   return (
     <AvatarPrimitive.Fallback

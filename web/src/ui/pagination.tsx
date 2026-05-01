@@ -4,7 +4,12 @@ import type * as React from 'react';
 import { cn } from '../internal/cn';
 import { buttonVariants } from './button';
 
-function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
+type PaginationNavProps = Omit<React.ComponentProps<'nav'>, 'style'>;
+type PaginationListProps = Omit<React.ComponentProps<'ul'>, 'style'>;
+type PaginationItemElementProps = Omit<React.ComponentProps<'li'>, 'style'>;
+type PaginationAnchorProps = Omit<React.ComponentProps<'a'>, 'style'>;
+
+function Pagination({ className, ...props }: PaginationNavProps) {
   return (
     <nav
       aria-label="pagination"
@@ -14,15 +19,15 @@ function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   );
 }
 
-function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
+function PaginationContent({ className, ...props }: PaginationListProps) {
   return <ul className={cn('flex flex-row items-center gap-1', className)} {...props} />;
 }
 
-function PaginationItem(props: React.ComponentProps<'li'>) {
+function PaginationItem(props: PaginationItemElementProps) {
   return <li {...props} />;
 }
 
-interface PaginationLinkProps extends React.ComponentProps<'a'> {
+interface PaginationLinkProps extends PaginationAnchorProps {
   isActive?: boolean;
   asChild?: boolean;
 }

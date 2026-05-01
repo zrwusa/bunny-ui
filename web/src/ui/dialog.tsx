@@ -69,7 +69,7 @@ function DialogCloseIcon() {
   );
 }
 
-interface DialogContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
+interface DialogContentProps extends Omit<ComponentProps<typeof DialogPrimitive.Content>, 'style'> {
   /** Show the top-right close button. Defaults to true. */
   showClose?: boolean;
 }

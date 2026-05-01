@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn } from '../internal/cn';
 
 export interface ProgressIndicatorProps
-  extends React.ComponentProps<typeof ProgressPrimitive.Indicator> {}
+  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Indicator>, 'style'> {}
 
 export const ProgressIndicator = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Indicator>,
@@ -37,7 +37,10 @@ export const Progress = React.forwardRef<
       className={cn('relative h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >
-      <ProgressIndicator style={{ width: `${percent}%` }} />
+      <ProgressPrimitive.Indicator
+        className={cn('h-full rounded-full bg-primary')}
+        style={{ width: `${percent}%` }}
+      />
     </ProgressPrimitive.Root>
   );
 });

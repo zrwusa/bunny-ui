@@ -43,7 +43,7 @@ function DialogOverlay({
   );
 }
 
-interface DialogContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
+interface DialogContentProps extends Omit<ComponentProps<typeof DialogPrimitive.Content>, 'style'> {
   showClose?: boolean;
   portalHost?: string;
 }

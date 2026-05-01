@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react';
 import { Animated, type ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 
-interface SkeletonProps extends ViewProps {
+interface SkeletonProps extends Omit<ViewProps, 'style'> {
   className?: string;
 }
 
-export function Skeleton({ className, style, ...props }: SkeletonProps) {
+export function Skeleton({ className, ...props }: SkeletonProps) {
   const opacity = useRef(new Animated.Value(0.6)).current;
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export function Skeleton({ className, style, ...props }: SkeletonProps) {
   return (
     <Animated.View
       className={cn('rounded-md bg-muted', className)}
-      style={[{ opacity }, style]}
+      style={{ opacity }}
       {...props}
     />
   );
