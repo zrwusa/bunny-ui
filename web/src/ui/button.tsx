@@ -69,6 +69,12 @@ const buttonVariants = cva(
           'active:bg-accent-active',
           'disabled:bg-transparent disabled:text-muted-foreground',
         ].join(' '),
+        inverseGhost: [
+          'bg-transparent text-brand-chrome-foreground',
+          'hover:bg-brand-chrome-foreground/10 hover:text-brand-chrome-foreground',
+          'active:bg-brand-chrome-foreground/15',
+          'disabled:bg-transparent disabled:text-brand-chrome-foreground/40',
+        ].join(' '),
         link: [
           'bg-transparent text-primary-accent underline-offset-4',
           'hover:underline hover:text-primary-accent',

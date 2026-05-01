@@ -63,6 +63,12 @@ const buttonVariants = cva(
           'active:bg-accent-active',
           'disabled:bg-transparent',
         ].join(' '),
+        inverseGhost: [
+          'bg-transparent',
+          'web:hover:bg-brand-chrome-foreground/10',
+          'active:bg-brand-chrome-foreground/15',
+          'disabled:bg-transparent',
+        ].join(' '),
         link: 'bg-transparent',
       },
       size: {
@@ -90,6 +96,7 @@ const buttonLabelVariants = cva('font-medium font-body', {
       outline: 'text-foreground',
       secondary: 'text-secondary-foreground',
       ghost: 'text-foreground',
+      inverseGhost: 'text-brand-chrome-foreground',
       link: 'text-primary-accent underline',
     },
     size: {
