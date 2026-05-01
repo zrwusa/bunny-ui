@@ -6,7 +6,7 @@ import { Text, View } from '../primitives';
 
 const c = componentClasses.toast;
 
-type ToastVariant = 'default' | 'success' | 'warning' | 'concern' | 'info';
+export type ToastVariant = 'default' | 'success' | 'warning' | 'concern' | 'info';
 const variantClass: Record<ToastVariant, string> = {
   default: 'bg-card border-border',
   success: 'bg-success-subtle border-success',
@@ -33,10 +33,15 @@ export interface ToastTextProps extends ToastNativeTextProps {
   variant?: ToastVariant;
   children?: ReactNode;
 }
+export interface ToastViewportProps extends ToastViewProps {}
+export interface ToastProviderProps {
+  children?: ReactNode;
+}
 
 function ToastRoot({ className, variant = 'default', ...props }: ToastProps) {
   return (
     <View
+      data-slot="toast"
       className={cn(
         'border',
         variantClass[variant],
@@ -54,6 +59,7 @@ function ToastRoot({ className, variant = 'default', ...props }: ToastProps) {
 function ToastTitle({ className, variant = 'default', ...props }: ToastTextProps) {
   return (
     <Text
+      data-slot="toast-title"
       className={cn('font-body font-medium', textClass[variant], c.titleText, className)}
       {...props}
     />
@@ -62,18 +68,23 @@ function ToastTitle({ className, variant = 'default', ...props }: ToastTextProps
 function ToastDescription({ className, variant = 'default', ...props }: ToastTextProps) {
   return (
     <Text
+      data-slot="toast-description"
       className={cn('font-body opacity-80', textClass[variant], c.descriptionText, className)}
       {...props}
     />
   );
 }
-function ToastViewport({ className, ...props }: ToastViewProps) {
+function ToastViewport({ className, ...props }: ToastViewportProps) {
   return (
-    <View className={cn('absolute bottom-4 right-4 left-4 z-toast gap-2', className)} {...props} />
+    <View
+      data-slot="toast-viewport"
+      className={cn('absolute bottom-4 right-4 left-4 z-toast gap-2', className)}
+      {...props}
+    />
   );
 }
 
-function ToastProvider({ children }: { children?: ReactNode }) {
+function ToastProvider({ children }: ToastProviderProps) {
   return <>{children}</>;
 }
 

@@ -127,8 +127,14 @@ export {
   ToastDescription,
   ToastClose,
   ToastAction,
-  type ToastProps,
   type ToastActionElement,
+  type ToastActionProps,
+  type ToastCloseProps,
+  type ToastProps,
+  type ToastProviderProps,
+  type ToastTextProps,
+  type ToastVariant,
+  type ToastViewportProps,
 } from './ui/toast';
 export {
   Div,

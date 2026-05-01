@@ -127,6 +127,10 @@ export {
   ToastDescription,
   useToast,
   type ToastProps,
+  type ToastProviderProps,
+  type ToastTextProps,
+  type ToastVariant,
+  type ToastViewportProps,
 } from './ui/toast';
 export {
   View,
