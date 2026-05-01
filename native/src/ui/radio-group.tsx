@@ -14,7 +14,7 @@ interface RadioContextValue {
 
 const RadioContext = createContext<RadioContextValue | null>(null);
 
-export interface RadioGroupRootProps extends ViewProps {
+export interface RadioGroupRootProps extends Omit<ViewProps, 'style'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -22,7 +22,7 @@ export interface RadioGroupRootProps extends ViewProps {
   children?: ReactNode;
 }
 
-export interface RadioGroupItemProps extends PressableProps {
+export interface RadioGroupItemProps extends Omit<PressableProps, 'style'> {
   value: string;
   children?: ReactNode;
 }

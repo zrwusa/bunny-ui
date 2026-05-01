@@ -22,11 +22,14 @@ const textClass: Record<ToastVariant, string> = {
   info: 'text-info-subtle-foreground',
 };
 
-export interface ToastProps extends ViewProps {
+type ToastViewProps = Omit<ViewProps, 'style'>;
+type ToastNativeTextProps = Omit<TextProps, 'style'>;
+
+export interface ToastProps extends ToastViewProps {
   variant?: ToastVariant;
   children?: ReactNode;
 }
-export interface ToastTextProps extends TextProps {
+export interface ToastTextProps extends ToastNativeTextProps {
   variant?: ToastVariant;
   children?: ReactNode;
 }
@@ -64,7 +67,7 @@ function ToastDescription({ className, variant = 'default', ...props }: ToastTex
     />
   );
 }
-function ToastViewport({ className, ...props }: ViewProps) {
+function ToastViewport({ className, ...props }: ToastViewProps) {
   return (
     <View className={cn('absolute bottom-4 right-4 left-4 z-toast gap-2', className)} {...props} />
   );

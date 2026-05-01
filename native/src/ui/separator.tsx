@@ -5,7 +5,7 @@ import { View } from '../primitives';
 
 const c = componentClasses.separator;
 
-export interface SeparatorProps extends ViewProps {
+export interface SeparatorProps extends Omit<ViewProps, 'style'> {
   orientation?: 'horizontal' | 'vertical';
 }
 

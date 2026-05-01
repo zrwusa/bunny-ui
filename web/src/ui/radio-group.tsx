@@ -20,7 +20,7 @@ interface RadioContextValue {
 
 const RadioContext = createContext<RadioContextValue | null>(null);
 
-export interface RadioGroupRootProps extends ComponentProps<'div'> {
+export interface RadioGroupRootProps extends Omit<ComponentProps<'div'>, 'style'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -29,7 +29,7 @@ export interface RadioGroupRootProps extends ComponentProps<'div'> {
 }
 
 export interface RadioGroupItemProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'value'> {
   value: string;
 }
 

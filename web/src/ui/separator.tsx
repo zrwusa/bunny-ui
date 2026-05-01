@@ -4,7 +4,7 @@ import { cn } from '../internal/cn';
 
 const c = componentClasses.separator;
 
-export interface SeparatorProps extends ComponentProps<'div'> {
+export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'style'> {
   orientation?: 'horizontal' | 'vertical';
   decorative?: boolean;
 }

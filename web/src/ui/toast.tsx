@@ -14,10 +14,13 @@ const variantClass: Record<ToastVariant, string> = {
   info: 'bg-info-subtle text-info-subtle-foreground border-info',
 };
 
-export interface ToastProps extends ComponentProps<'div'> {
+type ToastDivProps = Omit<ComponentProps<'div'>, 'style'>;
+type ToastButtonProps = Omit<ComponentProps<'button'>, 'style'>;
+
+export interface ToastProps extends ToastDivProps {
   variant?: ToastVariant;
 }
-export interface ToastTextProps extends ComponentProps<'div'> {}
+export interface ToastTextProps extends ToastDivProps {}
 
 function ToastRoot({ className, variant = 'default', ...props }: ToastProps) {
   return (
@@ -48,7 +51,7 @@ function ToastViewport({
   className,
   children,
   ...props
-}: ComponentProps<'div'> & { children?: ReactNode }) {
+}: ToastDivProps & { children?: ReactNode }) {
   return (
     <div className={cn('fixed bottom-4 right-4 z-toast flex flex-col gap-2', className)} {...props}>
       {children}
@@ -59,10 +62,10 @@ function ToastViewport({
 function ToastProvider({ children }: { children?: ReactNode }) {
   return <>{children}</>;
 }
-function ToastClose(props: ComponentProps<'button'>) {
+function ToastClose(props: ToastButtonProps) {
   return <button type="button" {...props} />;
 }
-function ToastAction(props: ComponentProps<'button'>) {
+function ToastAction(props: ToastButtonProps) {
   return <button type="button" {...props} />;
 }
 export type ToastActionElement = ReactNode;
