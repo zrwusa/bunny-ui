@@ -1,0 +1,9 @@
+packages:
+  - design-tokens
+  - icons
+  - native
+  - native-patterns
+  - native-demo
+  - web
+  - web-patterns
+  - web-demo

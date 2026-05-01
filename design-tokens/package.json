@@ -31,7 +31,6 @@
     "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/design-tokens --mode=strict"
   },
   "devDependencies": {
-    "@vfh/config": "workspace:*",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.21.0",
     "typescript": "^5.7.2"
