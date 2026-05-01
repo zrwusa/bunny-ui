@@ -6,6 +6,8 @@ import { cn } from '../internal/cn';
 import { Text, View } from '../primitives';
 
 const c = componentClasses.card;
+type CardViewProps = Omit<ViewProps, 'style'>;
+type CardTextProps = Omit<TextProps, 'style'>;
 
 /**
  * Card — native governed container/surface primitive.
@@ -28,7 +30,7 @@ const cardVariants = cva(
   }
 );
 
-export interface CardRootProps extends ViewProps, VariantProps<typeof cardVariants> {
+export interface CardRootProps extends CardViewProps, VariantProps<typeof cardVariants> {
   children?: ReactNode;
 }
 
@@ -36,11 +38,11 @@ function CardRoot({ className, size, ...props }: CardRootProps) {
   return <View className={cn(cardVariants({ size }), className)} {...props} />;
 }
 
-function CardHeader({ className, ...props }: ViewProps) {
+function CardHeader({ className, ...props }: CardViewProps) {
   return <View className={cn('flex-col', c.headerGap, className)} {...props} />;
 }
 
-function CardTitle({ className, ...props }: TextProps) {
+function CardTitle({ className, ...props }: CardTextProps) {
   return (
     <Text
       className={cn('font-heading font-semibold text-base text-foreground', className)}
@@ -49,15 +51,15 @@ function CardTitle({ className, ...props }: TextProps) {
   );
 }
 
-function CardDescription({ className, ...props }: TextProps) {
+function CardDescription({ className, ...props }: CardTextProps) {
   return <Text className={cn('font-body text-sm text-muted-foreground', className)} {...props} />;
 }
 
-function CardContent({ className, ...props }: ViewProps) {
+function CardContent({ className, ...props }: CardViewProps) {
   return <View className={cn('flex-col', c.gap, className)} {...props} />;
 }
 
-function CardFooter({ className, ...props }: ViewProps) {
+function CardFooter({ className, ...props }: CardViewProps) {
   return <View className={cn('flex-row items-center', c.footerGap, className)} {...props} />;
 }
 

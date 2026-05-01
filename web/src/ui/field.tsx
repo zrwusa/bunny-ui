@@ -3,6 +3,11 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../internal/cn';
 
 const c = componentClasses.field;
+type FieldDivProps = Omit<ComponentProps<'div'>, 'style'>;
+type FieldLabelElementProps = Omit<ComponentProps<'label'>, 'style'>;
+type FieldParagraphProps = Omit<ComponentProps<'p'>, 'style'>;
+type FieldSetElementProps = Omit<ComponentProps<'fieldset'>, 'style'>;
+type FieldLegendElementProps = Omit<ComponentProps<'legend'>, 'style'>;
 
 /**
  * Field — governed form composition around a control.
@@ -11,7 +16,7 @@ const c = componentClasses.field;
  * required markers, and error copy. Controls such as Input remain separate;
  * Field provides the repeatable authoring shape apps need around them.
  */
-export interface FieldRootProps extends ComponentProps<'div'> {
+export interface FieldRootProps extends FieldDivProps {
   invalid?: boolean;
 }
 
@@ -27,7 +32,7 @@ function FieldRoot({ className, invalid, ref, ...props }: FieldRootProps) {
   );
 }
 
-export interface FieldLabelProps extends ComponentProps<'label'> {
+export interface FieldLabelProps extends FieldLabelElementProps {
   required?: boolean;
   requiredIndicator?: ReactNode;
 }
@@ -62,7 +67,7 @@ function FieldLabel({
   );
 }
 
-function FieldDescription({ className, ref, ...props }: ComponentProps<'p'>) {
+function FieldDescription({ className, ref, ...props }: FieldParagraphProps) {
   return (
     <p
       ref={ref}
@@ -73,7 +78,7 @@ function FieldDescription({ className, ref, ...props }: ComponentProps<'p'>) {
   );
 }
 
-function FieldError({ className, ref, ...props }: ComponentProps<'p'>) {
+function FieldError({ className, ref, ...props }: FieldParagraphProps) {
   return (
     <p
       ref={ref}
@@ -84,7 +89,7 @@ function FieldError({ className, ref, ...props }: ComponentProps<'p'>) {
   );
 }
 
-function FieldContent({ className, ref, ...props }: ComponentProps<'div'>) {
+function FieldContent({ className, ref, ...props }: FieldDivProps) {
   return (
     <div
       ref={ref}
@@ -95,7 +100,7 @@ function FieldContent({ className, ref, ...props }: ComponentProps<'div'>) {
   );
 }
 
-function FieldSet({ className, ref, ...props }: ComponentProps<'fieldset'>) {
+function FieldSet({ className, ref, ...props }: FieldSetElementProps) {
   return (
     <fieldset
       ref={ref}
@@ -106,7 +111,7 @@ function FieldSet({ className, ref, ...props }: ComponentProps<'fieldset'>) {
   );
 }
 
-function FieldLegend({ className, ref, ...props }: ComponentProps<'legend'>) {
+function FieldLegend({ className, ref, ...props }: FieldLegendElementProps) {
   return (
     <legend
       ref={ref}

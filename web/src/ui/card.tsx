@@ -4,6 +4,9 @@ import type { ComponentProps } from 'react';
 import { cn } from '../internal/cn';
 
 const c = componentClasses.card;
+type CardDivProps = Omit<ComponentProps<'div'>, 'style'>;
+type CardHeadingProps = Omit<ComponentProps<'h3'>, 'style'>;
+type CardParagraphProps = Omit<ComponentProps<'p'>, 'style'>;
 
 /**
  * Card — governed container/surface primitive for product composition.
@@ -32,7 +35,7 @@ const cardVariants = cva(
   }
 );
 
-export interface CardRootProps extends ComponentProps<'div'>, VariantProps<typeof cardVariants> {}
+export interface CardRootProps extends CardDivProps, VariantProps<typeof cardVariants> {}
 
 function CardRoot({ className, size, ref, ...props }: CardRootProps) {
   return (
@@ -40,7 +43,7 @@ function CardRoot({ className, size, ref, ...props }: CardRootProps) {
   );
 }
 
-function CardHeader({ className, ref, ...props }: ComponentProps<'div'>) {
+function CardHeader({ className, ref, ...props }: CardDivProps) {
   return (
     <div
       ref={ref}
@@ -51,7 +54,7 @@ function CardHeader({ className, ref, ...props }: ComponentProps<'div'>) {
   );
 }
 
-function CardTitle({ className, ref, ...props }: ComponentProps<'h3'>) {
+function CardTitle({ className, ref, ...props }: CardHeadingProps) {
   return (
     <h3
       ref={ref}
@@ -62,7 +65,7 @@ function CardTitle({ className, ref, ...props }: ComponentProps<'h3'>) {
   );
 }
 
-function CardDescription({ className, ref, ...props }: ComponentProps<'p'>) {
+function CardDescription({ className, ref, ...props }: CardParagraphProps) {
   return (
     <p
       ref={ref}
@@ -73,7 +76,7 @@ function CardDescription({ className, ref, ...props }: ComponentProps<'p'>) {
   );
 }
 
-function CardContent({ className, ref, ...props }: ComponentProps<'div'>) {
+function CardContent({ className, ref, ...props }: CardDivProps) {
   return (
     <div
       ref={ref}
@@ -84,7 +87,7 @@ function CardContent({ className, ref, ...props }: ComponentProps<'div'>) {
   );
 }
 
-function CardFooter({ className, ref, ...props }: ComponentProps<'div'>) {
+function CardFooter({ className, ref, ...props }: CardDivProps) {
   return (
     <div
       ref={ref}
