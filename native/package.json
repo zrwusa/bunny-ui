@@ -1,0 +1,58 @@
+{
+  "name": "@bunny-ui/native",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cn": "./src/internal/cn.ts",
+    "./theme": "./src/theme/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx scripts/verify-primitives.ts",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/native --mode=strict"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": "^0.81.0"
+  },
+  "dependencies": {
+    "@bunny-ui/design-tokens": "workspace:*",
+    "@rn-primitives/dialog": "1.4.0",
+    "@rn-primitives/portal": "1.4.0",
+    "@rn-primitives/slot": "1.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "nativewind": "5.0.0-preview.3",
+    "tailwind-merge": "^2.5.5",
+    "@expo/vector-icons": "^15.1.1",
+    "@rn-primitives/accordion": "1.4.0",
+    "@rn-primitives/aspect-ratio": "1.4.0",
+    "@rn-primitives/checkbox": "1.4.0",
+    "@rn-primitives/collapsible": "1.4.0",
+    "@rn-primitives/context-menu": "1.4.0",
+    "@rn-primitives/dropdown-menu": "1.4.0",
+    "@rn-primitives/hover-card": "1.4.0",
+    "@rn-primitives/label": "1.4.0",
+    "@rn-primitives/menubar": "1.4.0",
+    "@rn-primitives/popover": "1.4.0",
+    "@rn-primitives/progress": "1.4.0",
+    "@rn-primitives/radio-group": "1.4.0",
+    "@rn-primitives/select": "1.4.0",
+    "@rn-primitives/separator": "1.4.0",
+    "@rn-primitives/switch": "1.4.0",
+    "@rn-primitives/tabs": "1.4.0",
+    "@rn-primitives/toast": "1.4.0",
+    "@rn-primitives/toggle": "1.4.0",
+    "@rn-primitives/toggle-group": "1.4.0",
+    "@rn-primitives/tooltip": "1.4.0",
+    "@bunny-ui/icons": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.6",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,16 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+@import "../design-tokens/src/generated/native-theme.css";
+
+@source "../native/src/**/*.{ts,tsx}";
+/*
+ * Governed Tailwind class strings live in recipe files as literals.
+ * NativeWind's scanner — like Tailwind's — doesn't follow imports, so we
+ * point it at the recipe directory directly. See the matching @source in the
+ * web demo.
+ */
+@source "../design-tokens/src/recipes/**/*.{ts,tsx}";
+@source "./App.tsx";

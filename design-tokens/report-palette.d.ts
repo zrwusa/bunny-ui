@@ -1,0 +1,20 @@
+export declare const reportPalette: {
+  readonly green900: string;
+  readonly green850: string;
+  readonly green750: string;
+  readonly green100: string;
+  readonly gray75: string;
+  readonly gray50: string;
+  readonly gray100: string;
+  readonly gray200: string;
+  readonly gray650: string;
+  readonly red900: string;
+  readonly red800: string;
+  readonly red100: string;
+  readonly orange700: string;
+  readonly orange650: string;
+  readonly orange200: string;
+  readonly orange100: string;
+  readonly yellow700: string;
+  readonly blue700: string;
+};

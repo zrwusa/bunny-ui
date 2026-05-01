@@ -1,0 +1,38 @@
+{
+  "name": "@bunny-ui/design-tokens",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./raw": "./src/raw/index.ts",
+    "./themes": "./src/themes/index.ts",
+    "./native-theme": "./src/generated/native-theme.ts",
+    "./native-theme.css": "./src/generated/native-theme.css",
+    "./tailwind-preset": "./src/generated/tailwind-preset.ts",
+    "./theme.css": "./src/generated/theme.css",
+    "./roles": "./src/roles/index.ts",
+    "./semantics": "./src/semantics/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./generated": "./src/generated/index.ts",
+    "./report-palette": {
+      "types": "./report-palette.d.ts",
+      "default": "./report-palette.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "codegen": "tsx scripts/codegen.ts",
+    "codegen:check": "tsx scripts/codegen.ts --check",
+    "verify": "tsx scripts/verify.ts",
+    "lint:no-raw-color": "tsx scripts/lint-no-raw-color.ts",
+    "lint:layout": "tsx scripts/lint-layout-utilities.ts",
+    "verify:ui-governance": "pnpm -w verify:ui-governance --scope=packages/bunny-ui/design-tokens --mode=strict"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.2"
+  }
+}
