@@ -8,7 +8,7 @@ export interface SelectableCardProps extends PatternInteractiveAllowedProps {
 }
 export interface SelectableCardTitleProps extends PatternElementAllowedProps {}
 export interface SelectableCardDescriptionProps extends PatternElementAllowedProps {}
-export interface SelectableCardBadgeProps extends BadgeProps {}
+export interface SelectableCardBadgeProps extends Omit<BadgeProps, 'style'> {}
 
 function Root({
   className,

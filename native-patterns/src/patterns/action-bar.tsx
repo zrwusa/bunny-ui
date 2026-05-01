@@ -3,7 +3,7 @@ import { cn } from '@bunny-ui/native';
 import type { PatternViewAllowedProps } from '../internal/props';
 
 export interface ActionBarProps extends PatternViewAllowedProps {}
-export interface PillActionProps extends ButtonProps {}
+export interface PillActionProps extends Omit<ButtonProps, 'style'> {}
 
 export function ActionBar({ className, ...props }: ActionBarProps) {
   return (

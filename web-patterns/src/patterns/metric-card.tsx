@@ -6,7 +6,7 @@ export interface MetricCardProps extends PatternElementAllowedProps {}
 export interface MetricCardLabelProps extends PatternElementAllowedProps {}
 export interface MetricCardValueProps extends PatternElementAllowedProps {}
 export interface MetricCardMetaProps extends PatternElementAllowedProps {}
-export interface MetricCardTrendProps extends BadgeProps {}
+export interface MetricCardTrendProps extends Omit<BadgeProps, 'style'> {}
 
 function Root({ className, ...props }: MetricCardProps) {
   return <Card className={cn('gap-3', className)} {...props} />;

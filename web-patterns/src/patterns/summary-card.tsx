@@ -8,7 +8,7 @@ export interface SummaryCardHeaderProps extends PatternElementAllowedProps {}
 export interface SummaryCardTitleProps extends PatternElementAllowedProps {}
 export interface SummaryCardDescriptionProps extends PatternElementAllowedProps {}
 export interface SummaryCardSectionProps extends PatternElementAllowedProps {}
-export interface SummaryCardTagProps extends BadgeProps {}
+export interface SummaryCardTagProps extends Omit<BadgeProps, 'style'> {}
 
 function Root({ className, ...props }: SummaryCardProps) {
   return <Card className={cn('gap-4', className)} {...props} />;

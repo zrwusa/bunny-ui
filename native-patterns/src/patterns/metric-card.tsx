@@ -4,7 +4,7 @@ import type { PatternTextAllowedProps, PatternViewAllowedProps } from '../intern
 
 export interface MetricCardProps extends PatternViewAllowedProps {}
 export interface MetricCardTextProps extends PatternTextAllowedProps {}
-export interface MetricCardTrendProps extends BadgeProps {}
+export interface MetricCardTrendProps extends Omit<BadgeProps, 'style' | 'textProps'> {}
 
 function Root({ className, ...props }: MetricCardProps) {
   return <Card className={cn('gap-3', className)} {...props} />;
