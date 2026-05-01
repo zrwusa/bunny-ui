@@ -1,5 +1,4 @@
-import { Button } from '@bunny-ui/web';
-import { cn } from '@bunny-ui/web';
+import { Button, type ButtonProps, cn } from '@bunny-ui/web';
 import type { ReactNode } from 'react';
 
 export interface SsoLoginPanelProps {
@@ -9,11 +8,11 @@ export interface SsoLoginPanelProps {
   onContinue: () => void;
   ctaDisabled?: boolean;
   hint?: ReactNode;
+  /** Overall contrast treatment for the auth surface. */
+  tone?: 'default' | 'inverse';
+  /** Button variant from the governed Bunny UI button API. */
+  ctaVariant?: ButtonProps['variant'];
   className?: string;
-  titleClassName?: string;
-  descriptionClassName?: string;
-  ctaClassName?: string;
-  hintClassName?: string;
 }
 
 /**
@@ -26,24 +25,32 @@ export function SsoLoginPanel({
   onContinue,
   ctaDisabled = false,
   hint,
+  tone = 'default',
+  ctaVariant,
   className,
-  titleClassName,
-  descriptionClassName,
-  ctaClassName,
-  hintClassName,
 }: SsoLoginPanelProps) {
+  const inverse = tone === 'inverse';
+
   return (
     <div className={cn('space-y-4 py-2', className)}>
       <div className="space-y-2 text-center">
-        <h2 className={cn('text-xl text-white', titleClassName)}>{title}</h2>
+        <h2 className={cn('text-xl', inverse ? 'text-white' : 'text-foreground')}>{title}</h2>
         {description ? (
-          <p className={cn('text-sm text-white/60', descriptionClassName)}>{description}</p>
+          <p
+            className={cn(
+              'text-sm leading-relaxed',
+              inverse ? 'text-white/70' : 'text-muted-foreground'
+            )}
+          >
+            {description}
+          </p>
         ) : null}
       </div>
 
       <Button
         type="button"
-        className={cn('w-full', ctaClassName)}
+        className="w-full"
+        variant={ctaVariant}
         onClick={onContinue}
         disabled={ctaDisabled}
       >
@@ -51,7 +58,11 @@ export function SsoLoginPanel({
       </Button>
 
       {hint ? (
-        <p className={cn('text-center text-sm text-white/45', hintClassName)}>{hint}</p>
+        <p
+          className={cn('text-center text-xs', inverse ? 'text-white/40' : 'text-muted-foreground')}
+        >
+          {hint}
+        </p>
       ) : null}
     </div>
   );
