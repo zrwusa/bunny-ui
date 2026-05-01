@@ -244,7 +244,16 @@ export {
   EmptyFooter,
 } from './ui/empty';
 export { HoverCard, HoverCardTrigger, HoverCardContent } from './ui/hover-card';
-export { InputGroup, InputGroupInput, InputGroupText, InputGroupTextarea } from './ui/input-group';
+export {
+  InputGroup,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupInputProps,
+  type InputGroupProps,
+  type InputGroupTextProps,
+  type InputGroupTextareaProps,
+} from './ui/input-group';
 export { InputOTP } from './ui/input-otp';
 export {
   Item,

@@ -52,7 +52,12 @@ export {
   type CardRootProps,
   type CardTitleProps,
 } from './ui/card';
-export { Checkbox, CheckboxField, type CheckboxProps } from './ui/checkbox';
+export {
+  Checkbox,
+  CheckboxField,
+  type CheckboxFieldProps,
+  type CheckboxProps,
+} from './ui/checkbox';
 export {
   Dialog,
   DialogClose,
@@ -82,7 +87,13 @@ export {
   type FieldRootProps,
   type FieldSetProps,
 } from './ui/field';
-export { Input, InputGroup, inputVariants, type InputProps } from './ui/input';
+export {
+  Input,
+  InputGroup,
+  inputVariants,
+  type InputGroupProps,
+  type InputProps,
+} from './ui/input';
 export {
   ListItem,
   type ListItemDescriptionProps,

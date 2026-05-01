@@ -1,7 +1,13 @@
 import type * as React from 'react';
 import { cn } from '../internal/cn';
 
-function InputGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface InputGroupTextProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface InputGroupInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+export interface InputGroupTextareaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+
+function InputGroup({ className, ...props }: InputGroupProps) {
   return (
     <div
       className={cn(
@@ -13,7 +19,7 @@ function InputGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement
   );
 }
 
-function InputGroupText({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return (
     <div
       className={cn(
@@ -25,7 +31,7 @@ function InputGroupText({ className, ...props }: React.HTMLAttributes<HTMLDivEle
   );
 }
 
-function InputGroupInput({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+function InputGroupInput({ className, ...props }: InputGroupInputProps) {
   return (
     <input
       className={cn(
@@ -37,10 +43,7 @@ function InputGroupInput({ className, ...props }: React.InputHTMLAttributes<HTML
   );
 }
 
-function InputGroupTextarea({
-  className,
-  ...props
-}: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
   return (
     <textarea
       className={cn(
