@@ -93,7 +93,13 @@ function DialogContent({
   );
 }
 
-function DialogHeader({ className, children, ...props }: ViewProps & { children?: ReactNode }) {
+type DialogViewProps = Omit<ViewProps, 'style'>;
+
+function DialogHeader({
+  className,
+  children,
+  ...props
+}: DialogViewProps & { children?: ReactNode }) {
   return (
     <View className={cn(c.headerGap, className)} {...props}>
       {children}
@@ -101,7 +107,11 @@ function DialogHeader({ className, children, ...props }: ViewProps & { children?
   );
 }
 
-function DialogFooter({ className, children, ...props }: ViewProps & { children?: ReactNode }) {
+function DialogFooter({
+  className,
+  children,
+  ...props
+}: DialogViewProps & { children?: ReactNode }) {
   return (
     <View className={cn('flex-row justify-end', c.footerGap, className)} {...props}>
       {children}

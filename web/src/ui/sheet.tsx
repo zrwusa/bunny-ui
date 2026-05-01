@@ -24,9 +24,14 @@ export interface SheetProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
-export interface SheetTriggerProps extends ComponentProps<'button'> {}
-export interface SheetContentProps extends ComponentProps<'div'> {}
-export interface SheetContainerProps extends ComponentProps<'div'> {}
+type SheetButtonProps = Omit<ComponentProps<'button'>, 'style'>;
+type SheetDivProps = Omit<ComponentProps<'div'>, 'style'>;
+type SheetHeadingProps = Omit<ComponentProps<'h2'>, 'style'>;
+type SheetParagraphProps = Omit<ComponentProps<'p'>, 'style'>;
+
+export interface SheetTriggerProps extends SheetButtonProps {}
+export interface SheetContentProps extends SheetDivProps {}
+export interface SheetContainerProps extends SheetDivProps {}
 
 function SheetRoot({ children, defaultOpen = false, open, onOpenChange }: SheetProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -94,7 +99,7 @@ function SheetContent({ className, children, ...props }: SheetContentProps) {
 function SheetHeader({ className, ...props }: SheetContainerProps) {
   return <div className={cn('flex flex-col', c.headerGap, className)} {...props} />;
 }
-function SheetTitle({ className, ...props }: ComponentProps<'h2'>) {
+function SheetTitle({ className, ...props }: SheetHeadingProps) {
   return (
     <h2
       className={cn('font-heading text-lg font-semibold text-foreground', className)}
@@ -102,7 +107,7 @@ function SheetTitle({ className, ...props }: ComponentProps<'h2'>) {
     />
   );
 }
-function SheetDescription({ className, ...props }: ComponentProps<'p'>) {
+function SheetDescription({ className, ...props }: SheetParagraphProps) {
   return <p className={cn('text-sm text-muted-foreground', className)} {...props} />;
 }
 function SheetFooter({ className, ...props }: SheetContainerProps) {

@@ -21,7 +21,11 @@ function useTabsContext(component: string): TabsContextValue {
   return ctx;
 }
 
-export interface TabsRootProps extends Omit<ViewProps, 'defaultValue'> {
+type TabsViewProps = Omit<ViewProps, 'style'>;
+type TabsPressableProps = Omit<PressableProps, 'style'>;
+type TabsTextProps = Omit<TextProps, 'style'>;
+
+export interface TabsRootProps extends Omit<TabsViewProps, 'defaultValue'> {
   value?: string;
   defaultValue: string;
   onValueChange?: (value: string) => void;
@@ -48,7 +52,7 @@ function TabsRoot({ value, defaultValue, onValueChange, className, ...props }: T
   );
 }
 
-function TabsList({ className, ...props }: ViewProps) {
+function TabsList({ className, ...props }: TabsViewProps) {
   return (
     <View
       accessibilityRole="tablist"
@@ -64,10 +68,10 @@ function TabsList({ className, ...props }: ViewProps) {
   );
 }
 
-export interface TabsTriggerProps extends Omit<PressableProps, 'children'> {
+export interface TabsTriggerProps extends Omit<TabsPressableProps, 'children'> {
   value: string;
   children?: ReactNode;
-  textProps?: TextProps;
+  textProps?: TabsTextProps;
 }
 
 function TabsTrigger({
@@ -119,7 +123,7 @@ function TabsTrigger({
   );
 }
 
-export interface TabsContentProps extends ViewProps {
+export interface TabsContentProps extends TabsViewProps {
   value: string;
   forceMount?: boolean;
 }

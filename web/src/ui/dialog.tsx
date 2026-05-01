@@ -124,7 +124,9 @@ function DialogContent({
   );
 }
 
-function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
+type DialogDivProps = Omit<ComponentProps<'div'>, 'style'>;
+
+function DialogHeader({ className, ...props }: DialogDivProps) {
   return (
     <div
       data-slot="dialog-header"
@@ -134,7 +136,7 @@ function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
+function DialogFooter({ className, ...props }: DialogDivProps) {
   return (
     <div
       data-slot="dialog-footer"

@@ -24,7 +24,10 @@ export interface SheetProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
-export interface SheetContentProps extends ViewProps {
+type SheetViewProps = Omit<ViewProps, 'style'>;
+type SheetTextProps = Omit<TextProps, 'style'>;
+
+export interface SheetContentProps extends SheetViewProps {
   children?: ReactNode;
 }
 export interface SheetTriggerProps extends ButtonProps {}
@@ -75,10 +78,10 @@ function SheetContent({ className, children, ...props }: SheetContentProps) {
     </Modal>
   );
 }
-function SheetHeader({ className, ...props }: ViewProps) {
+function SheetHeader({ className, ...props }: SheetViewProps) {
   return <View className={cn(c.headerGap, className)} {...props} />;
 }
-function SheetTitle({ className, ...props }: TextProps) {
+function SheetTitle({ className, ...props }: SheetTextProps) {
   return (
     <Text
       className={cn('font-heading text-lg font-semibold text-foreground', className)}
@@ -86,10 +89,10 @@ function SheetTitle({ className, ...props }: TextProps) {
     />
   );
 }
-function SheetDescription({ className, ...props }: TextProps) {
+function SheetDescription({ className, ...props }: SheetTextProps) {
   return <Text className={cn('font-body text-sm text-muted-foreground', className)} {...props} />;
 }
-function SheetFooter({ className, ...props }: ViewProps) {
+function SheetFooter({ className, ...props }: SheetViewProps) {
   return <View className={cn(c.footerGap, className)} {...props} />;
 }
 

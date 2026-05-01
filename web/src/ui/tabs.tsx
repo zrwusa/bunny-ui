@@ -19,7 +19,10 @@ function useTabsContext(component: string): TabsContextValue {
   return ctx;
 }
 
-export interface TabsRootProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+type TabsDivProps = Omit<ComponentProps<'div'>, 'style'>;
+type TabsButtonProps = Omit<ComponentProps<'button'>, 'style'>;
+
+export interface TabsRootProps extends Omit<TabsDivProps, 'defaultValue' | 'onChange'> {
   value?: string;
   defaultValue: string;
   onValueChange?: (value: string) => void;
@@ -51,7 +54,7 @@ function TabsRoot({ value, defaultValue, onValueChange, className, ref, ...props
   );
 }
 
-function TabsList({ className, ref, ...props }: ComponentProps<'div'>) {
+function TabsList({ className, ref, ...props }: TabsDivProps) {
   return (
     <div
       ref={ref}
@@ -69,7 +72,7 @@ function TabsList({ className, ref, ...props }: ComponentProps<'div'>) {
   );
 }
 
-export interface TabsTriggerProps extends ComponentProps<'button'> {
+export interface TabsTriggerProps extends TabsButtonProps {
   value: string;
 }
 
@@ -102,7 +105,7 @@ function TabsTrigger({ value, className, ref, ...props }: TabsTriggerProps) {
   );
 }
 
-export interface TabsContentProps extends ComponentProps<'div'> {
+export interface TabsContentProps extends TabsDivProps {
   value: string;
   forceMount?: boolean;
 }
