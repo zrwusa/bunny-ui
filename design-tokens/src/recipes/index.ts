@@ -19,6 +19,10 @@ import { type CardRecipe, cardRecipe } from './card';
 import { type CheckboxRecipe, checkboxRecipe } from './checkbox';
 import { type DialogRecipe, dialogRecipe } from './dialog';
 import { type FieldRecipe, fieldRecipe } from './field';
+import {
+  type FloatingActionButtonRecipe,
+  floatingActionButtonRecipe,
+} from './floating-action-button';
 import { type InputRecipe, inputRecipe } from './input';
 import { type ListItemRecipe, listItemRecipe } from './list-item';
 import { type NavigationHeaderRecipe, navigationHeaderRecipe } from './navigation-header';
@@ -41,6 +45,7 @@ export const componentRecipes = {
   checkbox: checkboxRecipe,
   dialog: dialogRecipe,
   field: fieldRecipe,
+  floatingActionButton: floatingActionButtonRecipe,
   input: inputRecipe,
   listItem: listItemRecipe,
   navigationHeader: navigationHeaderRecipe,
@@ -70,6 +75,7 @@ export type {
   CheckboxRecipe,
   DialogRecipe,
   FieldRecipe,
+  FloatingActionButtonRecipe,
   InputRecipe,
   ListItemRecipe,
   NavigationHeaderRecipe,
@@ -93,6 +99,7 @@ export {
   checkboxRecipe,
   dialogRecipe,
   fieldRecipe,
+  floatingActionButtonRecipe,
   inputRecipe,
   listItemRecipe,
   navigationHeaderRecipe,
