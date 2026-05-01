@@ -1,17 +1,17 @@
 import { Badge, type BadgeProps, Card, Div, Span } from '@bunny-ui/web';
 import { cn } from '@bunny-ui/web';
-import type { ComponentProps } from 'react';
+import type { PatternElementAllowedProps } from '../internal/props';
 
-export interface MetricCardProps extends ComponentProps<typeof Card> {}
-export interface MetricCardLabelProps extends ComponentProps<typeof Span> {}
-export interface MetricCardValueProps extends ComponentProps<typeof Span> {}
-export interface MetricCardMetaProps extends ComponentProps<typeof Span> {}
+export interface MetricCardProps extends PatternElementAllowedProps {}
+export interface MetricCardLabelProps extends PatternElementAllowedProps {}
+export interface MetricCardValueProps extends PatternElementAllowedProps {}
+export interface MetricCardMetaProps extends PatternElementAllowedProps {}
 export interface MetricCardTrendProps extends BadgeProps {}
 
 function Root({ className, ...props }: MetricCardProps) {
   return <Card className={cn('gap-3', className)} {...props} />;
 }
-function Header({ className, ...props }: ComponentProps<typeof Div>) {
+function Header({ className, ...props }: PatternElementAllowedProps) {
   return <Div className={cn('flex items-start justify-between gap-3', className)} {...props} />;
 }
 function Label({ className, ...props }: MetricCardLabelProps) {

@@ -1,8 +1,8 @@
 import { Button, type ButtonProps, Div } from '@bunny-ui/web';
 import { cn } from '@bunny-ui/web';
-import type { ComponentProps } from 'react';
+import type { PatternElementAllowedProps } from '../internal/props';
 
-export interface ActionBarProps extends ComponentProps<typeof Div> {}
+export interface ActionBarProps extends PatternElementAllowedProps {}
 export interface PillActionProps extends ButtonProps {}
 
 export function ActionBar({ className, ...props }: ActionBarProps) {

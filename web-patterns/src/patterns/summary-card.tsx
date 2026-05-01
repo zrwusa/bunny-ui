@@ -1,12 +1,13 @@
 import { Badge, type BadgeProps, Card, Div, P, Span } from '@bunny-ui/web';
 import { cn } from '@bunny-ui/web';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { PatternElementAllowedProps } from '../internal/props';
 
-export interface SummaryCardProps extends ComponentProps<typeof Card> {}
-export interface SummaryCardHeaderProps extends ComponentProps<typeof Div> {}
-export interface SummaryCardTitleProps extends ComponentProps<typeof Span> {}
-export interface SummaryCardDescriptionProps extends ComponentProps<typeof P> {}
-export interface SummaryCardSectionProps extends ComponentProps<typeof Div> {}
+export interface SummaryCardProps extends PatternElementAllowedProps {}
+export interface SummaryCardHeaderProps extends PatternElementAllowedProps {}
+export interface SummaryCardTitleProps extends PatternElementAllowedProps {}
+export interface SummaryCardDescriptionProps extends PatternElementAllowedProps {}
+export interface SummaryCardSectionProps extends PatternElementAllowedProps {}
 export interface SummaryCardTagProps extends BadgeProps {}
 
 function Root({ className, ...props }: SummaryCardProps) {
@@ -29,7 +30,7 @@ function Description({ className, ...props }: SummaryCardDescriptionProps) {
 function Section({ className, ...props }: SummaryCardSectionProps) {
   return <Div className={cn('flex flex-col gap-2', className)} {...props} />;
 }
-function Tags({ className, ...props }: ComponentProps<typeof Div>) {
+function Tags({ className, ...props }: PatternElementAllowedProps) {
   return <Div className={cn('flex flex-wrap gap-2', className)} {...props} />;
 }
 function Tag({ variant = 'secondary', ...props }: SummaryCardTagProps) {
@@ -39,7 +40,7 @@ function Meta({
   className,
   children,
   ...props
-}: ComponentProps<typeof Span> & { children?: ReactNode }) {
+}: PatternElementAllowedProps & { children?: ReactNode }) {
   return (
     <Span className={cn('text-xs text-muted-foreground', className)} {...props}>
       {children}

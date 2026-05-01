@@ -1,13 +1,13 @@
 import { Badge, type BadgeProps, Card, Div, P, Span } from '@bunny-ui/web';
 import { cn } from '@bunny-ui/web';
-import type { ComponentProps } from 'react';
+import type { PatternElementAllowedProps, PatternInteractiveAllowedProps } from '../internal/props';
 
-export interface SelectableCardProps extends ComponentProps<typeof Card> {
+export interface SelectableCardProps extends PatternInteractiveAllowedProps {
   selected?: boolean;
   disabled?: boolean;
 }
-export interface SelectableCardTitleProps extends ComponentProps<typeof Span> {}
-export interface SelectableCardDescriptionProps extends ComponentProps<typeof P> {}
+export interface SelectableCardTitleProps extends PatternElementAllowedProps {}
+export interface SelectableCardDescriptionProps extends PatternElementAllowedProps {}
 export interface SelectableCardBadgeProps extends BadgeProps {}
 
 function Root({
@@ -35,7 +35,7 @@ function Root({
     />
   );
 }
-function Header({ className, ...props }: ComponentProps<typeof Div>) {
+function Header({ className, ...props }: PatternElementAllowedProps) {
   return <Div className={cn('flex items-start justify-between gap-3', className)} {...props} />;
 }
 function Title({ className, ...props }: SelectableCardTitleProps) {
@@ -52,7 +52,7 @@ function Description({ className, ...props }: SelectableCardDescriptionProps) {
 function BadgeSlot({ variant = 'secondary', ...props }: SelectableCardBadgeProps) {
   return <Badge variant={variant} {...props} />;
 }
-function Indicator({ className, ...props }: ComponentProps<typeof Span>) {
+function Indicator({ className, ...props }: PatternElementAllowedProps) {
   return (
     <Span
       aria-hidden="true"
