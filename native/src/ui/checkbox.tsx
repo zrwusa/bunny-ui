@@ -6,7 +6,10 @@ import { Pressable, Text, View } from '../primitives';
 
 const c = componentClasses.checkbox;
 
-export interface CheckboxProps extends PressableProps {
+type CheckboxPressableProps = Omit<PressableProps, 'style'>;
+type CheckboxContainerProps = Omit<ViewProps, 'style'>;
+
+export interface CheckboxProps extends CheckboxPressableProps {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -56,7 +59,7 @@ export function Checkbox({
 export interface CheckboxFieldProps extends CheckboxProps {
   label: string;
   description?: string;
-  containerProps?: ViewProps;
+  containerProps?: CheckboxContainerProps;
 }
 
 export function CheckboxField({

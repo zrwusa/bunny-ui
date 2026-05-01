@@ -6,7 +6,7 @@ import { Pressable, View } from '../primitives';
 
 const c = componentClasses.switch;
 
-export interface SwitchProps extends PressableProps {
+export interface SwitchProps extends Omit<PressableProps, 'style'> {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;

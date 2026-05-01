@@ -59,7 +59,10 @@ function useAvatarContext(component: string): AvatarContextValue {
   return ctx;
 }
 
-export interface AvatarRootProps extends ViewProps, VariantProps<typeof avatarVariants> {
+type AvatarViewProps = Omit<ViewProps, 'style'>;
+type AvatarTextProps = Omit<TextProps, 'style'>;
+
+export interface AvatarRootProps extends AvatarViewProps, VariantProps<typeof avatarVariants> {
   children?: ReactNode;
 }
 export type AvatarProps = AvatarRootProps;
@@ -75,7 +78,7 @@ function AvatarRoot({ className, size = 'md', children, ...props }: AvatarRootPr
   );
 }
 
-export interface AvatarImageProps extends Omit<ImageProps, 'source'> {
+export interface AvatarImageProps extends Omit<ImageProps, 'source' | 'style'> {
   source: ImageProps['source'];
   className?: string;
 }
@@ -99,9 +102,9 @@ function AvatarImage({ className, onLoad, onError, ...props }: AvatarImageProps)
   );
 }
 
-export interface AvatarFallbackProps extends ViewProps {
+export interface AvatarFallbackProps extends AvatarViewProps {
   children?: ReactNode;
-  textProps?: TextProps;
+  textProps?: AvatarTextProps;
 }
 
 function AvatarFallback({ className, textProps, children, ...props }: AvatarFallbackProps) {

@@ -3,7 +3,7 @@ import { cn } from '../internal/cn';
 import { View } from '../primitives';
 import { Text } from './text';
 
-export interface StepperProps extends ViewProps {
+export interface StepperProps extends Omit<ViewProps, 'style'> {
   value: number;
   onChange: (value: number) => void;
   min?: number;

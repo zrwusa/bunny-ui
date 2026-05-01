@@ -73,7 +73,7 @@ export function Input({
   );
 }
 
-export function InputGroup({ className, ...props }: ViewProps) {
+export function InputGroup({ className, ...props }: Omit<ViewProps, 'style'>) {
   return <View className={cn('flex-col gap-2', className)} {...props} />;
 }
 
