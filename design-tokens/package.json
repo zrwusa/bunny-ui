@@ -15,7 +15,11 @@
     "./roles": "./src/roles/index.ts",
     "./semantics": "./src/semantics/index.ts",
     "./contracts": "./src/contracts/index.ts",
-    "./generated": "./src/generated/index.ts"
+    "./generated": "./src/generated/index.ts",
+    "./report-palette": {
+      "types": "./report-palette.d.ts",
+      "default": "./report-palette.js"
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
