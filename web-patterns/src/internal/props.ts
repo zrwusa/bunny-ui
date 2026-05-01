@@ -1,11 +1,10 @@
-import type { AriaRole, CSSProperties, ReactNode } from 'react';
+import type { AriaRole, ReactNode } from 'react';
 
 export interface PatternElementAllowedProps {
   children?: ReactNode;
   className?: string;
   id?: string;
   role?: AriaRole;
-  style?: CSSProperties;
   title?: string;
   tabIndex?: number;
   'aria-label'?: string;
