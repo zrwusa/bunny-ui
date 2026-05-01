@@ -104,7 +104,14 @@ export {
   SheetFooter,
   SheetTitle,
   SheetDescription,
+  type SheetContainerProps,
+  type SheetContentProps,
+  type SheetDescriptionProps,
+  type SheetFooterProps,
+  type SheetHeaderProps,
   type SheetProps,
+  type SheetTitleProps,
+  type SheetTriggerProps,
 } from './ui/sheet';
 export { Switch, type SwitchProps } from './ui/switch';
 export {

@@ -104,7 +104,22 @@ export {
 } from './ui/list-item';
 export { RadioGroup, RadioGroupItem, type RadioGroupProps } from './ui/radio-group';
 export { Separator, type SeparatorProps } from './ui/separator';
-export { Sheet, type SheetProps } from './ui/sheet';
+export {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  type SheetContentProps,
+  type SheetDescriptionProps,
+  type SheetFooterProps,
+  type SheetHeaderProps,
+  type SheetProps,
+  type SheetTitleProps,
+  type SheetTriggerProps,
+} from './ui/sheet';
 export { Switch, type SwitchProps } from './ui/switch';
 export {
   Tabs,

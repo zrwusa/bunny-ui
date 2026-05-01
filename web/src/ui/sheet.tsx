@@ -34,6 +34,10 @@ type SheetParagraphProps = Omit<ComponentProps<'p'>, 'style'>;
 export interface SheetTriggerProps extends SheetButtonProps {}
 export interface SheetContentProps extends SheetDivProps {}
 export interface SheetContainerProps extends SheetDivProps {}
+export interface SheetHeaderProps extends SheetContainerProps {}
+export interface SheetFooterProps extends SheetContainerProps {}
+export interface SheetTitleProps extends SheetHeadingProps {}
+export interface SheetDescriptionProps extends SheetParagraphProps {}
 
 function SheetRoot({ children, defaultOpen = false, open, onOpenChange }: SheetProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -52,6 +56,7 @@ function SheetTrigger({ onClick, ...props }: SheetTriggerProps) {
   return (
     <Button
       type="button"
+      data-slot="sheet-trigger"
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) setOpen(true);
@@ -65,8 +70,12 @@ function SheetContent({ className, children, ...props }: SheetContentProps) {
   const { open, setOpen } = useSheet();
   if (!open) return null;
   return (
-    <div className={cn('fixed inset-0 z-modal flex items-end bg-foreground/50', c.overlayPadding)}>
+    <div
+      data-slot="sheet-overlay"
+      className={cn('fixed inset-0 z-modal flex items-end bg-foreground/50', c.overlayPadding)}
+    >
       <div
+        data-slot="sheet-content"
         className={cn(
           'relative ml-auto flex w-full flex-col border bg-background text-foreground',
           c.contentMaxWidth,
@@ -83,6 +92,7 @@ function SheetContent({ className, children, ...props }: SheetContentProps) {
       >
         <button
           type="button"
+          data-slot="sheet-close"
           aria-label="Close"
           className={cn(
             'absolute right-4 top-4 inline-flex items-center justify-center text-muted-foreground',
@@ -98,23 +108,37 @@ function SheetContent({ className, children, ...props }: SheetContentProps) {
   );
 }
 
-function SheetHeader({ className, ...props }: SheetContainerProps) {
-  return <div className={cn('flex flex-col', c.headerGap, className)} {...props} />;
+function SheetHeader({ className, ...props }: SheetHeaderProps) {
+  return (
+    <div
+      data-slot="sheet-header"
+      className={cn('flex flex-col', c.headerGap, className)}
+      {...props}
+    />
+  );
 }
-function SheetTitle({ className, ...props }: SheetHeadingProps) {
+function SheetTitle({ className, ...props }: SheetTitleProps) {
   return (
     <h2
+      data-slot="sheet-title"
       className={cn('font-heading text-lg font-semibold text-foreground', className)}
       {...props}
     />
   );
 }
-function SheetDescription({ className, ...props }: SheetParagraphProps) {
-  return <p className={cn('text-sm text-muted-foreground', className)} {...props} />;
+function SheetDescription({ className, ...props }: SheetDescriptionProps) {
+  return (
+    <p
+      data-slot="sheet-description"
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  );
 }
-function SheetFooter({ className, ...props }: SheetContainerProps) {
+function SheetFooter({ className, ...props }: SheetFooterProps) {
   return (
     <div
+      data-slot="sheet-footer"
       className={cn('flex flex-col-reverse sm:flex-row sm:justify-end', c.footerGap, className)}
       {...props}
     />
