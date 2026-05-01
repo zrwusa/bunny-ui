@@ -15,6 +15,7 @@ export {
   type Density,
   type ModeName,
 } from './theme';
+export { GlobalErrorBoundary } from './utilities';
 export { Button, buttonVariants, type ButtonProps } from './ui/button';
 export { Badge, badgeVariants, type BadgeProps } from './ui/badge';
 export {
