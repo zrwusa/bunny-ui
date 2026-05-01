@@ -570,7 +570,6 @@ function DemoScreen() {
             <Avatar.Fallback>MD</Avatar.Fallback>
           </Avatar>
           <Avatar size="lg">
-            <Avatar.Image source={{ uri: 'https://invalid.example/404.png' }} />
             <Avatar.Fallback>LG</Avatar.Fallback>
           </Avatar>
           <Avatar size="xl">
