@@ -88,6 +88,7 @@ export {
 } from './ui/toast';
 export {
   View,
+  Text as PrimitiveText,
   Pressable,
   TouchableOpacity,
   ScrollView,

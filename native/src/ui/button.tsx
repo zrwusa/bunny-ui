@@ -103,7 +103,7 @@ const buttonLabelVariants = cva('font-medium font-body', {
 });
 
 export interface ButtonProps
-  extends Omit<ComponentProps<typeof Pressable>, 'children'>,
+  extends Omit<ComponentProps<typeof Pressable>, 'children' | 'style'>,
     VariantProps<typeof buttonVariants> {
   children?: ReactNode;
   asChild?: boolean;

@@ -35,7 +35,7 @@ export const textVariants = cva('', {
   },
 });
 
-export interface TextProps extends RNTextProps, VariantProps<typeof textVariants> {}
+export interface TextProps extends Omit<RNTextProps, 'style'>, VariantProps<typeof textVariants> {}
 
 export const Text = React.forwardRef<React.ElementRef<typeof PrimitiveText>, TextProps>(
   ({ className, size, tone, weight, ...props }, _ref) => (
