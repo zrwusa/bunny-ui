@@ -7,7 +7,7 @@ const typo = componentRecipes.typography.native;
 
 export type HeadingLevel = 1 | 2 | 3 | 4;
 
-export interface HeadingProps extends RNTextProps {
+export interface HeadingProps extends Omit<RNTextProps, 'style'> {
   /** Visual hierarchy level. Native has no semantic heading element. */
   level: HeadingLevel;
 }

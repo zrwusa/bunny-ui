@@ -9,7 +9,7 @@ const isDev = process.env.NODE_ENV !== 'production';
 export type HeadingLevel = 1 | 2 | 3 | 4;
 type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4';
 
-export interface HeadingProps extends ComponentProps<'h1'> {
+export interface HeadingProps extends Omit<ComponentProps<'h1'>, 'style'> {
   /** Document outline level. Maps to `<h1>`–`<h4>`. */
   level: HeadingLevel;
 }

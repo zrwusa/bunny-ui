@@ -4,7 +4,7 @@ import { assertGovernedProps } from '../primitives/assert-governed-props';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-export interface PageProps extends ComponentProps<'main'> {}
+export interface PageProps extends Omit<ComponentProps<'main'>, 'style'> {}
 
 /**
  * Full-height themed page surface. Web counterpart of native `Screen`.

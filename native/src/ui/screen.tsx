@@ -2,7 +2,7 @@ import type { ViewProps } from 'react-native';
 import { cn } from '../internal/cn';
 import { View } from '../primitives';
 
-export interface ScreenProps extends ViewProps {}
+export interface ScreenProps extends Omit<ViewProps, 'style'> {}
 
 /**
  * Full-height themed screen surface. Native counterpart of web `Page`.
