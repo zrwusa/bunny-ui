@@ -11,7 +11,7 @@ const DEFAULT_ITEM_VALUE = 'default';
 export interface AccordionProps
   extends Omit<
     React.ComponentProps<typeof AccordionPrimitive.Root>,
-    'children' | 'type' | 'defaultValue' | 'value' | 'onValueChange'
+    'children' | 'type' | 'defaultValue' | 'value' | 'onValueChange' | 'style'
   > {
   children?: React.ReactNode;
   defaultOpen?: boolean;
@@ -41,7 +41,6 @@ const Accordion = React.forwardRef<
       onOpenChange,
       itemValue = DEFAULT_ITEM_VALUE,
       className,
-      style,
       ...props
     },
     ref
@@ -58,7 +57,7 @@ const Accordion = React.forwardRef<
         defaultValue={defaultValue}
         onValueChange={(value) => onOpenChange?.(value === itemValue)}
         className={cn('overflow-hidden rounded-2xl border border-border bg-card', className)}
-        style={StyleSheet.flatten([elevation[1].native, style])}
+        style={StyleSheet.flatten(elevation[1].native)}
         {...props}
       >
         <AccordionPrimitive.Item value={itemValue}>{children}</AccordionPrimitive.Item>
@@ -68,14 +67,14 @@ const Accordion = React.forwardRef<
 );
 Accordion.displayName = 'Accordion';
 
-export interface AccordionItemProps extends ViewProps {}
+export interface AccordionItemProps extends Omit<ViewProps, 'style'> {}
 export const AccordionItem = React.forwardRef<React.ElementRef<typeof View>, AccordionItemProps>(
   ({ className, ...props }, ref) => <View ref={ref} className={className} {...props} />
 );
 AccordionItem.displayName = 'AccordionItem';
 
 export interface AccordionTriggerProps
-  extends Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, 'children'> {
+  extends Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, 'children' | 'style'> {
   children?: React.ReactNode;
 }
 
@@ -103,7 +102,7 @@ export const AccordionTrigger = React.forwardRef<
 AccordionTrigger.displayName = 'AccordionTrigger';
 
 export interface AccordionContentProps
-  extends React.ComponentProps<typeof AccordionPrimitive.Content> {}
+  extends Omit<React.ComponentProps<typeof AccordionPrimitive.Content>, 'style'> {}
 export const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   AccordionContentProps

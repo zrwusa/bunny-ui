@@ -72,7 +72,10 @@ function BottomSheet({ open, onOpenChange, children }: BottomSheetProps) {
   );
 }
 
-export interface BottomSheetContentProps extends ViewProps {}
+type BottomSheetViewProps = Omit<ViewProps, 'style'>;
+type BottomSheetTextProps = Omit<TextProps, 'style'>;
+
+export interface BottomSheetContentProps extends BottomSheetViewProps {}
 export const BottomSheetContent = React.forwardRef<
   React.ElementRef<typeof View>,
   BottomSheetContentProps
@@ -81,7 +84,7 @@ export const BottomSheetContent = React.forwardRef<
 ));
 BottomSheetContent.displayName = 'BottomSheetContent';
 
-export interface BottomSheetHandleProps extends ViewProps {}
+export interface BottomSheetHandleProps extends BottomSheetViewProps {}
 export const BottomSheetHandle = React.forwardRef<
   React.ElementRef<typeof View>,
   BottomSheetHandleProps
@@ -92,7 +95,7 @@ export const BottomSheetHandle = React.forwardRef<
 ));
 BottomSheetHandle.displayName = 'BottomSheetHandle';
 
-export interface BottomSheetHeaderProps extends ViewProps {}
+export interface BottomSheetHeaderProps extends BottomSheetViewProps {}
 export const BottomSheetHeader = React.forwardRef<
   React.ElementRef<typeof View>,
   BottomSheetHeaderProps
@@ -101,7 +104,7 @@ export const BottomSheetHeader = React.forwardRef<
 ));
 BottomSheetHeader.displayName = 'BottomSheetHeader';
 
-export interface BottomSheetFooterProps extends ViewProps {}
+export interface BottomSheetFooterProps extends BottomSheetViewProps {}
 export const BottomSheetFooter = React.forwardRef<
   React.ElementRef<typeof View>,
   BottomSheetFooterProps
@@ -110,7 +113,7 @@ export const BottomSheetFooter = React.forwardRef<
 ));
 BottomSheetFooter.displayName = 'BottomSheetFooter';
 
-export interface BottomSheetTitleProps extends TextProps {}
+export interface BottomSheetTitleProps extends BottomSheetTextProps {}
 export const BottomSheetTitle = React.forwardRef<
   React.ElementRef<typeof Text>,
   BottomSheetTitleProps
@@ -125,7 +128,7 @@ export const BottomSheetTitle = React.forwardRef<
 ));
 BottomSheetTitle.displayName = 'BottomSheetTitle';
 
-export interface BottomSheetDescriptionProps extends TextProps {}
+export interface BottomSheetDescriptionProps extends BottomSheetTextProps {}
 export const BottomSheetDescription = React.forwardRef<
   React.ElementRef<typeof Text>,
   BottomSheetDescriptionProps

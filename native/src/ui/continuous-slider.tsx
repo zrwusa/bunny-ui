@@ -42,7 +42,9 @@ function useSliderContext(component: string) {
   return context;
 }
 
-export interface SliderRootProps extends ViewProps {
+type SliderViewProps = Omit<ViewProps, 'style'>;
+
+export interface SliderRootProps extends SliderViewProps {
   value: number;
   onValueChange: (value: number) => void;
   min?: number;
@@ -171,9 +173,9 @@ function SliderValue({ formatValue }: SliderValueProps) {
   );
 }
 
-export interface SliderTrackProps extends ViewProps {}
+export interface SliderTrackProps extends SliderViewProps {}
 
-function SliderTrack({ className, children, style, ...props }: SliderTrackProps) {
+function SliderTrack({ className, children, ...props }: SliderTrackProps) {
   const {
     value,
     onValueChange,
@@ -209,7 +211,6 @@ function SliderTrack({ className, children, style, ...props }: SliderTrackProps)
           justifyContent: 'center',
           position: 'relative',
         },
-        style,
       ]}
       onStartShouldSetResponder={() => true}
       onMoveShouldSetResponder={() => true}
