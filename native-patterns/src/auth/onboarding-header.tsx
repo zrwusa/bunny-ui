@@ -10,7 +10,6 @@ export function OnboardingHeader({
   title,
   tone = 'primary',
   className,
-  style,
   ...props
 }: OnboardingHeaderProps) {
   const inverse = tone === 'primary';
@@ -22,7 +21,6 @@ export function OnboardingHeader({
         inverse ? 'bg-primary' : 'bg-background',
         className
       )}
-      style={style}
       {...props}
     >
       <Text

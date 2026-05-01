@@ -3,7 +3,7 @@ import type { PressableProps, TextProps, ViewProps } from 'react-native';
 
 export type PatternViewAllowedProps = Pick<
   ViewProps,
-  'accessibilityLabel' | 'accessibilityRole' | 'accessible' | 'style' | 'testID'
+  'accessibilityLabel' | 'accessibilityRole' | 'accessible' | 'testID'
 > & {
   children?: ReactNode;
   className?: string;
@@ -20,7 +20,6 @@ export type PatternPressableAllowedProps = Pick<
   | 'onPress'
   | 'onPressIn'
   | 'onPressOut'
-  | 'style'
   | 'testID'
 > & {
   children?: ReactNode;

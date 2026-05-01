@@ -23,11 +23,11 @@ export interface NavigationHeaderComponent
 }
 
 const NavigationHeader = React.forwardRef<React.ElementRef<typeof View>, NavigationHeaderProps>(
-  ({ children, className, insetTop, style, ...props }, ref) => (
+  ({ children, className, insetTop, ...props }, ref) => (
     <View
       ref={ref}
       className={cn(navigationHeader.root, className)}
-      style={[insetTop == null ? undefined : { paddingTop: insetTop }, style]}
+      style={insetTop == null ? undefined : { paddingTop: insetTop }}
       {...props}
     >
       <View className={navigationHeader.bar}>{children}</View>

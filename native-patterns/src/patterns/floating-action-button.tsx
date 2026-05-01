@@ -1,8 +1,6 @@
 import { componentRecipes } from '@bunny-ui/design-tokens';
 import { Text, TouchableOpacity, cn } from '@bunny-ui/native';
 import type React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
-
 const { floatingActionButton } = componentRecipes;
 
 export type FloatingActionButtonPlacement = keyof typeof floatingActionButton.placement;
@@ -13,7 +11,6 @@ export interface FloatingActionButtonProps {
   visible?: boolean;
   placement?: FloatingActionButtonPlacement;
   className?: string;
-  style?: StyleProp<ViewStyle>;
 }
 
 export function FloatingActionButton({
@@ -22,7 +19,6 @@ export function FloatingActionButton({
   visible = true,
   placement = 'bottom-end',
   className,
-  style,
 }: FloatingActionButtonProps) {
   if (!visible) return null;
 
@@ -38,7 +34,6 @@ export function FloatingActionButton({
         floatingActionButton.shadow,
         className
       )}
-      style={style}
       onPress={onPress}
       activeOpacity={0.85}
     >

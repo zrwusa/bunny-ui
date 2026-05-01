@@ -12,13 +12,11 @@ export function ContinueFooter({
   onPress,
   label,
   className,
-  style,
   ...props
 }: ContinueFooterProps) {
   return (
     <View
       className={cn('absolute bottom-0 left-0 right-0 items-center pb-8 pt-4', className)}
-      style={style}
       {...props}
     >
       <Button

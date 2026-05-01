@@ -1,6 +1,13 @@
 import { Card, CardContent, Text, TouchableOpacity, View, cn } from '@bunny-ui/native';
 import type React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
+
+export type GridCardLayout = 'auto' | 'half';
+
+const gridCardLayoutStyle: Record<GridCardLayout, ViewStyle | undefined> = {
+  auto: undefined,
+  half: { width: '48%' },
+};
 
 export interface GridCardProps {
   icon?: React.ReactNode;
@@ -9,8 +16,8 @@ export interface GridCardProps {
   badge?: React.ReactNode;
   disabled?: boolean;
   onPress?: () => void;
+  layout?: GridCardLayout;
   className?: string;
-  style?: StyleProp<ViewStyle>;
 }
 
 export function GridCard({
@@ -20,8 +27,8 @@ export function GridCard({
   badge,
   disabled = false,
   onPress,
+  layout = 'auto',
   className,
-  style,
 }: GridCardProps) {
   return (
     <TouchableOpacity
@@ -29,7 +36,7 @@ export function GridCard({
       disabled={disabled}
       onPress={onPress}
       className={className}
-      style={style}
+      style={gridCardLayoutStyle[layout]}
     >
       <Card className={cn('overflow-hidden border-0', disabled && 'opacity-60')} size="sm">
         <CardContent className="min-h-32 items-center justify-center gap-2 p-3">
